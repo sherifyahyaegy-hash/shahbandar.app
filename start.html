@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/shr-sess.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d1f">
+<title>الشاهبندر | تطبيق طلبات جملة وقطاعي لتاجرك</title>
+<meta name="description" content="الشاهبندر: تطبيق لتاجر الجملة والقطاعي. قايمة أسعار، طلبات العملاء، لوحة تحكم، صفحة هبوط خاصة بيك، وشيكو الروبوت. جرّب قبل ما تشترك.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"الشاهبندر","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","inLanguage":["ar","en","es"],"description":"تطبيق طلبات لتاجر الجملة والقطاعي"}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0b0d1f}</style>
+<link rel="manifest" href="/manifest-site.webmanifest">
+<script src="/guard.js" defer></script>
+<script src="/pwa.js" defer></script>
+<script src="/back.js" defer></script>
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="شاهبندر">
+<meta property="og:title" content="الشاهبندر | تطبيق طلبات جملة وقطاعي">
+<meta property="og:description" content="قايمة أسعار وطلبات عملاء ولوحة تحكم وصفحة هبوط لتاجرك، بثلاث لغات.">
+<meta property="og:image" content="https://shahbander.app-souq.workers.dev/icon-site-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://shahbander.app-souq.workers.dev/start.html">
+<link rel="canonical" href="https://shahbander.app-souq.workers.dev/start.html">
+<script src="shr-embed.js"></script>
+</head>
+<body>
+<style>
+#lpBar{position:sticky;top:0;z-index:60;background:rgba(11,13,31,.96);border-bottom:1px solid #4a3fa0;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;display:flex;gap:8px;align-items:center;justify-content:space-between;direction:rtl;font:600 14px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif}
+#lpBar a,#lpBar button{font:inherit;text-decoration:none;border-radius:999px;padding:8px 14px;border:1px solid #6b5fd0;color:#eef0ff;background:transparent;cursor:pointer;white-space:nowrap}
+#lpBar .pt{background:#6b5fd0;border-color:#6b5fd0;font-weight:700}
+#lpBar .br{border:0;padding:0;font:700 18px "Reem Kufi",system-ui,sans-serif}
+#lpPromo{max-width:760px;margin:0 auto;padding:10px 14px;display:grid;gap:10px;direction:rtl}
+.lpc{background:#171a38;border:1px solid #4a3fa0;border-radius:16px;padding:14px;color:#eef0ff;text-align:center;font:15px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif}
+.lpc h3{margin:0 0 4px;font-size:18px}.lpc p{margin:4px 0;color:#c9ccee}.lpc .bd{display:inline-block;background:#6b5fd0;border-radius:999px;padding:2px 12px;font-weight:700}
+.lpc a.go{display:inline-block;margin-top:6px;background:#6b5fd0;color:#fff;border-radius:999px;padding:8px 18px;text-decoration:none;font-weight:700}
+.lpc iframe,.lpc video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+</style>
+<div id="lpBar"><a class="br" href="/home.html">شاهبندر</a><span style="flex:1"></span><a class="pt" href="/partners.html" id="lpPt">🤝 كن مسوّقًا</a><button type="button" data-install aria-label="ثبّت التطبيق">📲 ثبّت التطبيق</button></div>
+<div id="lpPromo"></div>
+<script>
+(function(){var U='https://wmrcjzakirjxudtovkfh.supabase.co',K='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z';
+try{var q=new URLSearchParams(location.search).get('ref');if(q&&/^[A-Za-z0-9]{4,10}$/.test(q))localStorage.setItem('shr_ref',q.toUpperCase())}catch(e){}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function safe(u){u=String(u||'');return /^(https?:\/\/|\/|#|[a-z0-9_.-]+\.html)/i.test(u)?u:'#'}
+function H(k){return fetch(U+'/rest/v1/rpc/'+k[0],{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(k[1]||{})}).then(function(r){return r.ok?r.json():null})}
+H(['site_flags']).then(function(f){if(f&&f.site_partner===false){var p=document.getElementById('lpPt');if(p)p.hidden=true}});
+H(['site_content_get',{p_key:'home'}]).then(function(c){var L=((c&&c.sections)||[]).filter(function(s){if(s.hide)return false;if(s.type==='offer'&&s.ends&&new Date(s.ends+'T23:59:59')<new Date())return false;return(s.type==='banner'||s.type==='offer'||(s.type==='media'&&s.url))&&s.share}).slice(0,3);var box=document.getElementById('lpPromo');
+ box.innerHTML=L.map(function(s){var h='<div class="lpc">';if(s.type==='media'){var m=/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/.exec(s.url||'');if(window.ShrEmbed&&ShrEmbed.parse(s.url)){h+=ShrEmbed.html(s.url,{title:s.caption||'فيديو'});if(s.caption)h+='<p>'+esc(s.caption)+'</p>';return h+'</div>'}h+=m?'<iframe src="https://www.youtube.com/embed/'+m[1]+'" allowfullscreen loading="lazy" title="'+esc(s.caption||'فيديو')+'"></iframe>':'<video controls preload="metadata" playsinline src="'+esc(safe(s.url))+'"></video>';if(s.caption)h+='<p>'+esc(s.caption)+'</p>'}else{if(s.badge)h+='<span class="bd">'+esc(s.badge)+'</span>';h+='<h3>'+esc(s.title)+'</h3><p>'+esc(s.sub)+'</p>';if(s.code)h+='<p>كود الخصم: <b>'+esc(s.code)+'</b></p>';if(s.btn&&s.btn.t){var hr=String(s.btn.href||'');hr=hr==='#wizard'?'/home.html#wizard':hr;h+='<a class="go" href="'+esc(safe(hr))+'">'+esc(s.btn.t)+'</a>'}}return h+'</div>'}).join('')}).catch(function(){});
+})();
+</script>
+<div id="app"></div>
+<noscript><p style="color:#eef0ff;padding:24px;text-align:center">فعّل الجافاسكربت لعرض الصفحة. <a href="/admin.html#signup" style="color:#c9bfff">سجّل وجرّب 7 أيام مجانًا</a></p></noscript>
+<footer style="max-width:760px;margin:0 auto;padding:18px 16px 28px;font:13px/1.8 system-ui,sans-serif;color:#a9aed6;display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><a href="/privacy.html" style="color:#c9bfff">سياسة الخصوصية</a><a href="/terms.html" style="color:#c9bfff">شروط الاستخدام</a><a href="/partners.html" style="color:#fff;background:#6b5fd0;border-radius:999px;padding:4px 14px;font-weight:700">🤝 كن مسوّقًا</a></footer>
+<script>window.LP_PLATFORM=true</script>
+<script src="/lp.js" defer></script>
+<script src="/cfg.js" defer></script></body>
+</html>

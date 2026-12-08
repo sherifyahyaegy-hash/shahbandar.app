@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حالة منصة شاهبندر</title>
+<meta name="theme-color" content="#0b1b4a">
+<link rel="icon" href="logo.svg">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mut:#64708a;--ok:#1a9d5a;--warn:#d9822b;--line:#e1e6f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141b30;--ink:#eef1fa;--mut:#9aa6c4;--line:#27304a}}
+*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:clip}
+body{font:16px/1.7 system-ui,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top,0) 14px env(safe-area-inset-bottom,0)}
+main{max-width:640px;margin:0 auto;padding:18px 0 40px}
+h1{font-size:22px;margin:6px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.big{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700}.dot{width:14px;height:14px;border-radius:50%;background:var(--mut);flex:none}
+.ok .dot{background:var(--ok);box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 25%,transparent)}.warn .dot{background:var(--warn);box-shadow:0 0 0 5px color-mix(in srgb,var(--warn) 25%,transparent)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.mut{color:var(--mut);font-size:13px}a{color:inherit}
+</style>
+
+<meta name="description" content="اعرف حالة المنصة دلوقتي.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="شاهبندر">
+<meta property="og:title" content="حالة منصة شاهبندر">
+<meta property="og:description" content="اعرف حالة المنصة دلوقتي.">
+<meta property="og:image" content="https://shahbander.app-souq.workers.dev/icon-site-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://shahbander.app-souq.workers.dev/status.html">
+<link rel="canonical" href="https://shahbander.app-souq.workers.dev/status.html">
+</head>
+<body><main>
+<h1>🟢 حالة منصة شاهبندر</h1>
+<div class="mut">بتتحدّث تلقائي كل ساعة.</div>
+<div class="card" id="top"><div class="big"><span class="dot"></span><span id="t">بنفحص…</span></div><div class="mut" id="at"></div></div>
+<div class="card warn" id="nt" style="display:none"></div>
+<div class="card" id="sv"></div>
+<div class="card"><div class="row"><span>تجار نشطين</span><b id="a">—</b></div><div class="row"><span>طلبات آخر 24 ساعة</span><b id="o">—</b></div></div>
+<div class="mut"><a href="home.html">← موقع المنصة</a></div>
+</main>
+<script>
+(function(){var U='https://wmrcjzakirjxudtovkfh.supabase.co',K='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z';
+function $(i){return document.getElementById(i)}
+fetch(U+'/rest/v1/rpc/public_status',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(d){
+ var ok=d&&d.ok!==false;$('top').className='card '+(ok?'ok':'warn');$('t').textContent=ok?'كل الخدمات شغّالة':'فيه بعض الخدمات تحت المراجعة';
+ $('at').textContent=d&&d.checked_at?'آخر فحص: '+new Date(d.checked_at).toLocaleString('ar-EG'):'';
+ $('sv').innerHTML=((d&&d.services)||[]).map(function(s){return '<div class="row"><span>'+String(s.n).replace(/[<>&]/g,'')+'</span><b style="color:var(--'+(s.ok?'ok':'warn')+')">'+(s.ok?'✓ شغّالة':'⚠ تحت المراجعة')+'</b></div>'}).join('');
+ if(d&&d.notice){$('nt').style.display='block';$('nt').textContent='📢 '+d.notice}
+ $('a').textContent=d&&d.active_traders!=null?d.active_traders:'—';$('o').textContent=d&&d.orders_24h!=null?d.orders_24h:'—';
+}).catch(function(){$('top').className='card warn';$('t').textContent='مقدرناش نوصل لحالة الخدمات دلوقتي';});
+})();
+</script>
+<script src="/shiko-page.js" defer></script>
+</body></html>
