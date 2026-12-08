@@ -182,7 +182,7 @@
     if (ds.tab) { TAB = ds.tab; body(); return; }
     if (ds.cpy) { var cv = ds.cpy; (navigator.clipboard ? navigator.clipboard.writeText(cv) : Promise.reject()).then(function () { t.textContent = '✔ اتنسخ'; }, function () { t.textContent = cv; }); return; }
     if (ds.st) { if (!window.ShrStatement) { msg('أداة الكشوف لسه بتتحمّل. جرّب تاني.'); return; } msg('⏳ بنجهّز الكشف...', true); ShrStatement.runAff(ds.st, function (pr) { return rpc('aff_statement', { p_tok: tok(), p_from: pr.from, p_to: pr.to }); }, function () { msg('ما قدرناش نجهّز الكشف. جرّب تاني.'); }); setTimeout(function () { msg(''); }, 2500); return; }
-    if (t.id === 'afOut') { rpc('affiliate_logout', { p_tok: tok() }).catch(function () {}); setTok(''); D = null; CAT = null; TAB = 'home'; showAuth(); window.scrollTo(0, 0); return; }
+    if (t.id === 'afOut') { rpc('affiliate_logout', { p_tok: tok() }).catch(function () {}); setTok(''); try { if (sba()) sba().auth.signOut({ scope: 'local' }); } catch (e) {} D = null; CAT = null; TAB = 'home'; showAuth(); window.scrollTo(0, 0); return; }
     if (t.id === 'afStat') { var bx0 = $('afStatBox'); bx0.innerHTML = '<div class="mu">⏳</div>'; rpc('aff_link_stats', { p_tok: tok(), p_days: 30 }).then(function (r) { var L = (r && r.links) || []; bx0.innerHTML = '<div class="afc"><b>آخر 30 يوم</b>' + (L.length ? L.map(function (x) { var s = Object.keys(x.by_src || {}).map(function (k) { return esc(k) + ': ' + esc(x.by_src[k]); }).join(' · '); return '<div class="afp"><span>' + esc(x.store) + '<br><span class="mu">' + (s || 'مفيش زيارات') + '</span></span><span>' + esc(x.visits) + ' زيارة · ' + esc(x.orders) + ' طلب</span></div>'; }).join('') : '<p class="mu">لسه مفيش بيانات.</p>') + '</div>'; }); return; }
     if (t.id === 'paSave') { rpc('aff_profile_save', { p_tok: tok(), p_profile: { name: $('pa_n').value, email: $('pa_e').value, channel: $('pa_c').value, payout_method: $('pa_m').value, payout_account: $('pa_a').value } }).then(function (r) { if (r && r.ok) { msg('اتحفظت ✔', true); load(); } else msg(r && r.why === 'bad_email' ? 'الإيميل مش مظبوط.' : 'مقدرناش نحفظ.'); }); return; }
     if (t.id === 'pwSave') { rpc('aff_change_pin', { p_tok: tok(), p_old: $('pw_o').value, p_new: $('pw_n').value }).then(function (r) { if (r && r.ok) { msg('اتغيّرت كلمة السر ✔', true); $('pw_o').value = ''; $('pw_n').value = ''; } else msg(r && r.why === 'wrong_old' ? 'كلمة السر الحالية غلط.' : r && r.why === 'bad_pin' ? 'الجديدة لازم 8 حروف أو أكتر.' : 'مقدرناش نغيّر.'); }); return; }
@@ -212,11 +212,60 @@
     if (ds.wdgo) { t.disabled = true; rpc('aff_payout_request', { p_tok: tok(), p_slug: ds.wdgo, p_amount: Number($('wd_a').value), p_method: $('wd_m').value, p_account: $('wd_c').value }).then(function (r) { t.disabled = false; if (r && r.ok) { msg('اتبعت طلب الصرف للتاجر ✔', true); load(); } else msg({ amount: 'المبلغ أكبر من المتاح.', min: 'المبلغ أقل من الحد الأدنى (' + (r && r.min) + ' ج).', open_request: 'عندك طلب مستني بالفعل.', off: 'التاجر قافل طلبات الصرف.' }[r && r.why] || 'مقدرناش نبعت الطلب.'); }).catch(function () { t.disabled = false; msg('مفيش اتصال.'); }); }
   });
 
+
+  /* ---------- Z.10.29.20 (ش-196): دخول/تسجيل بجوجل وفيسبوك لتطبيق المسوّقين ----------
+     جلسة Supabase خاصة بالتطبيق (sb-shr-aff-auth-token) بتدفق PKCE: الكود بيتبدّل جوه المكتبة ومفيش توكن بيتقبل من الرابط خالص.
+     بعد التبديل بنطلب توكن مسوّق قصير العمر من aff_oauth_login ونقفل جلسة Supabase المحلية فورًا. */
+  var SBA = null;
+  function sba() {
+    if (SBA) return SBA; if (!window.supabase || !window.supabase.createClient) return null;
+    SBA = window.supabase.createClient(U, K, { auth: { storageKey: 'sb-shr-aff-auth-token', flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storage: window.localStorage } });
+    return SBA;
+  }
+  function socialBox() {
+    var a = $('auth'); if (!a || $('afSoc') || !sba()) return;
+    var d = document.createElement('div'); d.id = 'afSoc'; d.className = 'card';
+    d.innerHTML = '<b>أو سجّل / ادخل بحساب:</b><div class="afr"><button type="button" class="btn" data-sp="google">🟢 جوجل</button><button type="button" class="btn alt" data-sp="facebook">🔵 فيسبوك</button></div><div id="afSocM" class="mu" role="status"></div>';
+    var h = $('join'); if (h && h.parentNode === a) a.insertBefore(d, h.nextSibling); else a.insertBefore(d, a.firstChild);
+    [].forEach.call(d.querySelectorAll('[data-sp]'), function (b) {
+      b.onclick = function () {
+        var m = $('afSocM'); m.textContent = 'بنفتحلك الدخول...'; b.disabled = true;
+        sba().auth.signInWithOAuth({ provider: b.getAttribute('data-sp'), options: { redirectTo: location.origin + location.pathname } }).then(function (r) { if (r && r.error) { b.disabled = false; m.textContent = 'مقدرناش نفتح الدخول دلوقتي، جرّب تاني.'; } }).catch(function () { b.disabled = false; m.textContent = 'مقدرناش نفتح الدخول دلوقتي، جرّب تاني.'; });
+      };
+    });
+  }
+  var SOCERR = { exists: 'الرقم ده مسجّل قبل كده. ادخل بالموبايل وكلمة السر من «عندك حساب؟».', bad_phone: 'رقم الموبايل غلط.', bad_name: 'اكتب اسمك.', signup_closed: 'التسجيل متوقف مؤقتًا. كلّمنا على واتساب.', too_many: 'الطلبات كتير دلوقتي. جرّب بعد شوية.' };
+  function oauthFinish() {
+    var c = sba(); if (!c) return;
+    c.auth.getSession().then(function (g) {
+      var ss = g && g.data && g.data.session; if (!ss) return;
+      try { if (/access_token=|refresh_token=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      var a = $('auth'); if (a) a.hidden = false;
+      function ask(params, m) {
+        return c.rpc('aff_oauth_login', params).then(function (x) {
+          if (x.error) { var em = (x.error.message || ''); if (m) m.textContent = SOCERR[em] || 'حصلت مشكلة، جرّب تاني.'; if (!m) msg('حصلت مشكلة في الدخول بالحساب، جرّب تاني.'); return; }
+          var r = x.data;
+          if (r && r.ok && r.token) { setTok(r.token); D = r; try { c.auth.signOut({ scope: 'local' }); } catch (e) {} draw(); return; }
+          if (r && r.why === 'need_phone') return phoneForm(r.name || (ss.user && ss.user.user_metadata && ss.user.user_metadata.full_name) || '');
+          if (r && r.why === 'suspended') { try { c.auth.signOut({ scope: 'local' }); } catch (e) {} if (m) m.textContent = 'الحساب موقوف. كلّم الإدارة.'; return; }
+          if (m) m.textContent = 'مقدرناش ندخّلك، جرّب تاني.';
+        });
+      }
+      function phoneForm(nm) {
+        var box = $('afSoc') || (function () { var d = document.createElement('div'); d.id = 'afSoc'; d.className = 'card'; if (a) a.insertBefore(d, a.firstChild); return d; })();
+        box.innerHTML = '<b>كمّل تسجيلك كمسوّق</b><p class="mu">محتاجين رقم موبايلك بس (مش هنبعتلك واتساب).</p><form id="afOf" class="fm"><input id="afOn" placeholder="الاسم" value="' + esc(nm) + '" required><input id="afOp" placeholder="رقم الموبايل" inputmode="tel" required><button class="btn" type="submit">سجّلني</button><button class="btn alt" type="button" id="afOx">إلغاء</button><div id="afOm" class="mu" role="status"></div></form>';
+        $('afOx').onclick = function () { try { c.auth.signOut({ scope: 'local' }); } catch (e) {} box.remove(); socialBox(); };
+        $('afOf').onsubmit = function (e) { e.preventDefault(); var m = $('afOm'); m.textContent = '...'; ask({ p_name: $('afOn').value, p_phone: $('afOp').value }, m); };
+      }
+      ask({}, null);
+    }).catch(function () {});
+  }
   function boot() {
-    css(); bindAuth();
+    css(); bindAuth(); socialBox(); oauthFinish();
     var go = function () { try { var f = JSON.parse(localStorage.getItem('shr_flags') || '{}'); if (f && f.affiliate_signup === false) { var rf = $('rf'); if (rf) rf.parentNode.innerHTML = '<div class="mu">التسجيل متوقف مؤقتًا. كلّمنا على واتساب.</div>'; } } catch (e) {} load(); };
     go();
   }
   window.ShrAF = { rpc: rpc, tok: tok, load: load };
+  try { if (window.ShrTickets) ShrTickets.init({ p: 'aff', logged: function () { return !!tok(); }, call: function (n, a) { return rpc(n, Object.assign({ p_tok: tok() }, a || {})); } }); } catch (e) {}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
