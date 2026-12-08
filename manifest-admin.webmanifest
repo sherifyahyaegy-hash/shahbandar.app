@@ -1,0 +1,33 @@
+{
+  "name": "لوحة شاهبندر",
+  "short_name": "لوحة شاهبندر",
+  "id": "shahbander-admin",
+  "start_url": "./admin.html",
+  "scope": "./admin",
+  "display": "standalone",
+  "background_color": "#0d1220",
+  "theme_color": "#0d1220",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon-admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "handle_links": "not-preferred"
+}

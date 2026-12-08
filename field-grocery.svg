@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-hidden="true">
+<defs><linearGradient id="bggrocery" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c8f3e"/><stop offset="1" stop-color="#b8d84a"/></linearGradient>
+<radialGradient id="glgrocery" cx=".75" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="shgrocery" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".35"/></filter></defs>
+<rect width="1200" height="800" fill="url(#bggrocery)"/><rect width="1200" height="800" fill="url(#glgrocery)"/>
+<g opacity=".12" fill="#fff"><circle cx="120" cy="680" r="170"/><circle cx="1090" cy="120" r="210"/><circle cx="640" cy="760" r="120"/></g>
+<g filter="url(#shgrocery)">
+<path d="M300 380 H900 L840 640 H360 Z" fill="#b5782e"/><path d="M300 380 H900" stroke="#8a5a1c" stroke-width="14"/><path d="M380 380 Q600 120 820 380" fill="none" stroke="#8a5a1c" stroke-width="22" stroke-linecap="round"/>
+<circle cx="460" cy="350" r="76" fill="#e53935"/><path d="M460 280 q10 -50 50 -50" stroke="#2c8f3e" stroke-width="14" fill="none"/>
+<ellipse cx="640" cy="340" rx="110" ry="62" fill="#e8b45a"/><path d="M570 330 q70 -40 140 0" stroke="#c98d2f" stroke-width="10" fill="none"/>
+<rect x="740" y="270" width="110" height="150" rx="18" fill="#fff"/><rect x="740" y="270" width="110" height="46" rx="14" fill="#2f6fe0"/>
+<circle cx="560" cy="470" r="46" fill="#ffb300"/><circle cx="700" cy="480" r="40" fill="#8bc34a"/></g></svg>

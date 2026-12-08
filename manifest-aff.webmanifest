@@ -1,0 +1,37 @@
+{
+  "name": "مسوّق المنتجات",
+  "short_name": "مسوّق المنتجات",
+  "id": "shahbander-aff",
+  "start_url": "./aff.html?app=1#aff",
+  "scope": "./aff",
+  "display": "standalone",
+  "background_color": "#0b0d1f",
+  "theme_color": "#08282e",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "اكسب عمولة من منتجات التجار: لينكك وكودك وطلباتك وأرباحك.",
+  "categories": [
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "icon-aff-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-aff-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-aff-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "handle_links": "not-preferred"
+}

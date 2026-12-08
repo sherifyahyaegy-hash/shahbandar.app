@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-hidden="true">
+<defs><linearGradient id="bgclothing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3fb0"/><stop offset="1" stop-color="#c77dff"/></linearGradient>
+<radialGradient id="glclothing" cx=".75" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="shclothing" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".35"/></filter></defs>
+<rect width="1200" height="800" fill="url(#bgclothing)"/><rect width="1200" height="800" fill="url(#glclothing)"/>
+<g opacity=".12" fill="#fff"><circle cx="120" cy="680" r="170"/><circle cx="1090" cy="120" r="210"/><circle cx="640" cy="760" r="120"/></g>
+<g filter="url(#shclothing)">
+<path d="M600 190 q0 -50 40 -50 q40 0 40 40 q0 24 -30 40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M420 330 L600 250 L780 330" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+<path d="M440 340 L520 320 Q600 380 680 320 L760 340 L840 440 L770 480 L740 450 V650 H460 V450 L430 480 L360 440 Z" fill="#ff6b9d"/><path d="M520 320 Q600 380 680 320" fill="none" stroke="#fff" stroke-width="10"/>
+<g fill="#fff" fill-opacity=".85"><circle cx="560" cy="470" r="8"/><circle cx="560" cy="530" r="8"/><circle cx="560" cy="590" r="8"/></g></g></svg>

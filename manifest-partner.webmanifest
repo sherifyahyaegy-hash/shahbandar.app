@@ -1,0 +1,37 @@
+{
+  "name": "مسوّق المنصة",
+  "short_name": "مسوّق المنصة",
+  "id": "shahbander-partner",
+  "start_url": "./partners.html?app=1",
+  "scope": "./partners",
+  "display": "standalone",
+  "background_color": "#0b0d1f",
+  "theme_color": "#08282e",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "تطبيق المسوّقين: لينكك وكودك وأرباحك وإرشادات الشغل.",
+  "categories": [
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "icon-partner-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-partner-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-partner-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "handle_links": "not-preferred"
+}

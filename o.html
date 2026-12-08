@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1220">
+<title>عرض خاص | الشاهبندر</title>
+<meta property="og:title" content="عرض خاص على الشاهبندر">
+<meta property="og:description" content="اضغط وشوف العرض وأضفه لسلتك.">
+<meta property="og:type" content="website">
+<style>body{margin:0;background:#0d1220;color:#f3eedf;font:16px/1.7 system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}</style>
+<script>
+(function(){
+  var p=location.pathname.split('/').filter(Boolean),s='',c='';
+  try{
+    if(p.length>=3){s=decodeURIComponent(p[1]);c=decodeURIComponent(p[2])}
+    else if(p.length===2){c=decodeURIComponent(p[1])}
+  }catch(e){}
+  try{var sp=new URLSearchParams(location.search);if(sp.get('s'))s=sp.get('s');if(sp.get('c'))c=sp.get('c')}catch(e){}
+  var q=[];
+  if(/^[A-Za-z0-9-]{1,40}$/.test(s))q.push('t='+s.toLowerCase());
+  if(/^[A-Za-z0-9-]{4,40}$/.test(c))q.push('o='+c);
+  try{if(/^[A-Za-z0-9-]{4,40}$/.test(c))localStorage.setItem('shr_deep_o2',JSON.stringify({c:c,t:Date.now()}))}catch(e){}
+  location.replace('/'+(q.length?'?'+q.join('&'):''));
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
+</head>
+<body><div>⏳ جاري فتح العرض…<br><a href="/" style="color:#d4af37">لو ما فتحش اضغط هنا</a></div></body>
+</html>

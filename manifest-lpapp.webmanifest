@@ -1,0 +1,37 @@
+{
+  "name": "صفحات الشاهبندر",
+  "short_name": "صفحات شاهبندر",
+  "id": "shahbander-lp",
+  "start_url": "./lpapp.html?app=1",
+  "scope": "./lpapp",
+  "display": "standalone",
+  "background_color": "#0d1220",
+  "theme_color": "#0d1220",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "كل صفحات هبوط الشاهبندر لكل مجال تجاري في تطبيق واحد.",
+  "categories": [
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "icon-lp-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-lp-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-lp-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "handle_links": "not-preferred"
+}

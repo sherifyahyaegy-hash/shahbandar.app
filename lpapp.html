@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1220">
+<title>صفحات الشاهبندر</title>
+<link rel="manifest" href="manifest-lpapp.webmanifest">
+<link rel="icon" href="icon-lp-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-lp-192.png">
+<style>
+:root{--bg:#0d1220;--panel:#151b2e;--line:#27304a;--ink:#f3eedf;--gold:#d4af37}
+@media (prefers-color-scheme:light){:root{--bg:#f6f3ea;--panel:#fff;--line:#e2dcc8;--ink:#1c1a14}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+header img{width:34px;height:34px;border-radius:9px}header b{flex:1;font-size:17px}
+.dl{background:linear-gradient(135deg,#d4af37,#ecd488);color:#1a1404;border:0;border-radius:12px;padding:9px 14px;font:800 14px inherit;cursor:pointer}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--gold);border-color:var(--gold);color:#1a1404}
+main{flex:1;position:relative;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.7;pointer-events:none}
+.big{display:none;margin:10px;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#d4af37,#ecd488);color:#1a1404;font:800 19px inherit;cursor:pointer;text-align:center}
+</style>
+
+<meta name="description" content="صفحات هبوط جاهزة لكل مجال تجاري.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="شاهبندر">
+<meta property="og:title" content="صفحات الشاهبندر">
+<meta property="og:description" content="صفحات هبوط جاهزة لكل مجال تجاري.">
+<meta property="og:image" content="https://shahbander.app-souq.workers.dev/icon-lp-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://shahbander.app-souq.workers.dev/lpapp.html">
+<link rel="canonical" href="https://shahbander.app-souq.workers.dev/lpapp.html">
+<script>window.__shrNoBar=1</script></head>
+<body>
+<header><img src="icon-lp-192.png" alt=""><b>صفحات الشاهبندر</b><button class="dl" type="button" data-install>📲 نزّل التطبيق</button></header>
+<nav id="tabs" aria-label="المجالات"></nav>
+<main><div id="ld">بنحمّل الصفحات…</div><iframe id="fr" title="صفحة" loading="eager"></iframe></main>
+<script>
+(function(){
+var U='https://wmrcjzakirjxudtovkfh.supabase.co',K='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z';
+var fr=document.getElementById('fr'),tabs=document.getElementById('tabs'),ld=document.getElementById('ld'),pages=[];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function show(k){
+  [].forEach.call(tabs.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.k===k)});
+  ld.style.display='flex';fr.onload=function(){ld.style.display='none'};
+  fr.src='start.html'+(k&&k!=='main'?'?p='+encodeURIComponent(k):'');
+  try{history.replaceState(null,'','#'+k)}catch(e){}
+  try{localStorage.setItem('shr_lpapp_last',k)}catch(e){}
+}
+function draw(){
+  tabs.innerHTML=pages.map(function(p){return '<button type="button" data-k="'+esc(p.key)+'">'+esc(p.label||p.key)+'</button>'}).join('');
+  var want=(location.hash||'').slice(1);try{want=want||localStorage.getItem('shr_lpapp_last')||''}catch(e){}
+  var k=pages.some(function(p){return p.key===want})?want:(pages[0]&&pages[0].key)||'main';
+  show(k);
+}
+tabs.onclick=function(e){var b=e.target.closest('button');if(b)show(b.dataset.k)};
+fetch(U+'/rest/v1/rpc/public_platform_pages',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:'{}'})
+ .then(function(r){return r.json()}).then(function(d){pages=Array.isArray(d)&&d.length?d:[{key:'main',label:'الرئيسية'}];try{localStorage.setItem('shr_lpapp_pages',JSON.stringify(pages))}catch(e){}draw()})
+ .catch(function(){try{pages=JSON.parse(localStorage.getItem('shr_lpapp_pages')||'null')||[{key:'main',label:'الرئيسية'}]}catch(e){pages=[{key:'main',label:'الرئيسية'}]}draw()});
+})();
+</script>
+<script>
+(function(){var U='https://wmrcjzakirjxudtovkfh.supabase.co',K='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+fetch(U+'/rest/v1/rpc/public_pay_cfg',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(c){
+ var p=c.lpapp||{},r=document.documentElement.style,T={emerald:'#3ddc97',royal:'#7aa2ff'}[p.theme];if(T)r.setProperty('--gold',T);
+ var nav=document.getElementById('tabs');
+ if(p.notice||p.banner||p.video){var b=document.createElement('div');b.style.cssText='padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel);max-height:34vh;overflow:auto';
+  b.innerHTML=(p.notice?'<div style="font-weight:700;margin-bottom:6px">📢 '+esc(p.notice)+'</div>':'')+(p.banner?'<img src="'+esc(p.banner)+'" alt="" style="width:100%;border-radius:12px;display:block;margin-bottom:6px">':'')+(p.video?'<video src="'+esc(p.video)+'" controls muted playsinline style="width:100%;border-radius:12px;display:block"></video>':'');
+  nav.parentNode.insertBefore(b,nav.nextSibling)}
+ if(p.bg){var g=document.createElement(/\.(mp4|webm)(\?|$)/i.test(p.bg)?'video':'div');g.style.cssText='position:fixed;inset:0;z-index:-1;opacity:.2;width:100%;height:100%;object-fit:cover';if(g.tagName==='VIDEO'){g.src=p.bg;g.autoplay=g.muted=g.loop=g.playsInline=true}else{g.style.background='url("'+String(p.bg).replace(/"/g,'')+'") center/cover'}document.body.appendChild(g)}
+}).catch(function(){})})();
+</script>
+<script src="pwa.js" defer></script>
+<script src="/shiko-page.js" defer></script>
+<script>window.__shrLP={platform:true,mk:'lpapp',cfg:function(){return{}},inds:function(){return[]},fill:function(){location.href='/home.html#wiz'},tp:function(){return{id:'platform',name:'شاهبندر'}},go:function(){return'admin.html'},wa:function(t){return 'https://wa.me/201090809047?text='+encodeURIComponent(t||'')},faq:[]};</script><script src="shiko-3d.js" defer></script><script src="shiko.js" defer></script>
+<script src="/shr-embed.js" defer></script>
+</body>
+</html>

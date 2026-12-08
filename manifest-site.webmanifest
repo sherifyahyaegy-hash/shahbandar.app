@@ -1,0 +1,38 @@
+{
+  "name": "شاهبندر — موقع المنصة",
+  "short_name": "شاهبندر",
+  "id": "shahbander-site",
+  "start_url": "./home.html",
+  "scope": "./home",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "منصة تجار الجملة والقطاعي: متجر، طلبات، عروض، وروبوت مساعد.",
+  "categories": [
+    "business",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "icon-site-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-site-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-site-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "handle_links": "not-preferred"
+}

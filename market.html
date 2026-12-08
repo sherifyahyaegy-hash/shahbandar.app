@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سوق شاهبندر</title><meta name="description" content="ابحث في منتجات تجار شاهبندر في مكان واحد.">
+<style>:root{--bg:#0f1424;--p:#1b2338;--l:#27304a;--t:#eef1fa;--m:#9aa5c4;--g:#d4af37}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.6 system-ui,Tahoma,sans-serif}main{max-width:760px;margin:auto;padding:14px}h1{font-size:22px}input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--l);background:var(--p);color:var(--t);font:inherit}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}a.c{display:block;background:var(--p);border:1px solid var(--l);border-radius:14px;padding:12px;color:var(--t);text-decoration:none}a.c small{color:var(--m)}.m{color:var(--m)}</style></head>
+<body><main><h1>🛍 سوق شاهبندر</h1><input id="q" placeholder="دوّر على منتج…" autocomplete="off"><div class="g" id="g"></div><div class="m" id="e" style="margin-top:12px"></div><p class="m"><a href="home.html" style="color:var(--g)">← موقع المنصة</a></p></main>
+<script>
+(function(){var U='https://wmrcjzakirjxudtovkfh.supabase.co',K='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',tm;
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function go(){var q=document.getElementById('q').value.trim();fetch(U+'/rest/v1/rpc/market_search',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_q:q||null,p_limit:60})}).then(function(r){return r.json()}).then(function(l){if(!Array.isArray(l))l=[];document.getElementById('g').innerHTML=l.map(function(x){return'<a class="c" href="index.html?t='+encodeURIComponent(x.slug)+'&pr='+encodeURIComponent(x.pid)+'"><b>'+E(x.product)+'</b><br><small>🏪 '+E(x.store)+'</small></a>'}).join('');document.getElementById('e').textContent=l.length?'':'مفيش نتايج دلوقتي.'}).catch(function(){document.getElementById('e').textContent='تعذّر التحميل.'})}
+document.getElementById('q').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(go,300)});go();
+})();
+</script></body></html>

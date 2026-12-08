@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/shr-fs.js"></script>
+<meta name="robots" content="noindex,nofollow">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مركز تطبيقات شاهبندر</title>
+<meta name="description" content="مركز تطبيقات شاهبندر: متجر الزبون، لوحة التاجر، برج التحكم، وموقع المنصة. نزّل أي تطبيق بضغطة واحدة.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest-hub.webmanifest">
+<link rel="apple-touch-icon" href="icon-hub-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--p:#131a2e;--l:#27314e;--g:#d4af37;--g2:#f1dc8f;--t:#f3efe3;--m:#a9b1c6}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.8 'IBM Plex Sans Arabic',Tahoma,sans-serif;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+.w{max-width:640px;margin:0 auto}
+h1,h2{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif}
+h1{font-size:30px;line-height:1.3;margin:6px 0 6px;color:var(--g2)}h2{font-size:20px;margin:0 0 4px}
+.sub{color:var(--m);margin:0 0 18px}
+.app{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:56px 1fr;gap:4px 14px;align-items:center}
+.app img{width:56px;height:56px;border-radius:14px;grid-row:span 2}
+.app p{margin:0;color:var(--m);font-size:14px}
+.app .go{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;background:var(--g);color:#1a1404;text-decoration:none;font:inherit;font-weight:700;border-radius:12px;padding:11px 18px;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--t);border:1px solid var(--l)}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--g);color:#1a1404;font-weight:700;font-size:14px;margin-inline-end:8px}
+.box{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:12px 16px;margin:12px 0}
+ol{padding-inline-start:20px;margin:6px 0}li{margin:4px 0}
+code{background:#0006;padding:1px 6px;border-radius:6px;font-size:14px;direction:ltr;unicode-bidi:embed}
+.ok{color:#69db7c}.bad{color:#ff8787}
+a:focus-visible,button:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.idc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.idc button{font:inherit;cursor:pointer;border:1px solid var(--bd,#2a3550);background:transparent;color:inherit;border-radius:99px;padding:8px 12px;min-height:44px}.idc button.on{border-color:#69db7c;background:rgba(105,219,124,.14)}.ids-r{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--bd,#2a3550);flex-wrap:wrap}.ids-r small{opacity:.75;overflow-wrap:anywhere}.ids-r button{font:inherit;cursor:pointer;min-height:40px;border-radius:10px;border:1px solid #c0392b;background:transparent;color:#ff8a80;padding:4px 12px}</style>
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="شاهبندر">
+<meta property="og:title" content="مركز تطبيقات شاهبندر">
+<meta property="og:description" content="متجر الزبون، لوحة التاجر، برج التحكم، وموقع المنصة. نزّل أي تطبيق بضغطة.">
+<meta property="og:image" content="https://shahbander.app-souq.workers.dev/icon-hub-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://shahbander.app-souq.workers.dev/apps.html">
+<link rel="canonical" href="https://shahbander.app-souq.workers.dev/apps.html">
+</head>
+<body>
+<div class="w">
+<h1>مركز تطبيقات شاهبندر</h1>
+<p class="sub">كل تطبيق بيتنزّل لوحده على الشاشة الرئيسية ويفتح كتطبيق مستقل، ومفيش تطبيق بيفتح التاني.</p>
+
+<div class="app hubself" id="hubSelf"><img src="icon-hub-192.png" alt="" width="56" height="56"><h2>ثبّت المركز نفسه</h2><p>عشان يفضل المركز على موبايلك وتنزّل منه باقي التطبيقات وقت ما تحب.</p><div class="go"><button class="btn" type="button" data-install hidden>📲 ثبّت المركز</button></div></div>
+
+<div class="box" id="diag" aria-live="polite">بنفحص موبايلك...</div>
+
+<h2 id="orderT" style="margin-top:18px">نزّل بالترتيب ده</h2>
+<p class="sub" id="orderS">دوس <b>«📲 نزّل التطبيق»</b> على أي تطبيق، هيفتح وتظهرلك نافذة فيها زرار التنزيل الكبير، دوس عليه ووافق. مفيش داعي للنقط التلاتة.</p>
+<div id="ids" class="box" hidden></div>
+<div id="list"><div class="box" id="loadApps">بنحمّل التطبيقات…</div></div>
+
+<div class="box"><b>ملحوظة:</b> كل تطبيق مستقل بأيقونته ونطاقه. لو تطبيق قديم متنزّل قبل التحديث امسحه ونزّله تاني من هنا.</div>
+
+<div class="box"><b>إزاي أثبّت؟</b>
+<ol>
+<li>افتح الرابط في <b>كروم العادي</b> (مش التصفح الخفي، ومش من جوه فيسبوك أو واتساب).</li>
+<li>هيظهر زرار <b>«📲 نزّل التطبيق»</b> في الصفحة. دوس عليه ووافق.</li>
+<li>لو ما ظهرش: النقط التلاتة فوق ثم <b>«تثبيت التطبيق»</b>.</li>
+<li>آيفون: سفاري ثم زرار المشاركة ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+</ol></div>
+
+<div class="box"><b>لو بيقول «التطبيق متنزّل قبل كده» وانت مش شايفه</b>
+<ol>
+<li>امسح أيقونة التطبيق القديمة من الشاشة الرئيسية.</li>
+<li>في كروم اكتب في شريط العنوان <code>chrome://webapks</code> وتأكد إن مفيش حاجة باسم شاهبندر.</li>
+<li>اقفل كروم تمامًا وافتحه تاني.</li>
+<li>نزّل بالترتيب: برج، لوحة، موقع، متجر.</li>
+</ol></div>
+
+<p style="text-align:center"><a class="btn alt" href="home.html">موقع شاهبندر</a></p>
+</div>
+<script>
+(function(){
+function std(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+var d=document.getElementById('diag'),rows=[];
+function row(ok,t){rows.push('<div class="'+(ok?'ok':'bad')+'">'+(ok?'✔ ':'✖ ')+t+'</div>')}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),chrome=/chrome|crios|edg/i.test(navigator.userAgent),inapp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok/i.test(navigator.userAgent);
+row(location.protocol==='https:'||location.hostname==='localhost','الاتصال آمن (https)');
+row(!std(),std()?'إنت فاتح الصفحة دي من جوه تطبيق منزّل (طبيعي)':'إنت فاتح من المتصفح (تمام للتنزيل)');
+row(!inapp,inapp?'الرابط مفتوح جوه تطبيق تاني (فيسبوك/واتساب...). افتحه من كروم.':'مش مفتوح جوه تطبيق تاني');
+if(!ios)row(chrome,chrome?'المتصفح بيدعم التنزيل':'المتصفح ده ممكن ما يدعمش التنزيل: استخدم كروم');
+row('serviceWorker' in navigator,'الخدمة اللي بتخلي التطبيق يشتغل من غير نت متاحة');
+function fin(priv){if(priv)row(false,'شكلك في التصفح الخفي: كروم ما بيعرضش التنزيل هناك. افتح الرابط في نافذة عادية.');d.innerHTML=rows.join('')}
+if(navigator.storage&&navigator.storage.estimate){navigator.storage.estimate().then(function(e){fin(e&&e.quota&&e.quota<120*1024*1024&&!ios)}).catch(function(){fin(false)})}else fin(false);
+})();
+</script>
+<script src="pwa.js" defer></script><script src="cfg.js" defer></script><script>
+(function(){var U='https://wmrcjzakirjxudtovkfh.supabase.co',K='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',t='';
+var TOKS=[],SESS=[],RL={tower:'👑 الأدمن (البرج)',merchant:'🏪 التاجر',store:'🛍 الزبون'};function jwtEmail(a){try{var p=JSON.parse(decodeURIComponent(escape(atob(a.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));return p.email||p.phone||''}catch(e){return''}}try{['tower','merchant','store'].forEach(function(role){var k='sb-shr-'+role+'-auth-token';try{var j=JSON.parse(localStorage.getItem(k)||'null'),a=j&&(j.access_token||(j.currentSession&&j.currentSession.access_token));if(a&&(!j.expires_at||j.expires_at*1000>Date.now()+30000)&&TOKS.indexOf(a)<0){TOKS.push(a);SESS.push({role:role,key:k,tok:a,email:jwtEmail(a)||((j.user&&j.user.email)||'')})}}catch(e){}});t=TOKS[0]||''}catch(e){}
+var ORD={tower:['tower','admin','site','store','lp','partner','aff'],merchant:['admin','store','site','lp','partner','aff','tower'],pub:['site','store','partner','aff','lp','admin','tower']};
+function arrange(a,roles,apps){
+ var list=document.getElementById('list'),cards=[].slice.call(list.querySelectorAll('.app'));
+ var mode=(a.tower===true)?'tower':(a.admin===true?'merchant':'pub');
+ var needs={};(apps||[]).forEach(function(x){if(x.needs)needs[x.key]=x.needs});
+ var has=function(k){if(needs[k]==='tower'&&a.tower!==true)return false;return a[k]!==false};
+ var order=ordFor(cards.map(function(c){return c.getAttribute('data-k')}),mode),n=0;
+ order.forEach(function(k){var c=list.querySelector('[data-k="'+k+'"]');if(!c)return;list.appendChild(c);if(!has(k)){c.style.display='none';return}n++;var sp=c.querySelector('.n');if(sp)sp.textContent=n});
+ var first=list.querySelector('.app:not([style*="none"])');
+ if(first&&!first.querySelector('.first')){var h=first.querySelector('h2');var b=document.createElement('small');b.className='first';b.textContent=' ← ابدأ بيه';b.style.cssText='color:#69db7c;font-size:13px;margin-inline-start:6px';h.appendChild(b)}
+ if(!first){var m=document.createElement('div');m.className='box';m.textContent='مفيش تطبيقات متاحة لحسابك دلوقتي. ادخل بحسابك أول.';list.appendChild(m)}
+ var T=document.getElementById('orderT');
+ if(T)T.textContent=mode==='tower'?'نزّل بالترتيب ده (أدمن)':mode==='merchant'?'نزّل بالترتيب ده (تاجر)':'تطبيقات متاحة ليك';
+}
+var FALLBACK=[{key:'admin',name:'لوحة التاجر',desc:'الطلبات والمنتجات والعروض والعملاء.',page:'admin.html',icon:'icon-admin-192.png'},{key:'store',name:'متجر الزبون',desc:'قايمة الأسعار والطلب.',page:'shop.html',icon:'icon-app-192.png'},{key:'site',name:'موقع المنصة',desc:'التعريف بشاهبندر والباقات والتسجيل.',page:'home.html',icon:'icon-site-192.png'},{key:'partner',name:'شريك المنصة',desc:'ادعُ التجار للمنصة واكسب من اشتراكاتهم.',page:'partners.html',icon:'icon-partner-192.png'},{key:'aff',name:'مسوّق المنتجات',desc:'اكسب عمولة من منتجات التجار.',page:'aff.html',icon:'icon-aff-192.png',feat:'affiliate_app'},{key:'lp',name:'صفحات الشاهبندر',desc:'صفحات الهبوط.',page:'lpapp.html',icon:'icon-lp-192.png'},{key:'lpm',name:'هبوط التاجر',desc:'صفحة هبوط متجرك: تعديل ومعاينة ومشاركة.',page:'lpm.html',icon:'icon-lpm-192.png',feat:'lpm_app'}];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var FEAT={};
+function draw(apps){var list=document.getElementById('list');apps=apps.filter(function(x){return !window.ShrFS||ShrFS.on(x.feat||FEAT[x.key]||'_')});list.innerHTML=apps.map(function(x){return '<div class="app" data-app="'+esc(x.key)+'" data-k="'+esc(x.key)+'"'+(x.needs?' data-needs="'+esc(x.needs)+'"':'')+'><img src="'+esc(x.icon)+'" alt="" width="56" height="56"><h2><span class="n"></span>'+esc(x.name)+'</h2><p>'+esc(x.desc||'')+'</p><div class="go"><a class="btn" href="'+esc(x.page)+'?install=1&auto=1">📲 نزّل التطبيق</a><a class="btn alt" href="'+esc(x.page)+'">فتح</a></div></div>'}).join('')}
+function ordFor(keys,mode){var base=ORD[mode]||[];var out=base.filter(function(k){return keys.indexOf(k)>-1});keys.forEach(function(k){if(out.indexOf(k)<0)out.push(k)});return out}
+function go(apps){if(window.ShrFS&&!ShrFS.on('hub_apps')){document.getElementById('list').innerHTML='<div class="box">مركز التطبيقات متوقف مؤقتًا من إدارة المنصة.</div>';return}draw(apps);
+ var one=function(tk){return fetch(U+'/rest/v1/rpc/my_apps_access',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+(tk||K),'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()}).catch(function(){return null})};
+ var ALL=null,VIEW='all';
+ function merge(rs){var A={},R=[],hid={};rs.forEach(function(d){var a=(d&&d.apps)||{};(d&&d.roles||[]).forEach(function(x){if(R.indexOf(x)<0)R.push(x)});Object.keys(a).forEach(function(k){if(a[k]===true)A[k]=true;else if(a[k]===false)hid[k]=1;else if(!(k in A))A[k]=a[k]})});Object.keys(hid).forEach(function(k){if(!(k in A))A[k]=false});return{A:A,R:R}}
+ function show(rs,apps){draw(apps);var m=merge(rs);arrange(m.A,m.R,apps)}
+ function strip(rs,apps){var box=document.getElementById('ids');if(!SESS.length){box.hidden=true;return}box.hidden=false;
+  box.innerHTML='<b>🪪 حساباتك على الجهاز ده</b><p class="sub" style="margin:4px 0">اختار تدخل بأنهي دور عشان نعرضلك تطبيقاته بس، أو «الكل».</p><div class="idc"><button type="button" data-v="all" class="'+(VIEW==='all'?'on':'')+'">الكل</button>'+SESS.map(function(x){return'<button type="button" data-v="'+x.role+'" class="'+(VIEW===x.role?'on':'')+'">'+RL[x.role]+'</button>'}).join('')+'</div>'+SESS.map(function(x){return'<div class="ids-r"><span>'+RL[x.role]+' <small dir="ltr">'+esc(x.email||'')+'</small></span><button type="button" data-out="'+x.role+'">خروج</button></div>'}).join('');
+  [].forEach.call(box.querySelectorAll('[data-v]'),function(b){b.onclick=function(){VIEW=b.getAttribute('data-v');var sel=VIEW==='all'?rs:[rs[SESS.map(function(x){return x.role}).indexOf(VIEW)]];show(sel,apps);strip(rs,apps)}});
+  [].forEach.call(box.querySelectorAll('[data-out]'),function(b){b.onclick=function(){var r=b.getAttribute('data-out'),x=SESS.filter(function(y){return y.role===r})[0];if(!x)return;b.disabled=true;fetch(U+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+x.tok}}).catch(function(){}).then(function(){try{localStorage.removeItem(x.key)}catch(e){}location.reload()})}})}
+ Promise.all((TOKS.length?TOKS:[null]).map(one)).then(function(rs){ALL=rs;show(rs,apps);strip(rs,apps)}).catch(function(){arrange({tower:false,admin:false},[],apps)})}
+(window.ShrFS?ShrFS.ready:Promise.resolve()).then(function(){return fetch('apps.json?v='+Date.now(),{cache:'no-store'})}).then(function(r){return r.json()}).then(function(j){go((j&&j.apps&&j.apps.length)?j.apps:FALLBACK)}).catch(function(){go(FALLBACK)})})();
+</script>
+<script>(function(){try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){var h=document.getElementById('hubSelf');if(h)h.style.display='none'}}catch(e){}})()</script>
+
+<script src="back.js" defer></script>
+<script src="/shiko-page.js" defer></script>
+<script>window.__shrLP={platform:true,mk:'apps',cfg:function(){return{}},inds:function(){return[]},fill:function(){location.href='/home.html#wiz'},tp:function(){return{id:'platform',name:'شاهبندر'}},go:function(){return'admin.html'},wa:function(t){return 'https://wa.me/201090809047?text='+encodeURIComponent(t||'')},faq:[]};</script><script src="shiko-3d.js" defer></script><script src="shiko.js" defer></script>
+<script src="shr-backgd.js"></script>
+</body>
+</html>

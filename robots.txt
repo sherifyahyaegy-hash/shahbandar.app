@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /platform.html
+Disallow: /tools.html
+Disallow: /apps.html
+
+Sitemap: https://shahbander.app-souq.workers.dev/sitemap.xml

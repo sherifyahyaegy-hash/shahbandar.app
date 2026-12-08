@@ -1,0 +1,15 @@
+/p/:slug  /lp?t=:slug  302
+/o/:s/:c  /o?s=:s&c=:c  302
+/o/:c     /o?c=:c  302
+/p/:slug/r/:ref  /lp?t=:slug&ref=:ref  302
+/p/:slug/a/:aff  /lp?t=:slug&aff=:aff  302
+/s/:slug/:pr/a/:aff/u/:src  /?t=:slug&pr=:pr&aff=:aff&utm_source=:src&utm_medium=share  302
+/s/:slug/a/:aff/u/:src  /?t=:slug&aff=:aff&utm_source=:src&utm_medium=share  302
+/s/:slug/:pr/a/:aff  /?t=:slug&pr=:pr&aff=:aff  302
+/s/:slug/a/:aff  /?t=:slug&aff=:aff  302
+/s/:slug/:pr  /?t=:slug&pr=:pr  302
+/s/:slug  /?t=:slug  302
+/pay  /admin.html#pay  302
+/pay.html  /admin.html#pay  302
+/payment  /admin.html#pay  302
+/payments  /admin.html#pay  302

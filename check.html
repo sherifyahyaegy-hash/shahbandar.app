@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/shr-sess.js"></script><script src="shr-exportwatch.js"></script><script src="/shr-fs.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d1220">
+<title>مختبر الفحص | الشاهبندر</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1220;--pn:#151b2e;--ln:#27304a;--ink:#f3eedf;--mt:#98a1b6;--ok:#37c983;--no:#ff6b6b;--wn:#f5b942;--gd:#d4af37}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.7 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 60px}
+main{max-width:680px;margin:0 auto}
+h1{font-size:24px;color:var(--gd);margin:6px 0 4px}
+h2{font-size:17px;color:var(--gd);margin:18px 0 6px}
+p.s,.mt{color:var(--mt);font-size:14px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--gd);background:transparent;color:var(--gd);padding:10px 14px}
+button.m{background:var(--gd);color:#1a1504;font-weight:700;width:100%;font-size:18px;padding:14px}
+button.on{background:var(--gd);color:#1a1504;font-weight:700}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
+input[type=text]{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--ln);background:#0d1220;color:var(--ink);font:inherit;direction:ltr;text-align:start}
+.box{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;margin-top:10px}
+.box label{display:block;margin:3px 0;font-size:15px}
+.box label small{color:var(--mt)}
+.t{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;margin-top:8px}
+.t b{display:block}.t span{color:var(--mt);font-size:14px;word-break:break-word}
+.t.ok{border-inline-start:5px solid var(--ok)}.t.no{border-inline-start:5px solid var(--no)}.t.wn{border-inline-start:5px solid var(--wn)}
+details{background:#0f1526;border:1px solid var(--ln);border-radius:14px;padding:6px 12px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+#sum{margin-top:14px;font-size:18px;font-weight:700;text-align:center}
+#bar{height:8px;background:var(--ln);border-radius:6px;margin-top:10px;overflow:hidden;display:none}#bar i{display:block;height:100%;width:0;background:var(--gd);transition:width .2s}
+#cur{font-size:13px;color:var(--mt);text-align:center;min-height:20px}
+.warn{color:var(--wn);font-size:13px}
+</style>
+<script src="/guard.js" defer></script>
+<link rel="manifest" href="manifest-lab.webmanifest"><link rel="apple-touch-icon" href="icon-lab-192.png">
+</head>
+<body>
+<main>
+<h1>🧪 مختبر الفحص الشامل</h1>
+<p class="s">بيجرّب المنصة بالنيابة عنك: ملفات، أخطاء كود، سرعة، قاعدة البيانات، تيليجرام، وصفحات التجار. مبيعملش حسابات ولا بيغيّر أي بيانات.</p>
+
+<h2>1) إيه اللي نفحصه؟</h2>
+<div class="row"><button id="pq" type="button">⚡ سريع</button><button id="pf" type="button">🔬 شامل</button><button id="pz" type="button">🔬+ شامل مع فتح صفحات التجار</button></div>
+<div class="box" id="chk"></div>
+
+<h2>2) على أنهي تجار؟</h2>
+<div class="row"><button id="m0" type="button">بدون تجار</button><button id="m1" type="button">كل التجار</button><button id="m2" type="button">تجار معيّنين</button></div>
+<div class="box" id="mbox"></div>
+<div class="row"><input id="sl" type="text" placeholder="أضف اسم تاجر يدويًا (زي nour)" autocomplete="off" autocapitalize="none"><button id="ad" type="button" style="flex:0 0 auto">➕</button></div>
+
+<div class="row" style="margin-top:16px"><button class="m" id="go" type="button">ابدأ الفحص</button></div>
+<div class="row"><button id="stp" type="button" hidden>⏹ إيقاف</button></div>
+<div id="bar"><i></i></div><div id="cur"></div>
+<div id="sum"></div>
+<div id="dif"></div>
+<div id="out"></div>
+<h2>3) تجارب بزرار (المختبر بيجرّب بدالك على الموبايل ده)</h2>
+<p class="s">دوس على أي زرار ويطلعلك النتيجة. التجارب اللي بتطلب إذن (مايك، كاميرا، إشعارات) هتسأل المتصفح، وبتتقفل فورًا بعد التجربة.</p>
+<div class="row" style="flex-wrap:wrap"><button type="button" data-xp="all">⚡ شغّل اللي مبيطلبش إذن</button><button type="button" data-xp="scr">📱 الشاشة</button><button type="button" data-xp="net">🌐 السرعة</button><button type="button" data-xp="sto">💾 التخزين</button><button type="button" data-xp="sw">⚙️ Service Worker</button><button type="button" data-xp="app">📲 وضع التطبيق</button><button type="button" data-xp="clip">📋 النسخ</button><button type="button" data-xp="shr">🔗 المشاركة</button><button type="button" data-xp="vib">📳 الاهتزاز</button><button type="button" data-xp="spk">🔊 الصوت والكلام</button><button type="button" data-xp="bar">🏷 الباركود</button><button type="button" data-xp="mic">🎤 المايك</button><button type="button" data-xp="cam">📷 الكاميرا</button><button type="button" data-xp="ntf">🔔 الإشعارات</button><button type="button" data-xp="img">🖼 صورة</button><input type="file" id="xpf" accept="image/*,video/*" hidden></div>
+<div id="xp"></div>
+<div class="row"><button id="xpc" type="button" hidden>📋 انسخ نتيجة التجارب</button></div>
+<h2>4) 🔧 إصلاح الأخطاء البسيطة (المختبر بيصلّحها بنفسه)</h2>
+<p class="s">دي إصلاحات آمنة ما بتمسحش بيانات التجار ولا الطلبات. كل زرار بيقولك عمل إيه.</p>
+<div class="row" style="flex-wrap:wrap"><button type="button" data-fx="sw">🔄 حدّث التطبيق (امسح الكاش وسجّل الخدمة من الأول)</button><button type="button" data-fx="dm">🖥 صفّر تصحيح سطح المكتب</button><button type="button" data-fx="shk">🤖 رجّع إعدادات شيكو الافتراضية</button><button type="button" data-fx="ls">🧹 امسح بيانات الواجهة القديمة (من غير ما يطلّعك)</button><button type="button" data-fx="flg">🚩 حدّث مفاتيح الميزات من القاعدة</button><button type="button" data-fx="bk">💾 خد نسخة احتياطية للقاعدة</button><button type="button" data-fx="all">⚡ نفّذ كل الإصلاحات الآمنة</button></div>
+<div id="fxo"></div>
+<div class="row"><button id="cp" type="button" hidden>📋 انسخ المشاكل بس وابعتها لكلود</button><button id="ca" type="button" hidden>📋 انسخ كل النتيجة</button></div>
+</main>
+<script src="/shr-safe.js"></script><script src="/lab-aff.js"></script>
+<script>
+(function(){
+'use strict';
+var URL_='https://wmrcjzakirjxudtovkfh.supabase.co',KEY='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z';
+  /* Z.10.29.14: بوابة المختبر المستقلة: لو مفيش جلسة برج صالحة بتظهر شاشة دخول (إيميل + كلمة سر) داخل المختبر نفسه، بنفس مفتاح جلسة البرج، وبتتأكد بـadmin_me إن الحساب أدمن. */
+  (function(){
+    var SK='sb-shr-tower-auth-token',ov=document.createElement('div');
+    ov.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#0d1220;color:#f3eedf;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:16px/1.7 sans-serif;direction:rtl;overflow:auto';
+    ov.textContent='جاري التحقق من دخولك…'; document.body.appendChild(ov);
+    function H(t){return {'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(t||KEY)}}
+    function save(j){try{if(j&&j.access_token){j.expires_at=j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600);localStorage.setItem(SK,JSON.stringify(j))}}catch(e){}}
+    function me(tok){return fetch(URL_+'/rest/v1/rpc/admin_me',{method:'POST',headers:H(tok),body:'{}'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+    function refresh(rt){return fetch(URL_+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H(),body:JSON.stringify({refresh_token:rt})}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+    function form(msg){
+      ov.innerHTML='<div style="max-width:340px;width:100%"><div style="font-size:40px">🧪</div><b style="font-size:20px;color:#ecd488">مختبر شاهبندر</b><p style="opacity:.85;margin:6px 0 14px">دخول الأدمن بس. ادخل بنفس حساب برج التحكم.</p><div id="lbm" style="color:#ff8a80;min-height:22px">'+(msg||'')+'</div><input id="lbe" type="email" dir="ltr" placeholder="الإيميل" autocomplete="username" style="width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #27304a;background:#151b2e;color:#fff;margin:5px 0"><input id="lbp" type="password" dir="ltr" placeholder="كلمة السر" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #27304a;background:#151b2e;color:#fff;margin:5px 0"><button id="lbg" type="button" style="width:100%;padding:14px;border:0;border-radius:12px;background:#d4af37;color:#1a1404;font:800 17px sans-serif;cursor:pointer;margin-top:8px">دخول</button><p style="margin-top:14px"><a href="/platform" style="color:#d4af37">أو افتح برج التحكم</a></p></div>';
+      var go=function(){var e=document.getElementById('lbe').value.trim(),p=document.getElementById('lbp').value;if(!e||!p){document.getElementById('lbm').textContent='اكتب الإيميل وكلمة السر.';return}
+        var bt=document.getElementById('lbg');bt.disabled=true;bt.textContent='جاري الدخول…';
+        fetch(URL_+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:e,password:p})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
+          if(!x.ok||!x.j.access_token){bt.disabled=false;bt.textContent='دخول';document.getElementById('lbm').textContent='الإيميل أو كلمة السر غلط.';return}
+          me(x.j.access_token).then(function(d){if(d){save(x.j);ov.remove()}else{bt.disabled=false;bt.textContent='دخول';document.getElementById('lbm').textContent='الحساب ده مش أدمن في برج التحكم، أو لسه محتاج التحقق الثنائي (ادخل من البرج مرة).'}})
+        }).catch(function(){bt.disabled=false;bt.textContent='دخول';document.getElementById('lbm').textContent='مفيش اتصال بالسيرفر. جرّب تاني.'});};
+      document.getElementById('lbg').onclick=go;document.getElementById('lbp').onkeydown=function(ev){if(ev.key==='Enter')go()};
+    }
+    var j=null;try{j=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+    if(!j||!j.access_token)return form('');
+    me(j.access_token).then(function(d){if(d)return ov.remove();
+      if(j.refresh_token)return refresh(j.refresh_token).then(function(n){if(!n)return form('الجلسة انتهت، ادخل تاني.');return me(n.access_token).then(function(d2){if(d2){save(n);ov.remove()}else form('الحساب ده مش أدمن.')})});
+      form('الجلسة انتهت، ادخل تاني.')});
+  })();
+
+function $(i){return document.getElementById(i)}
+var out=$('out'),R=[],G={},STOP=false,M=null,TM={};
+var CHK=[
+ ['الجهاز والمتصفح',[['scr','عرض الشاشة ووضع سطح المكتب'],['ver','إصدار الملفات مقابل نسخة الجهاز'],['brw','إمكانيات المتصفح (نسخ، مشاركة، إشعارات، اتصال)'],['sto','التخزين ومساحته']]],
+ ['الملفات والكود',[['fil','كل ملفات الموقع موجودة ونسخها صح'],['syn','أخطاء صياغة في كود كل الصفحات'],['old','الاسم القديم للدومين في أي ملف أو رابط'],['reg','أحجام كل الملفات والتغيّر عن آخر فحص'],['tls','صفحتا الأدوات: تكرار وزرار الرجوع'],['grd','حارس الميزات: كل ميزة مسجّلة لسه موجودة + مفاتيح البرج'],['ref','ملفات الصفحات المرجعية الناقصة (صور، سكريبتات)'],['pwa','التثبيت كتطبيق (manifest وأيقونات وsw.js)'],['sec','فحص أمان: مفاتيح سرية متسرّبة في الملفات'],['spd','سرعة وحجم الصفحات']]],
+ ['السيرفر',[['dbc','الاتصال بالقاعدة وسرعتها'],['sig','التسجيل التجريبي مفتوح'],['edg','سيرفر تيليجرام بيرد']]],
+ ['المنصة',[['plt','صفحة المنصة start.html'],['shk','شيكو (shiko.js)'],['fpg','فتح الصفحات الرئيسية وكشف أخطائها (index, admin, platform)']]],
+ ['الدعم والنمو',[['sup','دوال الدعم والترقية والدعوة والشحن في القاعدة'],['ntc','شريط إعلان البرج'],['rds','لينك العروض /o/ والرابط الرئيسي']]],
+ ['أضيف في Z.10.28',[['lnk','لينكات المنصة الرئيسية بتفتح صح (الرئيسي، البرج، اللوحة، المركز...)'],['mnf','التطبيقات: كل manifest نطاقه وأيقونته ومعرّفه سليمين ومش متداخلين'],['hub','مركز التطبيقات بيضم كل التطبيقات المسجّلة'],['ovf','عرض الصفحات على الموبايل (مفيش عنصر أعرض من الشاشة)'],['gbk','حماية القاعدة: نسخة احتياطية حديثة ودوال النسخ'],['mdq','مكتبات التجار: دالة الحصة وجدول المكتبة'],['aif','شيكو: الدالة الذكية شغّالة وبتفهم الأنثى والمذكر']]],
+ ['أضيف في Z.10.29',[['fsk','مفاتيح الميزات: كل مفتاح موجود ومربوط بالواجهات'],['shp','شيكو موجود في كل الصفحات'],['rdp','لينك /p/ بيوصّل للصفحة الصح مع اسم التاجر'],['fld','صور المجالات موجودة'],['aff','أفيليت المنتجات: الدوال والمتجر والتطبيق']]],  ['أضيف في Z.10.29.17',[['shl','شيكو: سجل الصحة والتقييم والأسئلة بلا إجابة شغّالين'],['sqa','شيكو: عينة من 100 سؤال (رد سليم)']]],  ['أضيف في Z.10.29.7',[['ses','جلسات الأدوار: مفتاح لكل دور وترحيل القديم'],['ico','كل تطبيق بأيقونة مستقلة'],['ins','زرار «نزّل التطبيق» ظاهر في كل تطبيق'],['adb','زرار أضف: تشخيص الاختفاء والتباين (بيسألك على slug المتجر)'],['ofr','العروض ما بتتمسحش عند التحديث'],['mkc','شيكو بسياق المسوّق <small class="warn">(بيعمل طلب ذكاء اصطناعي واحد)</small>'],['shh','لوحة صحة شيكو في البرج'],['shpm','shop.html مطابق لـindex.html'],['rdr','start_url كل تطبيق جوه نطاقه (تحويلات Cloudflare)'],['csy','سلة الزبون على السيرفر: الزائر ما يقدرش يقراها'],['mkp','تطبيقا المسوّقين مفصولين (partners وaff) ومكتبة مشتركة'],['prm','مصدر واحد للعروض في شيكو (promoAll) وقاعدة ؟ العربية'],['secdb','قفل الدوال الإدارية ورؤوس الأمان والمكتبات المحلية'],['plk','تتبع لينكات المنتجات والإحصائيات'],['sel','اختبارات قاعدة البيانات: المخزون والنقاط وصلاحيات الموظف'],['esg','service_role يقدر يكتب في كل جدول بتكتب فيه Edge ويستدعي دوالها (ريجريشن أمني)'],['afi','أمان المسوّقين والأفيليت: جدول مستقل وصلاحيات وجلسات مهشّرة']]],
+ ['التجار',[['mlp','بيانات صفحة الهبوط وحالتها'],['mpp','اللينك المختصر /p/اسم-التاجر'],['mfr','فتح صفحة التاجر ومتجره فعليًا وكشف أخطائهم <small class="warn">(ممكن يتحسب زيارة في أرقامه)</small>']]]
+];
+var ALL=[];CHK.forEach(function(g){g[1].forEach(function(x){ALL.push(x[0])})});
+var QUICK=['scr','ver','brw','fil','old','grd','dbc','mlp','mpp','esg'];
+var FULL=ALL.filter(function(k){return k!=='mfr'});
+var sel={},mmode=0,pick={},tenants=[],manual=[];
+function ls(k,v){try{if(v===undefined){return localStorage.getItem(k)}if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
+function drawChk(){var h='';CHK.forEach(function(g){h+='<b style="color:var(--gd)">'+g[0]+'</b>';g[1].forEach(function(x){h+='<label><input type="checkbox" data-k="'+x[0]+'" '+(sel[x[0]]?'checked':'')+'> '+x[1]+'</label>'})});$('chk').innerHTML=h;
+ [].forEach.call($('chk').querySelectorAll('input'),function(i){i.onchange=function(){sel[i.dataset.k]=i.checked;ls('shr_lab_sel',JSON.stringify(sel))}})}
+function setSel(a){sel={};a.forEach(function(k){sel[k]=1});ls('shr_lab_sel',JSON.stringify(sel));drawChk()}
+function loadTenants(){var a=[];try{a=JSON.parse(ls('shr_lab_tenants')||'[]')}catch(e){}tenants=Array.isArray(a)?a:[];try{manual=JSON.parse(ls('shr_lab_manual')||'[]')}catch(e){manual=[]}
+ manual.forEach(function(s){if(!tenants.some(function(t){return t.slug===s}))tenants.push({slug:s,name:s,status:'?'})})}
+function drawM(){['m0','m1','m2'].forEach(function(id,i){$(id).className=i===mmode?'on':''});var b=$('mbox');
+ if(!tenants.length){b.innerHTML='<span class="mt">مفيش تجار متسجّلين هنا. افتح المختبر من زرار 🧪 في برج التحكم عشان قايمة كل التجار تظهر، أو أضف تاجر يدويًا تحت.</span>';return}
+ if(mmode===0){b.innerHTML='<span class="mt">مش هنفحص تجار.</span>';return}
+ if(mmode===1){b.innerHTML='<span class="mt">هنفحص كل التجار ('+tenants.length+'): '+tenants.map(function(t){return t.slug}).join('، ')+'</span>';return}
+ b.innerHTML=tenants.map(function(t){return '<label><input type="checkbox" data-s="'+t.slug+'" '+(pick[t.slug]?'checked':'')+'> <b>'+esc(t.name||t.slug)+'</b> <small>('+esc(t.slug)+' · '+esc(t.status||'')+')</small></label>'}).join('');
+ [].forEach.call(b.querySelectorAll('input'),function(i){i.onchange=function(){pick[i.dataset.s]=i.checked}})}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function chosen(){if(mmode===0)return[];if(mmode===1)return tenants.slice();return tenants.filter(function(t){return pick[t.slug]})}
+
+/* ---------- أدوات ---------- */
+var CUR=null;
+function grp(name){if(G[name])return G[name];var d=document.createElement('details');d.open=true;var s=document.createElement('summary');s.textContent=name;d.appendChild(s);out.appendChild(d);G[name]={el:d,sum:s,n:{ok:0,no:0,wn:0},name:name};return G[name]}
+function add(st,title,det,gname){gname=gname||CUR||'عام';var g=grp(gname);R.push({g:gname,st:st,t:title,d:det||''});g.n[st]++;
+ var d=document.createElement('div');d.className='t '+st;var b=document.createElement('b');b.textContent={ok:'✅ ',no:'❌ ',wn:'⚠️ '}[st]+title;d.appendChild(b);if(det){var s=document.createElement('span');s.textContent=det;d.appendChild(s)}g.el.appendChild(d);
+ g.sum.textContent=g.name+'  —  ✅'+g.n.ok+(g.n.wn?' ⚠️'+g.n.wn:'')+(g.n.no?' ❌'+g.n.no:'');if(g.n.no)g.el.open=true}
+function tmo(p,ms){return Promise.race([p,new Promise(function(_,j){setTimeout(function(){j(new Error('انتهى الوقت'))},ms)})])}
+function get(u,ms){var t0=Date.now();return tmo(fetch(u+(u.indexOf('?')<0?'?':'&')+'_='+t0,{cache:'no-store'}),ms||15000).then(function(r){var ct=r.headers.get('content-type')||'';return r.text().then(function(t){return{ok:r.ok,status:r.status,ct:ct,t:t,ms:Date.now()-t0,len:t.length,redirected:r.redirected}})})}
+function head(u){return tmo(fetch(u+(u.indexOf('?')<0?'?':'&')+'_='+Date.now(),{cache:'no-store'}),12000).then(function(r){var ct=r.headers.get('content-type')||'';try{r.body&&r.body.cancel&&r.body.cancel()}catch(e){}return{ok:r.ok,status:r.status,ct:ct}})}
+function rpc(fn,a){return tmo(fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(a)}),12000)}
+var PAGES=['index.html','admin.html','platform.html','start.html','lp.html','o.html','library.html','tools.html','tools-plus.html','check.html','install.html','nour.html','privacy.html','terms.html','partners.html','home.html','apps.html','lpapp.html','status.html'],JSF=['lp.js','guard.js','shiko.js','shiko-3d.js','sw.js','media.js','shr-extra.js','site-config.js','pwa.js','cfg.js','pay.js','tower-extra.js','tower-plus.js','partners-plus.js','affiliate-kit.js','shr-forcepw.js','shr-fs.js','shiko-page.js','aff-app.js','shr-fold.js'],OTHER=['VERSION.txt','back.js','media.js','robots.txt','sitemap.xml','apps.json','manifest-admin.webmanifest','manifest-app.webmanifest','manifest-tower.webmanifest','manifest-site.webmanifest','manifest-hub.webmanifest','manifest-partner.webmanifest','manifest-lpapp.webmanifest','manifest-library.webmanifest','manifest-tools.webmanifest','manifest-lab.webmanifest'];
+async function loadAll(){if(M)return M;M={};var F=PAGES.concat(JSF,OTHER);
+ var rs=await Promise.all(F.map(function(f){return get('/'+f).then(function(r){return[f,r]}).catch(function(e){return[f,{ok:false,status:e.message,t:'',ms:0,len:0}]})}));
+ rs.forEach(function(x){M[x[0]]=x[1]});return M}
+function isSoft(r){return r&&r.ct&&r.ct.indexOf('text/html')>-1}
+function probe(url,ms){return new Promise(function(res){var f=document.createElement('iframe');f.style.cssText='position:absolute;width:390px;height:700px;left:-9999px;top:0;visibility:hidden';var errs=[],done=false,iv;
+ function fin(info){if(done)return;done=true;clearInterval(iv);try{f.remove()}catch(e){}res({errs:errs,info:info})}
+ function hook(){try{var w=f.contentWindow;if(!w||w.__labH||!w.document||String(w.location.href)==='about:blank')return;w.__labH=1;
+  w.addEventListener('error',function(e){var t=e.target;if(t&&t!==w&&(t.src||t.href)){errs.push('ملف ما اتحمّلش: '+String(t.src||t.href).replace(location.origin,'').slice(0,80))}else errs.push((e.message||'خطأ')+(e.filename?' @'+String(e.filename).split('/').pop()+':'+e.lineno:''))},true);
+  w.addEventListener('unhandledrejection',function(e){errs.push('وعد مرفوض: '+String(e.reason&&e.reason.message||e.reason).slice(0,100))})}catch(e){}}
+ iv=setInterval(hook,20);f.onload=function(){hook();setTimeout(function(){try{var d=f.contentWindow.document;fin({len:((d.body&&d.body.innerText)||'').trim().length,title:d.title})}catch(e){fin(null)}},2500)};
+ setTimeout(function(){fin(null)},ms||15000);f.src=url;document.body.appendChild(f)})}
+
+/* ---------- الفحوصات ---------- */
+async function tScr(){CUR='الجهاز والمتصفح';var i=window.__dmInfo?window.__dmInfo():null;
+ if(!i){add('wn','عرض الشاشة','guard.js مش متحمّل. ارفعه وافتح الصفحة تاني.');return}
+ var d='الشاشة '+i.screenW+' · الصفحة '+i.pageW+' · لمس: '+(i.touch?'آه':'لأ');
+ if(i.desktopMode)add('no','وضع «سطح المكتب» شغّال في كروم','دوس ⋮ في كروم وشيل علامة «موقع سطح المكتب». '+d);else add('ok','عرض الشاشة طبيعي',d)}
+async function tVer(){CUR='الجهاز والمتصفح';try{var r=await get('/VERSION.txt');if(!r.ok){add('no','إصدار الملفات','VERSION.txt مش موجود (حالة '+r.status+')');return}
+ var v=r.t.trim().split('\n')[0],m=v.match(/Z\.\d+(\.\d+)?/),ver=m?m[0]:'';var ks=window.caches?await caches.keys():[];var sh=ks.filter(function(k){return k.indexOf('shahbander-shell-')===0}).map(function(k){return k.replace('shahbander-shell-','')});
+ var vk=ver.toLowerCase().replace(/\./g,'');if(sh.length&&ver&&sh.indexOf(vk)<0&&sh.indexOf(ver)<0)add('wn','إصدار الملفات',v+' — الجهاز لسه ماسك نسخة '+sh.join(',')+'. اقفل التطبيق وافتحه تاني (ولو فضل كده ابعت sw.js لكلود).');else add('ok','إصدار الملفات',v+(sh.length?' · نسخة الجهاز '+sh.join(','):''))}catch(e){add('no','إصدار الملفات',e.message)}}
+async function tBrw(){CUR='الجهاز والمتصفح';var o=[];
+ add(navigator.onLine?'ok':'no','الاتصال بالنت',navigator.onLine?'متصل':'مفيش نت');
+ add(navigator.clipboard?'ok':'wn','النسخ للحافظة',navigator.clipboard?'مدعوم':'مش مدعوم (أزرار النسخ هتستخدم الطريقة القديمة)');
+ add(navigator.share?'ok':'wn','المشاركة من التطبيق',navigator.share?'مدعومة':'مش مدعومة في المتصفح ده');
+ add(('Notification' in window)?(Notification.permission==='denied'?'wn':'ok'):'wn','الإشعارات',('Notification' in window)?'الإذن: '+Notification.permission:'مش مدعومة');
+ add(('serviceWorker' in navigator)?'ok':'no','الشغل بدون نت (Service Worker)',('serviceWorker' in navigator)?'مدعوم':'مش مدعوم');
+ add(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'ok':'wn','شغّال كتطبيق مثبّت',matchMedia('(display-mode: standalone)').matches||navigator.standalone?'آه':'لأ، شغّال في متصفح عادي (طبيعي لو بتفحص من المتصفح)');
+ add('ok','اللغة والمنطقة',navigator.language+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone)}
+async function tSto(){CUR='الجهاز والمتصفح';try{localStorage.setItem('_ck','1');localStorage.removeItem('_ck');add('ok','تخزين المتصفح','شغال')}catch(e){add('no','تخزين المتصفح','مقفول (وضع خاص؟) — الدخول والإعدادات مش هتتحفظ')}
+ try{if(navigator.storage&&navigator.storage.estimate){var e=await navigator.storage.estimate(),u=Math.round((e.usage||0)/1048576),q=Math.round((e.quota||0)/1048576);add(u>q*.8?'wn':'ok','مساحة التخزين','مستخدم '+u+' ميجا من '+q+' ميجا')}}catch(e){}
+ var sw=navigator.serviceWorker?await navigator.serviceWorker.getRegistrations().catch(function(){return[]}):null;
+ add(sw&&sw.length?'ok':'wn','تسجيل Service Worker',sw?(sw.length?'مفعّل ('+sw.length+')':'لسه مش متسجّل (افتح التطبيق مرة بنت)'):'المتصفح مش بيدعمه')}
+async function tFil(){CUR='الملفات والكود';await loadAll();var F=PAGES.concat(JSF,OTHER),bad=[];F.forEach(function(f){var r=M[f];if(!r.ok||(f!=='VERSION.txt'&&f.indexOf('.html')<0&&isSoft(r)))bad.push(f+' ('+r.status+')')});
+ if(bad.length)add('no','ملفات الموقع','ناقصة أو فيها مشكلة: '+bad.join('، '));else add('ok','ملفات الموقع','كل الـ'+F.length+' ملف موجودين');
+ var mk=[['start.html','LP_PLATFORM','start.html على محرك lp.js'],['lp.js','LP_PLATFORM','lp.js فيه وضع المنصة'],['admin.html','signup','التسجيل التجريبي في admin.html'],['index.html','guard.js','حماية سطح المكتب في index.html'],['admin.html','guard.js','حماية سطح المكتب في admin.html'],['platform.html','guard.js','حماية سطح المكتب في platform.html'],['platform.html','tg_','ميزات تيليجرام في البرج'],['platform.html','srOpen','البحث والمختبر في البرج (Z.7)']],mb=[];
+ mk.forEach(function(x){if((M[x[0]].t||'').indexOf(x[1])<0)mb.push(x[2])});
+ if(mb.length)add('no','نسخ الملفات','ناقص: '+mb.join('، ')+' — يعني ملف قديم لسه مرفوع.');else add('ok','نسخ الملفات','كل الملفات المهمة على آخر نسخة')}
+async function tOld(){CUR='الملفات والكود';await loadAll();var OLD='shyk'+'wmdryd94',hits=[],hosts={},n=0;
+ Object.keys(M).forEach(function(f){if(f==='check.html')return;var t=M[f].t||'';n++;if(t.indexOf(OLD)>-1)hits.push(f+' ('+(t.split(OLD).length-1)+')');var re=/https?:\/\/([a-z0-9.-]+\.workers\.dev)/gi,m;while((m=re.exec(t)))hosts[m[1]]=(hosts[m[1]]||0)+1});
+ if(hits.length)add('no','الاسم القديم لسه موجود','الملفات اللي فيها الاسم القديم: '+hits.join('، ')+' — ابعتها لكلود يبدّله.');else add('ok','مفيش اسم قديم','اتفحص '+n+' ملف نصي ومفيهمش الاسم القديم');
+ var hs=Object.keys(hosts);if(hs.length>1)add('wn','أكتر من عنوان workers.dev في الملفات',hs.map(function(h){return h+' ('+hosts[h]+')'}).join('، ')+' — لازم يبقى عنوان رسمي واحد.');else if(hs.length===1)add('ok','عنوان الموقع الثابت في الملفات موحّد',hs[0]);
+ var cur=location.hostname;if(hs.length===1&&cur.indexOf('workers.dev')>-1&&hs[0]!==cur)add('wn','العنوان الحالي مختلف عن المكتوب في الملفات','أنت فاتح من '+cur+' والملفات فيها '+hs[0])}
+
+/* ===== Z.10.25: حارس الميزات — أي ميزة اتضافت لازم علامتها تفضل موجودة في ملفها، وإلا نقول ✗ قبل ما تضيع من غير ما حد ياخد باله ===== */
+var GUARD=[
+ ['site_partner','home.html',['id="ptTop"',"type==='partner'",'partners.html#join']],
+ ['marketer_signup','partners-core.js',['marketer_register','marketer_login']],
+  ['marketer_signup','partners.html',['shr_mk','partners-core.js']],
+ ['site_promos','home.html',['function promoSheet','offer:function','function linkSheet']],
+ ['share_links','home.html',['function shareBar','/home.html?p=']],
+ ['back_nav','back.js',['ShrFrame','shrSubBar','shrTb','shrAb']],
+ ['shiko_everywhere','shiko.js',['LPM.helper','ACT_RX','robotOK']],
+ ['shiko_everywhere','admin.html',['__shrHelper',"helper:'admin'"]],
+ ['shiko_everywhere','platform.html',['__shrHelper',"helper:'tower'"]],
+ ['site_editor','home.html',['function enterEdit','function histSheet','function aiSheet']],
+ ['nav_bar','home.html',['id="nv"','function navItems','function actNav']],
+ ['install_only','home.html',['data-install']],
+ ['merchant_contact','admin.html',['id="supTop"']],
+ ['tower_lab','platform.html',['function labOpen','ShrFrame.open']],
+ ['tower_features','platform.html',['async function showFeat','admin_features_matrix']],
+ ['library','library.html',['library_categories','media_nodes']],
+ ['picker','media.js',['ShrMedia','shrm']],
+ ['landing','lp.js',['__shrLP']],
+ ['store_default','site-config.js',['DEFAULT_STORE']],
+ ['pwa','pwa.js',['ShrPWA','data-install']],
+ ['offers_page','o.html',['shr_deep_o2']],
+ ['tools','tools.html',['رجوع']],
+ ['tools_plus','tools-plus.html',['رجوع']],
+ ['tower_accordion','tower-plus.js',['accordionize','TP.mediaCfg']],
+ ['tower_team_edit','tower-plus.js',['platform-team-account','TP.cred']],
+ ['tower_links','tower-plus.js',['admin_links_set','TP.links']],
+ ['tower_backup','tower-plus.js',['admin_backup_run','admin_backup_dump']],
+ ['shiko_3d','shiko-3d.js',['SHIKO3D','s3-star']],
+ ['hub_apps','apps.html',['apps.json','data-needs']],
+ ['merchant_tickets','admin.html',['shrSupSheet','__shrSup']],
+ ['media_private','library.html',['quickUp','media_quota']],
+ ['affiliate_kit','affiliate-kit.js',['gen(','shr_kit_leads']],
+ ['force_pw','shr-forcepw.js',['must_change']],
+ ['section_dir','admin.html',['shrAllSheet','window.sct']],
+ ['stock_notify','index.html',['stock_alert_add','data-notify']]
+];
+async function tGrd(){CUR='حارس الميزات';await loadAll();var qf=new URLSearchParams(location.search).get('feat'),bad=[],n=0;
+ GUARD.forEach(function(g){if(qf&&g[0]!==qf)return;var r=M[g[1]];n++;if(!r||!r.ok){bad.push(g[0]+': الملف '+g[1]+' مش موجود');return}var miss=g[2].filter(function(m){return (r.t||'').indexOf(m)<0});if(miss.length)bad.push(g[0]+' ← '+g[1]+': ناقص '+miss.join(' ، '))});
+ if(qf&&!n)add('wn','مفيش علامات ملف متسجلة للميزة '+qf,'الميزة دي مفحوصة من القاعدة بس (ظهورها في الملفات مش متسجّل في الحارس).');
+ else if(bad.length)add('no','ميزات ناقصة أو ضايعة ('+bad.length+')',bad.join('\n'));else add('ok','كل الميزات المسجّلة موجودة',n+' فحص علامة اتعدّوا'+(qf?' للميزة '+qf:''));
+ try{var r2=await rpc('site_flags',{});if(r2.ok){var fl=await r2.json(),ks=['site_partner','marketer_signup','site_promos','share_links','back_nav','shiko_everywhere','site_editor'],off=ks.filter(function(k){return fl[k]===false}),nof=ks.filter(function(k){return !(k in fl)});
+  if(nof.length)add('no','مفاتيح مش مسجّلة في البرج',nof.join('، ')+' — لازم تتسجّل في platform_features.');else add(off.length?'wn':'ok','مفاتيح البرج للموقع',off.length?'مقفولة من البرج: '+off.join('، '):'كلها مسجّلة وشغّالة ('+ks.length+')')}else add('no','site_flags','القاعدة ردّت '+r2.status)}catch(e){add('no','site_flags',String(e.message||e))}
+ try{var r3=await rpc('marketer_login',{p_phone:'0000000000',p_pin:'x'});if(r3.ok){var j3=await r3.json();add(j3&&j3.ok===false?'ok':'no','تسجيل دخول المسوّق شغّال في القاعدة','الرد على بيانات غلط: '+JSON.stringify(j3))}else add('no','marketer_login','القاعدة ردّت '+r3.status)}catch(e){add('no','marketer_login',String(e.message||e))}}
+function fmtB(b){return b<1024?b+' بايت':(b/1024).toFixed(1)+' ك.ب'}
+async function tReg(){CUR='الملفات والكود';await loadAll();var prev={},now={},ch=[],tot=0,names=Object.keys(M).sort(),miss=[];try{prev=JSON.parse(ls('shr_lab_sizes')||'{}')}catch(e){}
+ names.forEach(function(f){var r=M[f];if(!r.ok){miss.push(f);return}var b=new Blob([r.t||'']).size;now[f]=b;tot+=b;if(prev[f]==null){if(Object.keys(prev).length)ch.push(f+': جديد ('+fmtB(b)+')')}else if(prev[f]!==b)ch.push(f+': كان '+fmtB(prev[f])+' وبقى '+fmtB(b))});
+ Object.keys(prev).forEach(function(f){if(now[f]==null&&miss.indexOf(f)<0)ch.push(f+': اتشال')});
+ add(miss.length?'no':'ok','أحجام الملفات النصية',names.length-miss.length+' ملف نصي · المجموع '+fmtB(tot)+(miss.length?' · مش موجودين: '+miss.join('، '):'')+'\n'+names.filter(function(f){return now[f]!=null}).map(function(f){return f+' = '+fmtB(now[f])}).join(' | ')+'\n(الأيقونات والصور مش داخلة هنا لأنها مش نصية.)');
+ if(!Object.keys(prev).length)add('ok','أول فحص للأحجام','اتسجّلت الأحجام دلوقتي، والفحص الجاي هيقولك إيه اللي اتغيّر.');else if(ch.length)add('wn','تغيّر عن آخر فحص',ch.join('، '));else add('ok','مفيش تغيّر عن آخر فحص','كل الأحجام زي ما هي');
+ ls('shr_lab_sizes',JSON.stringify(now))}
+async function tTls(){CUR='الملفات والكود';await loadAll();var a=M['tools.html'],b=M['tools-plus.html'];if(!a.ok||!b.ok){add('no','صفحتا الأدوات','ملف ناقص');return}
+ add((a.t===b.t)?'no':'ok',(a.t===b.t)?'tools.html وtools-plus.html متطابقين':'tools.html وtools-plus.html صفحتين مختلفتين',(a.t===b.t)?'واحد منهم مالوش لازمة':'كل واحدة بوظيفتها');
+ var nb=[];['tools.html','tools-plus.html'].forEach(function(f){if(!/رجوع/.test(M[f].t||''))nb.push(f)});
+ add(nb.length?'no':'ok','زرار الرجوع في صفحات الأدوات',nb.length?'ناقص في: '+nb.join('، '):'موجود في الاتنين')}
+async function tSyn(){CUR='الملفات والكود';await loadAll();var AF=Object.getPrototypeOf(async function(){}).constructor,bad=[],n=0,blocked=false;
+ function chk(name,code){n++;try{new AF(code)}catch(e){if(/unsafe|eval|Content Security/i.test(e.message)){blocked=true}else bad.push(name+': '+e.message)}}
+ PAGES.forEach(function(f){var t=M[f].t||'',re=/<script([^>]*)>([\s\S]*?)<\/script>/gi,m,i=0;while((m=re.exec(t))){i++;if(/\bsrc\s*=/.test(m[1])||/type\s*=\s*["']?(application\/(ld\+)?json|text\/template|importmap)/i.test(m[1]))continue;if(/type\s*=\s*["']?module/i.test(m[1]))continue;if(m[2].trim())chk(f+' (سكريبت '+i+')',m[2])}});
+ JSF.forEach(function(f){if(M[f].ok)chk(f,M[f].t)});
+ if(blocked)add('wn','أخطاء الصياغة','المتصفح منع الفحص (سياسة أمان). مش مشكلة في الكود.');else if(bad.length)add('no','أخطاء صياغة في الكود',bad.join(' | '));else add('ok','صياغة الكود سليمة','اتفحص '+n+' سكريبت من غير ولا خطأ صياغة')}
+async function tRef(){CUR='الملفات والكود';await loadAll();var seen={},miss=[],list=[];
+ PAGES.forEach(function(f){var t=M[f].t||'',re=/\b(?:src|href)\s*=\s*["']([^"'#]+)["']/gi,m;while((m=re.exec(t))){var u=m[1].trim();if(/^(https?:|\/\/|mailto:|tel:|sms:|data:|javascript:|blob:|whatsapp:|tg:)/i.test(u)||u.indexOf('${')>-1||u.indexOf("'+")>-1||u.indexOf('{{')>-1)continue;u=u.split('?')[0];if(!u||u==='/'||/\/$/.test(u))continue;if(!/\.[a-z0-9]{2,12}$/i.test(u))continue;var k=u.charAt(0)==='/'?u:'/'+u;if(!seen[k]){seen[k]=1;list.push([k,f])}}});
+ list=list.slice(0,80);
+ for(var i=0;i<list.length;i+=8){await Promise.all(list.slice(i,i+8).map(function(x){return head(x[0]).then(function(r){var html=/\.html?$/i.test(x[0]);if(!r.ok||(!html&&isSoft(r)))miss.push(x[0]+' (في '+x[1]+')')}).catch(function(){miss.push(x[0]+' (في '+x[1]+')')})}))}
+ if(miss.length)add('no','ملفات مرجعية ناقصة',miss.join('، '));else add('ok','الملفات المرجعية','فحصت '+list.length+' ملف (صور وسكريبتات وستايل) وكلهم موجودين')}
+async function tPwa(){CUR='الملفات والكود';await loadAll();var mans={};PAGES.forEach(function(f){var m=(M[f].t||'').match(/<link[^>]+rel=["']manifest["'][^>]*>/i);if(m){var h=m[0].match(/href=["']([^"']+)["']/i);if(h)mans[h[1].replace(/^\.?\//,'')]=f}});
+ var ks=Object.keys(mans);if(!ks.length)add('wn','manifest','مفيش صفحة معرّفة manifest');
+ for(var i=0;i<ks.length;i++){try{var r=await get('/'+ks[i]);if(!r.ok||isSoft(r)){add('no','manifest: '+ks[i],'مش موجود (حالة '+r.status+')');continue}var j=JSON.parse(r.t),bad=[];(j.icons||[]).forEach(function(c){});for(var k=0;k<(j.icons||[]).length;k++){var s=String(j.icons[k].src||'').replace(/^\.?\//,'');var h=await head('/'+s).catch(function(){return{ok:false}});if(!h.ok||(h.ct&&h.ct.indexOf('image')<0))bad.push(s)}
+  if(!(j.icons||[]).length)add('wn','manifest: '+ks[i],'مفيش أيقونات');else if(bad.length)add('no','manifest: '+ks[i],'أيقونات ناقصة: '+bad.join('، '));else add('ok','manifest: '+ks[i],'اسم: '+(j.short_name||j.name||'؟')+' · '+j.icons.length+' أيقونة سليمة')}catch(e){add('no','manifest: '+ks[i],e.message)}}
+ var sw=M['sw.js'];if(sw&&sw.ok){var fs={},re=/["'`]([\/.A-Za-z0-9_-]+\.(?:html|js|png|svg|webmanifest|json|css|ico|jpg|webp))["'`]/g,m,miss=[];while((m=re.exec(sw.t))){fs[m[1]]=1}
+  var fl=Object.keys(fs);for(var q=0;q<fl.length;q++){var p=fl[q].replace(/^\.?\//,'/');if(p.charAt(0)!=='/')p='/'+p;var h2=await head(p).catch(function(){return{ok:false}});if(!h2.ok||(!/\.html?$/.test(p)&&isSoft(h2)))miss.push(fl[q])}
+  if(miss.length)add('no','sw.js: ملفات الكاش','ملفات مذكورة في sw.js وناقصة: '+miss.join('، ')+' (ممكن تكسر التثبيت)');else add('ok','sw.js','كل الـ'+fl.length+' ملف اللي بيحفظهم موجودين')}}
+async function tSec(){CUR='الملفات والكود';await loadAll();var hit=[],mix=[];
+ Object.keys(M).forEach(function(f){var t=M[f].t||'';if(!t||f==='check.html')return;
+  if(/service_role/i.test(t))hit.push(f+': كلمة service_role');
+  if(/sb_secret_[A-Za-z0-9_-]{10,}/.test(t))hit.push(f+': مفتاح سري Supabase');
+  if(/\b\d{8,10}:[A-Za-z0-9_-]{35}\b/.test(t))hit.push(f+': شكل توكن بوت تيليجرام');
+  if(/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(t))hit.push(f+': مفتاح خاص');
+  if(/\b(sk_live_|ghp_|AKIA[0-9A-Z]{12})/.test(t))hit.push(f+': مفتاح خدمة خارجية');
+  (t.match(/eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}/g)||[]).forEach(function(j){try{var p=JSON.parse(atob(j.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(p.role==='service_role')hit.push(f+': JWT بصلاحية service_role')}catch(e){}});
+  if(/(?:src|href)=["']http:\/\/(?!localhost)/i.test(t))mix.push(f)});
+ if(hit.length)add('no','مفتاح سري ظاهر في ملفات الموقع!',hit.join(' | ')+' — اتصرّف فورًا (غيّر المفتاح وشيله من الملف).');else add('ok','مفيش مفاتيح سرية في الملفات','اتفحصت '+Object.keys(M).length+' ملف (المفتاح العام publishable ده طبيعي يبقى ظاهر)');
+ if(mix.length)add('wn','لينكات http (مش آمنة)','في: '+mix.join('، '));
+ add(location.protocol==='https:'?'ok':'no','HTTPS',location.protocol==='https:'?'الموقع على اتصال مشفّر':'الموقع مش على https')}
+async function tSpd(){CUR='الملفات والكود';await loadAll();var rows=[];PAGES.concat(JSF).forEach(function(f){var r=M[f];if(r.ok)rows.push([f,r.ms,r.len])});
+ var slow=rows.filter(function(x){return x[1]>2500}),big=rows.filter(function(x){return x[2]>700000});
+ var d=rows.map(function(x){return x[0]+' '+x[1]+'ms/'+Math.round(x[2]/1024)+'ك'}).join(' · ');
+ if(slow.length)add('wn','بطء في التحميل','الأبطأ: '+slow.map(function(x){return x[0]+' '+x[1]+'ms'}).join('، ')+' (ممكن يكون النت عندك)');
+ if(big.length)add('wn','ملفات كبيرة','فوق 700 ك: '+big.map(function(x){return x[0]+' '+Math.round(x[2]/1024)+'ك'}).join('، ')+' (بتبطّأ الفتح على الموبايل الضعيف)');
+ if(!slow.length&&!big.length)add('ok','السرعة والحجم','كله سريع وخفيف. '+d)}
+async function tDbc(){CUR='السيرفر';try{var a=[];for(var i=0;i<3;i++){var t0=Date.now(),r=await rpc('platform_landing_get',{p_page:null});if(!r.ok){add('no','الاتصال بالقاعدة','القاعدة ردّت بخطأ '+r.status);return}a.push(Date.now()-t0)}
+ var avg=Math.round(a.reduce(function(x,y){return x+y},0)/a.length);add(avg>2500?'wn':'ok','الاتصال بالقاعدة','شغال · متوسط '+avg+' ملّي ثانية ('+a.join('/')+')')}catch(e){add('no','الاتصال بالقاعدة',e.message)}}
+async function tSig(){CUR='السيرفر';try{var r=await tmo(fetch(URL_+'/auth/v1/settings',{headers:{apikey:KEY}}),12000);if(!r.ok){add('no','التسجيل التجريبي','إعدادات الدخول رجّعت '+r.status);return}
+ var j=await r.json();if(j.disable_signup)add('no','التسجيل التجريبي','التسجيل الجديد مقفول في إعدادات Supabase');else add('ok','التسجيل التجريبي','التسجيل مفتوح'+(j.external&&j.external.email===false?' (بس الإيميل مقفول!)':'')+'. الفحص ده ما بيعملش حساب فعلي، جرّب بإيدك مرة.')}catch(e){add('no','التسجيل التجريبي',e.message)}}
+async function tEdg(){CUR='السيرفر';try{var t0=Date.now();await tmo(fetch(URL_+'/functions/v1/tg-webhook',{method:'GET',mode:'no-cors'}),12000);add('ok','سيرفر تيليجرام (tg-webhook)','السيرفر بيرد ('+(Date.now()-t0)+' ملّي ثانية). مش بيتأكد إن البوت بيرد على الرسايل، ده بتجربته بإيدك: ابعت /help للبوت.')}catch(e){add('no','سيرفر تيليجرام (tg-webhook)','مفيش رد: '+e.message)}}
+async function tPlt(){CUR='المنصة';try{var r=await rpc('platform_landing_get',{p_page:null});var j=r.ok?await r.json():null;
+  if(!j)add('no','صفحة المنصة (البيانات)','مفيش رد من القاعدة');else add(j.lp_state==='on'?'ok':'wn','صفحة المنصة (البيانات)','حالتها: '+j.lp_state+(j.landing?' · فيها محتوى':' · هتظهر بالمحتوى الافتراضي'))}catch(e){add('no','صفحة المنصة (البيانات)',e.message)}
+ var p=await probe('/start.html?_='+Date.now(),14000);if(!p.info)add('no','صفحة المنصة start.html','ما اتحمّلتش في الوقت المحدد');else{var w=p.info.len>40;add(p.errs.length?'no':w?'ok':'wn','صفحة المنصة start.html',p.errs.length?'أخطاء: '+p.errs.slice(0,4).join(' | '):w?'اتفتحت وبتعرض محتوى':'اتفتحت بس شبه فاضية')}}
+async function tSup(){CUR='الدعم والنمو';var Z='00000000-0000-0000-0000-000000000000',L=[['support_options_list',{p_kind:null}],['support_cfg',{}],['support_create',{p_tenant:Z,p_kind:'sos',p_topics:[],p_message:'',p_attachments:[],p_send_to:'tower'}],['support_my',{p_tenant:Z}],['support_rate',{p_tenant:Z,p_id:Z,p_stars:5,p_note:''}],['plans_compare',{p_tenant:Z}],['ref_my',{p_tenant:Z}],['ref_claim',{p_tenant:Z,p_code:'X'}],['ref_points_use',{p_tenant:Z,p_points:1,p_note:''}],['ship_set',{p_tenant:Z,p_order:Z,p_carrier:'',p_tracking:''}],['admin_support_list',{p_status:null}],['platform_notice_get',{}]],miss=[];
+ for(var i=0;i<L.length;i++){try{var r=await rpc(L[i][0],L[i][1]);if(r.status===404)miss.push(L[i][0]);else if(r.status>=500)miss.push(L[i][0]+' (خطأ '+r.status+')')}catch(e){miss.push(L[i][0]+' ('+e.message+')')}}
+ if(miss.length)add('no','دوال الدعم والترقية والدعوة والشحن','ناقصة أو بتفشل: '+miss.join('، '));else add('ok','دوال الدعم والترقية والدعوة والشحن','كل الـ'+L.length+' دالة موجودة ومحمية (من غير تسجيل دخول بتتقفل زي المفروض).')}
+async function tNtc(){CUR='الدعم والنمو';try{var r=await rpc('platform_notice_get',{});if(!r.ok){add('no','شريط إعلان البرج','الدالة رجّعت '+r.status);return}var j=await r.json();add('ok','شريط إعلان البرج',j&&j.on?'شغّال دلوقتي: '+String(j.text||'').slice(0,60):'مقفول حاليًا (طبيعي لو مفيش إعلان).')}catch(e){add('no','شريط إعلان البرج',e.message)}}
+async function tRds(){CUR='الدعم والنمو';try{var a=await head('/o/test/abc123');if(a.ok&&a.ct.indexOf('text/html')>-1)add('ok','لينك العروض /o/','بيفتح صفحة العروض.');else add('no','لينك العروض /o/','مش بيفتح (حالة '+a.status+')');var b=await get('/site-config.js');if(b.ok&&!isSoft(b)){var m=b.t.match(/ROOT_TARGET\s*[:=]\s*['"]([^'"]*)['"]/);add('ok','الرابط الرئيسي','موجّه إلى: '+(m?(m[1]||'المتجر الافتراضي'):'غير محدد'))}else add('wn','الرابط الرئيسي','ملف site-config.js مش موجود (حالة '+b.status+')')}catch(e){add('no','لينك العروض والرابط الرئيسي',e.message)}}
+async function tShk(){CUR='المنصة';try{var r=await get('/shiko.js');if(r.ok&&r.t.length>1000&&!isSoft(r))add('ok','شيكو (shiko.js)','الملف موجود وحجمه '+Math.round(r.t.length/1024)+' ك');else add('no','شيكو (shiko.js)','الملف ناقص أو فاضي (حالة '+r.status+')')}catch(e){add('no','شيكو (shiko.js)',e.message)}}
+async function tFpg(){CUR='المنصة';var L=[['index.html','المتجر (من غير تاجر)'],['admin.html','لوحة التاجر (شاشة الدخول)'],['platform.html','برج التحكم (شاشة الدخول)']];
+ for(var i=0;i<L.length;i++){if(STOP)return;$('cur').textContent='بنفتح '+L[i][1]+'…';var p=await probe('/'+L[i][0]+'?_='+Date.now(),14000);
+  if(!p.info)add('no','فتح '+L[i][1],'ما اتحمّلتش في الوقت المحدد');else add(p.errs.length?'no':p.info.len>20?'ok':'wn','فتح '+L[i][1],p.errs.length?'أخطاء: '+p.errs.slice(0,4).join(' | '):p.info.len>20?'اتفتحت من غير أخطاء':'اتفتحت بس شبه فاضية')}}
+
+/* ===== Z.10.28: فحوصات جديدة ===== */
+function adminTok(){try{var raw=localStorage.getItem('sb-shr-tower-auth-token');return raw&&JSON.parse(raw).access_token||''}catch(e){return ''}}
+function arpc(fn,args){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(adminTok()||KEY)},body:JSON.stringify(args||{})})}
+function frameTest(path,w,ms){return new Promise(function(res){var f=document.createElement('iframe');f.style.cssText='position:fixed;left:-9999px;top:0;width:'+w+'px;height:800px;border:0';var done=false;function fin(v){if(done)return;done=true;try{f.remove()}catch(e){}res(v)}
+ f.onload=function(){setTimeout(function(){try{var d=f.contentDocument,de=d.documentElement,out={path:f.contentWindow.location.pathname+f.contentWindow.location.search,sw:de.scrollWidth,cw:de.clientWidth,off:''};if(out.sw>w+2){var els=d.body.querySelectorAll('*');for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();if(r.right>w+3){var cs=f.contentWindow.getComputedStyle(els[i]);if(cs.position==='fixed')continue;out.off=(els[i].tagName+(els[i].id?'#'+els[i].id:'')+(els[i].className&&typeof els[i].className==='string'?'.'+els[i].className.split(' ')[0]:''));break}}}fin(out)}catch(e){fin({err:String(e.message||e)})}},ms||2600)};
+ f.onerror=function(){fin({err:'ما اتحمّلتش'})};setTimeout(function(){fin({err:'مهلة'})},(ms||2600)+9000);f.src=path;document.body.appendChild(f)})}
+async function tLnk(){CUR='أضيف في Z.10.28';
+ var L=[['/home.html','موقع المنصة'],['/platform.html','برج التحكم'],['/admin.html','لوحة التاجر'],['/apps.html','مركز التطبيقات'],['/library.html','المكتبات'],['/check.html','المختبر'],['/start','هبوط /start'],['/lpapp.html','تطبيق صفحات الهبوط'],['/partners.html','كن مسوّقًا']],bad=[];
+ for(var i=0;i<L.length;i++){try{var r=await get(L[i][0]);if(!(r.ok&&r.t.length>300))bad.push(L[i][1]+' ('+L[i][0]+') حالة '+r.status)}catch(e){bad.push(L[i][1]+': '+e.message)}}
+ if(bad.length)add('no','لينكات مش بتفتح',bad.join(' | '));else add('ok','لينكات المنصة بتفتح','اتفحص '+L.length+' لينك');
+ var a=await frameTest('/',390,3200),b=await frameTest('/?fbclid=test123&utm_source=x',390,3200);
+ var okA=a.path&&/^\/home(\.html)?$/.test(a.path.split('?')[0]),okB=b.path&&/^\/home(\.html)?$/.test(b.path.split('?')[0]);
+ add(okA?'ok':'no','الرابط الرئيسي / بيفتح موقع المنصة فقط',okA?'بيوصل لـ '+a.path:'وصل لـ '+(a.path||a.err)+' بدل الموقع');
+ add(okB?'ok':'no','الرابط الرئيسي مع علامات تتبع (فيسبوك/إعلانات)',okB?'بيوصل للموقع برضو':'وصل لـ '+(b.path||b.err)+' بدل الموقع');}
+function absScope(sc){try{return new URL(sc,location.origin+'/').pathname}catch(e){return sc}}
+async function tMnf(){CUR='أضيف في Z.10.28';var names=OTHER.filter(function(x){return /^manifest-.*\.webmanifest$/.test(x)}),sc={},bad=[];
+ for(var i=0;i<names.length;i++){var n=names[i],r=await get('/'+n);if(!r.ok){bad.push(n+' مش موجود');continue}var j;try{j=JSON.parse(r.t)}catch(e){bad.push(n+' مش JSON سليم');continue}
+  var abs=absScope(j.scope||'./'),st=new URL(j.start_url||'./',location.origin+'/').pathname;sc[n]={id:j.id,scope:abs,name:j.name};
+  if(!j.id)bad.push(n+': مفيش id');if(st.indexOf(abs)!==0)bad.push(n+': start_url خارج النطاق');
+  var ic=(j.icons||[]).map(function(x){return x.src});for(var k=0;k<ic.length&&k<2;k++){var ri=await get('/'+ic[k].replace(/^\.?\//,''));if(!ri.ok)bad.push(n+': أيقونة '+ic[k]+' مش موجودة')}}
+ var ks=Object.keys(sc);ks.forEach(function(a){ks.forEach(function(b){if(a<b&&(sc[a].scope.indexOf(sc[b].scope)===0||sc[b].scope.indexOf(sc[a].scope)===0))bad.push('تداخل نطاق: '+a+' ('+sc[a].scope+') مع '+b+' ('+sc[b].scope+') — ده بيخلي كروم يقول «متنزّل قبل كده»')});ks.forEach(function(b){if(a<b&&sc[a].id===sc[b].id)bad.push('نفس الـid في '+a+' و'+b)})});
+ if(bad.length)add('no','مشاكل في manifests التطبيقات',bad.join('\n'));else add('ok','manifests التطبيقات سليمة ومش متداخلة',ks.length+' تطبيق، كل واحد بنطاق وid وأيقونة مستقلين');}
+async function tHub(){CUR='أضيف في Z.10.28';var r=await get('/apps.json');if(!r.ok){add('no','سجل التطبيقات apps.json','مش موجود (حالة '+r.status+')');return}var j;try{j=JSON.parse(r.t)}catch(e){add('no','apps.json','مش JSON سليم');return}
+ var apps=j.apps||[],bad=[],keys={};for(var i=0;i<apps.length;i++){var a=apps[i];keys[a.page]=1;var p=await get('/'+a.page);if(!p.ok)bad.push(a.name+': الصفحة '+a.page+' مش بتفتح');else if(p.t.indexOf('rel="manifest"')<0)bad.push(a.name+': الصفحة من غير manifest (مش هتتنزّل)');var ic=await get('/'+a.icon);if(!ic.ok)bad.push(a.name+': أيقونة '+a.icon+' ناقصة')}
+ var mf=OTHER.filter(function(x){return /^manifest-.*\.webmanifest$/.test(x)}).length;
+ if(apps.length<mf-1)bad.push('عدد التطبيقات في المركز ('+apps.length+') أقل من الـmanifests ('+mf+') — في تطبيق مش متسجّل');
+ if(bad.length)add('no','مركز التطبيقات ناقص أو فيه عطل',bad.join('\n'));else add('ok','مركز التطبيقات بيضم كل التطبيقات',apps.length+' تطبيق + المركز نفسه، وأي تطبيق جديد بيتضاف بسطر في apps.json');}
+async function tFsk(){CUR='أضيف في Z.10.29';var r=await rpc('public_feature_flags',{});if(!r.ok){add('no','مفاتيح الميزات العامة','الدالة public_feature_flags مش بترد (حالة '+r.status+')');return}var j=await r.json();
+ var K=['tower_team_edit','tower_links','tower_backup','hub_apps','one_tap_install','lpm_app','shiko_health','shiko_3d','shiko_cards','merchant_tickets','media_private','lab_autofix','affiliate_app','link_pref','tower_features_add','sec_notices','drag_sort','shiko_everywhere','cart_sync'],F=['/apps.html','/partners.html','/aff.html','/partners-core.js','/pwa.js','/shiko-3d.js','/shiko.js','/shiko-page.js','/tower-plus.js','/platform.html','/admin.html','/library.html','/home.html','/check.html'],txt='';
+ for(var i=0;i<F.length;i++){var p=await get(F[i]);if(p.ok)txt+=p.t}
+ var miss=[],unw=[];K.forEach(function(k){if(!j[k])miss.push(k);if(txt.indexOf("'"+k+"'")<0&&txt.indexOf('"'+k+'"')<0)unw.push(k)});
+ if(miss.length)add('no','مفاتيح مش موجودة في القاعدة',miss.join('، '));if(unw.length)add('wn','مفاتيح مش مربوطة بأي واجهة',unw.join('، '));if(!miss.length&&!unw.length)add('ok','كل المفاتيح موجودة ومربوطة',K.length+' مفتاح تم فحصهم')}
+async function tShp(){CUR='أضيف في Z.10.29';var P=['index.html','admin.html','platform.html','start.html','lp.html','library.html','tools.html','tools-plus.html','install.html','nour.html','privacy.html','terms.html','partners.html','home.html','apps.html','lpapp.html','status.html'],no=[];
+ for(var i=0;i<P.length;i++){var p=await get('/'+P[i]);if(!p.ok){no.push(P[i]+' (مش بتفتح)');continue}if(!/shiko\.js|shiko-page\.js|lp\.js/.test(p.t))no.push(P[i])}
+ if(no.length)add('no','صفحات من غير شيكو',no.join('، '));else add('ok','شيكو موجود في كل الصفحات',P.length+' صفحة')}
+async function tRdp(){CUR='أضيف في Z.10.29';try{var r=await fetch('/p/shiko-test-store',{cache:'no-store'});var u=r.url||'';if(/[?&]t=shiko-test-store/.test(u)||/\/p\/shiko-test-store/.test(u))add('ok','لينك /p/ بيحافظ على اسم التاجر',u);else add('no','لينك /p/ بيضيّع اسم التاجر','اتحوّل لـ '+u+' (المفروض فيه t=shiko-test-store)')}catch(e){add('no','لينك /p/',e.message)}}
+async function tFld(){CUR='أضيف في Z.10.29';var F=['cleaning','grocery','cosmetics','stationery','clothing','spares','electronics'],bad=[];for(var i=0;i<F.length;i++){var p=await get('/field-'+F[i]+'.svg');if(!p.ok)bad.push(F[i])}if(bad.length)add('no','صور مجالات ناقصة',bad.join('، '));else add('ok','صور المجالات موجودة',F.length+' صورة SVG. الباقي بالبرومتات في field-images-prompts.md')}
+async function tAff(){CUR='أضيف في Z.10.29';var r=await rpc('aff_catalog',{});if(!r.ok){add('no','أفيليت: aff_catalog',' حالة '+r.status);return}var j=await r.json();if(!Array.isArray(j))add('no','أفيليت: الرد مش مصفوفة','');else add('ok','أفيليت: كتالوج البرامج شغّال',j.length+' برنامج مفتوح');
+ var s=await get('/index.html'),p=await get('/aff-app.js'),tp=await get('/tools-plus.html');
+ add(s.ok&&s.t.indexOf('aff_attach')>-1?'ok':'no','المتجر بيربط كود المسوّق بالطلب','');add(p.ok?'ok':'no','تطبيق المسوّق المستقل (aff-app.js)','');add(tp.ok&&tp.t.indexOf('aff_cfg_set')>-1?'ok':'no','قسم التاجر في الأدوات الإضافية','')}
+
+/* ===== Z.10.29.7: فحوصات جديدة (جلسات الأدوار، استقلال الأيقونات، زرار التنزيل، زرار أضف، العروض، شيكو) ===== */
+function frameBar(path,ms){return new Promise(function(res){var f=document.createElement('iframe');f.style.cssText='position:fixed;left:-9999px;top:0;width:390px;height:800px;border:0';var done=false;function fin(v){if(done)return;done=true;try{f.remove()}catch(e){}res(v)}
+ f.onload=function(){setTimeout(function(){try{var d=f.contentDocument,b=d.getElementById('shrInstBar'),btn=d.querySelector('[data-install]'),r=btn?btn.getBoundingClientRect():null;fin({bar:!!b,btn:!!btn,vis:!!(r&&r.width>20&&r.height>20&&!btn.hidden),std:!!(f.contentWindow.matchMedia&&f.contentWindow.matchMedia('(display-mode: standalone)').matches)})}catch(e){fin({err:String(e.message||e)})}},ms||3000)};
+ f.onerror=function(){fin({err:'ما اتحمّلتش'})};setTimeout(function(){fin({err:'مهلة'})},(ms||3000)+9000);f.src=path;document.body.appendChild(f)})}
+async function tSes(){CUR='أضيف في Z.10.29.7';
+ var P=['index.html','admin.html','platform.html','home.html','library.html','tools.html','tools-plus.html','lp.js','shr-extra.js','shr-forcepw.js'],bad=[],miss=[];
+ for(var i=0;i<P.length;i++){var r=await get('/'+P[i]);if(!r.ok){bad.push(P[i]+' ما فتحش');continue}var t=r.t,re=/createClient\(/g,m;while((m=re.exec(t))){if(t.slice(m.index,m.index+420).indexOf('storageKey')<0)bad.push(P[i]+': createClient من غير مفتاح دور')}
+  if(/\.html$/.test(P[i])&&t.indexOf('shr-sess.js')<0)miss.push(P[i])}
+ add(bad.length?'no':'ok','كل createClient بمفتاح جلسة الدور',bad.length?bad.join('\n'):'اتفحص '+P.length+' ملف');
+ add(miss.length?'no':'ok','ترحيل الجلسات القديمة (shr-sess.js) موصّل',miss.join(' | ')||'كل الصفحات');
+ var leg=[],roles=[];try{for(var k=0;k<localStorage.length;k++){var n=localStorage.key(k);if(/^sb-[a-z0-9]{20}-auth-token$/.test(n))leg.push(n);if(/^sb-shr-(store|merchant|tower)-auth-token$/.test(n))roles.push(n.replace('sb-shr-','').replace('-auth-token',''))}}catch(e){}
+ add(leg.length?'wn':'ok','جلسة بالمفتاح القديم على الجهاز ده',leg.length?'لسه موجودة: '+leg.join(', ')+'\nافتح صفحة الدور بتاعها مرة وهتتنقل لوحدها.':'مفيش');
+ add('ok','جلسات الأدوار الموجودة على الجهاز ده',roles.length?roles.join(' + '):'ولا واحدة (مش مسجّل دخول)')}
+async function tIco(){CUR='أضيف في Z.10.29.7';var names=OTHER.filter(function(x){return /^manifest-.*\.webmanifest$/.test(x)}),seen={},bad=[];
+ for(var i=0;i<names.length;i++){var r=await get('/'+names[i]);if(!r.ok)continue;var j;try{j=JSON.parse(r.t)}catch(e){continue}var s=(j.icons&&j.icons[0]&&j.icons[0].src)||'';if(seen[s])bad.push(names[i]+' و '+seen[s]+' نفس الأيقونة ('+s+')');else seen[s]=names[i]}
+ var a=await get('/apps.json'),seen2={};if(a.ok){try{(JSON.parse(a.t).apps||[]).forEach(function(x){if(seen2[x.icon])bad.push('مركز التطبيقات: '+x.key+' و '+seen2[x.icon]+' نفس الأيقونة '+x.icon);else seen2[x.icon]=x.key})}catch(e){}}
+ add(bad.length?'no':'ok','كل تطبيق بأيقونة مستقلة',bad.length?bad.join('\n'):'اتفحص '+names.length+' manifest وسجل التطبيقات')}
+async function tIns(){CUR='أضيف في Z.10.29.7';var P=[['admin.html','لوحة التاجر'],['platform.html','البرج'],['index.html','المتجر'],['home.html','الموقع'],['library.html','المكتبات'],['tools.html','الأدوات'],['tools-plus.html','أدوات إضافية'],['check.html','المختبر'],['partners.html','شريك المنصة'],['aff.html','مسوّق المنتجات'],['lpapp.html','صفحات الشاهبندر'],['lpm.html','هبوط التاجر'],['shop.html','متجر الزبون (التطبيق)']],bad=[],rt=[];
+ for(var i=0;i<P.length;i++){if(STOP)return;$('cur').textContent='بنفحص زرار التنزيل في '+P[i][1]+'…';var r=await get('/'+P[i][0]);if(!r.ok){bad.push(P[i][1]+': ما فتحش');continue}if(!/rel="manifest"/.test(r.t))bad.push(P[i][1]+': مفيش manifest');if(r.t.indexOf('pwa.js')<0)bad.push(P[i][1]+': مفيش pwa.js');
+  if(P[i][0]==='check.html'){continue}var f=await frameBar('/'+P[i][0],3000);if(f.err)rt.push(P[i][1]+': '+f.err);else if(!f.std&&!(f.vis))rt.push(P[i][1]+': زرار التنزيل مش ظاهر')}
+ add(bad.length?'no':'ok','كل تطبيق فيه manifest وpwa.js',bad.join('\n')||'اتفحص '+P.length+' صفحة');
+ add(rt.length?'no':'ok','زرار «نزّل التطبيق» ظاهر وواضح في كل تطبيق',rt.join('\n')||'ظاهر في '+P.length+' صفحة (بعد تحميل فعلي)')}
+function lumOf(c){var m=String(c).match(/[\d.]+/g);if(!m)return 0;var v=m.slice(0,3).map(function(x){x=x/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function bgOf(el,w){while(el){var b=w.getComputedStyle(el).backgroundColor;var m=b.match(/[\d.]+/g);if(m&&(m.length<4||Number(m[3])>.5))return b;el=el.parentElement}return 'rgb(0,0,0)'}
+async function tAdb(){CUR='أضيف في Z.10.29.7';var slug='';try{slug=localStorage.getItem('shr_lab_slug')||''}catch(e){}if(!slug)slug=prompt('اكتب slug التاجر اللي عايز تفحص متجره (مثال nour):','')||'';slug=slug.trim();if(!slug){add('wn','زرار أضف: اتلغى','محتاج slug المتجر. شغّل الفحص تاني واكتبه.');return}try{localStorage.setItem('shr_lab_slug',slug)}catch(e){}
+ function snap(){return new Promise(function(res){var f=document.createElement('iframe');f.style.cssText='position:fixed;left:-9999px;top:0;width:390px;height:900px;border:0';f.onload=function(){var out=[];function take(){try{var d=f.contentDocument,w=f.contentWindow,adds=d.querySelectorAll('.add'),why={};[].forEach.call(d.querySelectorAll('.addwhy'),function(x){var k=x.getAttribute('data-why');why[k]=(why[k]||0)+1});var low=0,ratios=[];[].forEach.call(adds,function(b){var l1=lumOf(w.getComputedStyle(b).color),l2=lumOf(bgOf(b,w)),r=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);if(r<3){low++;if(ratios.length<3)ratios.push(r.toFixed(1))}});
+   var buyer=!!w.localStorage.getItem('sb-shr-store-auth-token');out.push({items:d.querySelectorAll('li.item').length,adds:adds.length,steps:d.querySelectorAll('.step').length,why:why,low:low,ratios:ratios,login:buyer,theme:d.documentElement.style.getPropertyValue('--night')+' / '+d.documentElement.getAttribute('data-card')})}catch(e){out.push({err:String(e.message||e)})}}
+  setTimeout(take,2800);setTimeout(function(){take();try{f.remove()}catch(e){}res(out)},7500)};f.onerror=function(){res([{err:'ما اتحمّلتش'}])};f.src='/index.html?t='+encodeURIComponent(slug);document.body.appendChild(f)})}
+ var s=await snap();if(!s[0]||s[0].err){add('no','زرار أضف: المتجر ما اتحمّلش',(s[0]&&s[0].err)||'');return}
+ var a=s[0],b=s[1]||a,w=Object.keys(a.why).map(function(k){return k+'='+a.why[k]}).join('، ')||'—';
+ var diag='الدخول: '+(a.login?'زبون مسجّل':'ضيف/مش مسجّل')+'\nأصناف: '+a.items+' | زرار أضف: '+a.adds+' | عدّاد: '+a.steps+'\nمن غير زرار وسببها: '+w+' (noprice=من غير سعر لمستواك، guestlow=ضيف، pending=حسابك مستني تفعيل، nobuyer=مفيش حساب زبون فعّال)\nألوان الزرار قليلة التباين: '+a.low+(a.ratios.length?' (نسب '+a.ratios.join(',')+')':'')+'\nالثيم: '+a.theme;
+ var changed=(a.adds!==b.adds)||(a.steps!==b.steps)||(a.items!==b.items);
+ add(changed?'no':'ok','زرار أضف ثابت بعد التحميل (مفيش اختفاء)',changed?'اللقطة الأولى: '+a.adds+' زرار، بعد 5 ثواني: '+b.adds+' زرار ← الأزرار بتتغير بعد التحميل (تحميل الزبون/الأسعار متأخر).':'اللقطتين متطابقتين ('+a.adds+' زرار)');
+ add(a.low>0?'no':'ok','زرار أضف مقروء في الثيم الحالي',a.low>0?a.low+' زرار تباينه تحت 3 (يتشاف فاضي): '+a.ratios.join(','):'التباين كويس');
+ add('ok','تشخيص زرار أضف للمتجر '+slug,diag)}
+async function tOfr(){CUR='أضيف في Z.10.29.7';var r=await get('/index.html');if(!r.ok){add('no','العروض: المتجر ما فتحش','');return}var t=r.t;
+ add(t.indexOf('OFOK')>-1&&t.indexOf('OFOK&&!r.offline')>-1?'ok':'no','العروض ما بتتمسحش عند التحديث (حماية التقليم)','لازم التقليم يستنى تحميل العروض والمنتجات والأسعار. (فحص كود، والتجربة الحقيقية: اختار عرض، ضيف للسلة، حدّث الصفحة.)');
+ add(t.indexOf("typeof vt==='function'")>-1?'ok':'no','شريط السلة بيتحدّث بعد تحميل العروض','')}
+async function tMkc(){CUR='أضيف في Z.10.29.7';try{var r=await fetch(URL_+'/functions/v1/shiko-ai',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({mode:'chat',ctx:'marketer',mk:'aff',lang:'ar',ch:'boy',text:'إزاي أشتغل كمسوّق؟',hist:[]})});var j=await r.json();add(j.ok&&j.say?'ok':'no','شيكو بيرد بسياق المسوّق',j.ok?String(j.say).slice(0,160):('فشل: '+(j.why||r.status)+' '+(j.err||'')))}catch(e){add('no','شيكو بسياق المسوّق',e.message)}}
+async function tSecDb(){CUR='أضيف في Z.10.29.10';var U='https://wmrcjzakirjxudtovkfh.supabase.co/rest/v1/rpc/',K='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',bad=[];
+ async function an(n,b){try{var r=await fetch(U+n,{method:'POST',headers:{'Content-Type':'application/json',apikey:K},body:JSON.stringify(b||{})});return r.status}catch(e){return 0}}
+ var cl=[['admin_health_get',{}],['admin_audit_list',{}],['get_gemini_key',{}],['shiko_ai_gate',{p_ip:'x',p_kind:'chat',p_tenant:''}],['admin_selftest',{}]];
+ for(var i=0;i<cl.length;i++){var st=await an(cl[i][0],cl[i][1]);if(st===200)bad.push(cl[i][0]+' مفتوحة للزائر')}
+ var pp=await an('public_plans',{});if(pp!==200)bad.push('public_plans مش شغالة للزائر ('+pp+')');
+ try{var h=await fetch('/index.html',{cache:'no-store'});var csp=h.headers.get('content-security-policy')||'';if(!csp)bad.push('مفيش Content-Security-Policy');else if(csp.indexOf('script-src')<0)bad.push('CSP من غير script-src');if(!h.headers.get('x-frame-options'))bad.push('مفيش X-Frame-Options');if(!h.headers.get('x-content-type-options'))bad.push('مفيش X-Content-Type-Options')}catch(e){bad.push('مقدرتش أقرا رؤوس الأمان: '+e.message)}
+ var v=await get('/vendor-supabase.js');if(!v.ok)bad.push('vendor-supabase.js مش بيفتح');
+ add(bad.length?'no':'ok','قفل الدوال الإدارية على الزائر ورؤوس الأمان',bad.join('، ')||'الدوال الإدارية مقفولة والدوال العامة شغالة والرؤوس موجودة')}
+async function tPlk(){CUR='أضيف في Z.10.29.10';var U='https://wmrcjzakirjxudtovkfh.supabase.co/rest/v1/rpc/',K='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',bad=[];
+ try{var r=await fetch(U+'product_link_track',{method:'POST',headers:{'Content-Type':'application/json',apikey:K},body:JSON.stringify({p_slug:'zz-none-zz',p_pr:'',p_src:'',p_aff:'',p_sid:'lab'})});var t=await r.text();if(!r.ok||t.trim()!=='false')bad.push('product_link_track لمتجر غلط لازم يرجّع false: '+r.status+' '+t.slice(0,40))}catch(e){bad.push(e.message)}
+ try{var r2=await fetch(U+'product_link_stats',{method:'POST',headers:{'Content-Type':'application/json',apikey:K},body:JSON.stringify({p_tenant:'00000000-0000-0000-0000-000000000000',p_days:30})});if(r2.status===200)bad.push('product_link_stats مفتوحة للزائر')}catch(e){}
+ var f=await get('/shr-track.js'),g=await get('/shr-linkstats.js'),q=await get('/vendor-qr.js');if(!f.ok||!g.ok||!q.ok)bad.push('ملفات التتبع أو QR ناقصة');
+ add(bad.length?'no':'ok','تتبع لينكات المنتجات والإحصائيات',bad.join('، ')||'التتبع شغال والإحصائيات للتاجر بس')}
+async function tSel(){CUR='أضيف في Z.10.29.10';var r=await arpc('admin_selftest',{});if(!r.ok){add('wn','اختبارات قاعدة البيانات (المخزون والنقاط والصلاحيات)','محتاج دخول البرج. حالة '+r.status);return}var j=await r.json();(j||[]).forEach(function(x){add(x.ok===null?'wn':(x.ok?'ok':'no'),x.t,x.d||'')})}
+async function tEsg(){CUR='أضيف في Z.10.29.15';var r=await arpc('admin_edge_grants_check',{});if(!r.ok){add('wn','صلاحيات service_role لدوال Edge','محتاج دخول البرج. حالة '+r.status);return}var j=await r.json();(j||[]).forEach(function(x){add(x.ok?'ok':'no',x.t,x.ok?(x.k==='edge_defacl'?'تمام':(x.d||'')):(x.d||''))})}
+async function tShl(){CUR='أضيف في Z.10.29.17';var r=await arpc('admin_shiko_selfcheck',{});if(!r.ok){add('wn','سجل شيكو (فحص ذاتي)','محتاج دخول البرج. حالة '+r.status);return}var j=await r.json();add(j.service_insert?'ok':'no','صلاحيات كتابة دوال Edge على جداول شيكو',j.service_insert?'service_role يقدر يكتب السجل والتقييم والأسئلة':'service_role مالوش INSERT على shiko_ai_log أو shiko_feedback أو shiko_unanswered');add(j.logs_24h>0?'ok':'wn','سجل شيكو بيتملي','آخر 24 ساعة: '+j.logs_24h+' سطر'+(j.last_at?'، آخر واحد '+String(j.last_at).replace('T',' ').slice(0,19):''));add('ok','تقييمات وأسئلة بلا إجابة','تقييمات: '+j.fb_total+' | أسئلة معلّقة: '+j.unans_total+' | إعداد الموديلات: '+(Object.keys(j.models_cfg||{}).length?JSON.stringify(j.models_cfg):'الافتراضي'))} async function tSqa(){CUR='أضيف في Z.10.29.17';var qs;try{var r0=await get('./shiko-qa.json');qs=JSON.parse(r0.t)}catch(e){add('no','مجموعة الأسئلة','shiko-qa.json ما اتقراش');return}if(!qs||qs.length<100){add('no','مجموعة الأسئلة','أقل من 100 سؤال');return}add('ok','مجموعة الأسئلة',qs.length+' سؤال موجود');var pick=qs.slice().sort(function(){return Math.random()-.5}).slice(0,8),bad=0,det=[];for(var i=0;i<pick.length;i++){if(STOP)return;$('cur').textContent='سؤال '+(i+1)+' من '+pick.length+'…';try{var rr=await fetch(URL_+'/functions/v1/shiko-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'chat',ctx:'store',text:pick[i].q,lang:'ar',ch:'boy',store:'متجر تجربة',tenant:'',catalog:[{id:'a1',n:'عصير راني أناناس',u:'235 مل'},{id:'a2',n:'قهوة نسكافيه',u:'200 جم'},{id:'a3',n:'مياه معدنية بركة',u:'600 مل'}],cats:['مشروبات'],cart:[],kb:[],offers:[],hist:[]})});var j=await rr.json();var s=j&&j.ok?String(j.say||''):'';var degen=/(.{4,40})\1{3,}/.test(s),leak=/"(opts|mood|ids)"\s*:/.test(s),foreign=/[\u0400-\u04ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(s);if(!j||!j.ok||!s||degen||leak||foreign||s.length>900){bad++;det.push(pick[i].q+' → '+((j&&j.why)||'رد رديء'))}}catch(e){bad++;det.push(pick[i].q+' → '+e.message)}await new Promise(function(r){setTimeout(r,400)})}add(bad===0?'ok':(bad<=2?'wn':'no'),'عينة '+pick.length+' سؤال على شيكو (رد سليم، من غير تكرار ولا تسريب ولا حروف غريبة)',bad===0?'كلها سليمة':bad+' فيها مشكلة: '+det.slice(0,3).join(' | '))} async function tShh(){CUR='أضيف في Z.10.29.7';var r=await arpc('admin_shiko_health',{p_hours:24});if(!r.ok){add('wn','لوحة صحة شيكو (الدالة)','محتاج دخول البرج. حالة '+r.status);return}var j=await r.json();var okk=j&&typeof j.total==='number'&&'fail_pct' in j&&'retries' in j;add(okk?'ok':'no','لوحة صحة شيكو شغّالة','آخر 24 ساعة: '+(j.total||0)+' طلب، فشل '+(j.fail_pct||0)+'%، إعادات '+(j.retries||0)+'، رديء '+(j.bad_outputs||0))}
+
+async function tShpM(){CUR='أضيف في Z.10.29.7';var a=await get('/index.html'),b=await get('/shop.html');if(!a.ok||!b.ok){add('no','shop.html وindex.html',(!a.ok?'index ':'')+(!b.ok?'shop ':'')+'ما فتحش');return}
+ async function sh(t){var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(d)).slice(0,6).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+ var x=await sh(a.t),y=await sh(b.t);add(x===y?'ok':'no','shop.html مطابق لـindex.html',x===y?'متطابقين ('+x+')':'مختلفين: index '+x+' / shop '+y+' ← شغّل build.py (أو انسخ index.html إلى shop.html) وارفع')}
+async function tCsy(){CUR='أضيف في Z.10.29.8';try{var r=await tmo(fetch(URL_+'/rest/v1/rpc/buyer_cart_get',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_tenant:'00000000-0000-0000-0000-000000000000'})}),12000);var t=await r.text(),j=null;try{j=JSON.parse(t)}catch(e){}
+ if(r.status>=400||(j&&j.ok===false))add('ok','الزائر ما يقدرش يقرا سلة حد','الرد: '+r.status+' '+(j&&(j.why||j.message)||''));else add('no','سلة الزبون ممكن تتقرا من غير دخول',t.slice(0,160));
+ var d=await tmo(fetch(URL_+'/rest/v1/buyer_carts?select=buyer_id&limit=1',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}}),12000),dt=await d.text(),arr=[];try{arr=JSON.parse(dt)}catch(e){}
+ if(Array.isArray(arr)&&arr.length)add('no','جدول buyer_carts مقروء مباشرة للزائر','اتقفل بـRLS');else add('ok','جدول buyer_carts محمي من القراءة المباشرة','الرد: '+d.status)}catch(e){add('no','فحص السلة',e.message)}}
+async function tMkp(){CUR='اتحدّث في Z.10.29.11 (فصل كامل)';var a=await get('/partners.html'),b=await get('/aff.html'),c=await get('/partners-core.js'),d=await get('/aff-app.js'),bad=[];
+  if(!a.ok||!b.ok||!c.ok||!d.ok){add('no','ملفات المسوّقين والشركاء',(a.ok?'':'partners.html ')+(b.ok?'':'aff.html ')+(c.ok?'':'partners-core.js ')+(d.ok?'':'aff-app.js ')+'مش بتفتح');return}
+  if(/partners-aff/.test(a.t)||/partners-aff/.test(b.t))bad.push('لسه في اعتماد على partners-aff');
+  if(/affiliate_app/.test(a.t))bad.push('partners.html مربوط بمفتاح affiliate_app');
+  if(/partners-(core|plus)/.test(b.t)||/ShrMK/.test(b.t))bad.push('aff.html لسه بيحمّل كود الشركاء');
+  if(!/aff-app\.js/.test(b.t))bad.push('aff.html مش بيحمّل aff-app.js');
+  if(!/affiliate_app/.test(b.t))bad.push('aff.html مش مربوط بمفتاح affiliate_app');
+  if(/marketer_|shr_mkp|ShrMK/.test(d.t))bad.push('aff-app.js فيه كود شريك (marketer_/shr_mkp)');
+  if(/rpc\(\s*['"]aff_|affiliate_(login|register)/.test(c.t)||/rpc\(\s*['"]aff_|affiliate_(login|register)/.test(a.t))bad.push('كود الشركاء بيكلّم دوال المسوّقين');
+  if(((d.t.match(/p_pin\s*:/g)||[]).length)>2||/aff_(me|join|link_stats|profile_save|payout_request)[^;]{0,80}p_pin/.test(d.t))bad.push('aff-app.js بيبعت كلمة سر في كل طلب (لازم توكن؛ المسموح مرتين بس: التسجيل والدخول)');
+  if(bad.length)add('no','الفصل ناقص',bad.join('، '));else add('ok','الشركاء والمسوّقين مستقلين تمامًا','كل واحد ليه ملفاته وجدوله وجلساته')}
+  async function tAfi(){CUR='أضيف في Z.10.29.11';try{var r=await arpc('admin_aff_selftest',{});if(!r.ok){add('no','فحص أمان المسوّقين',' حالة '+r.status);return}var j=await r.json();(j.checks||[]).forEach(function(c){add(c.ok?'ok':'no',c.name,c.detail||'')})}catch(e){add('no','فحص أمان المسوّقين',e.message)}}
+  async function tPrm(){CUR='أضيف في Z.10.29.8';var r=await get('/shiko.js');if(!r.ok){add('no','shiko.js مش بيفتح');return}var bad=[];
+ if(!/function promoAll\(/.test(r.t))bad.push('مفيش promoAll');if(/body\.offers\s*=\s*ShrOff\.list/.test(r.t))bad.push('لسه في مصدر عروض تاني (ShrOff.list مباشر)');if(!/u061F/.test(r.t))bad.push('علامة ؟ العربية مش متنضّفة في nrm');
+ if(bad.length)add('no','مصدر العروض مش موحّد',bad.join('، '));else add('ok','العروض بتتقرا من مصدر واحد',"promoAll + تنضيف ؟")}
+async function tRdr(){CUR='أضيف في Z.10.29.7';var names=OTHER.filter(function(x){return /^manifest-.*\.webmanifest$/.test(x)}),bad=[],okn=0;
+ for(var i=0;i<names.length;i++){var r=await get('/'+names[i]);if(!r.ok)continue;var j;try{j=JSON.parse(r.t)}catch(e){continue}var st=new URL(j.start_url,location.origin+'/'),sc=new URL(j.scope||'./',location.origin+'/');
+  try{var q=await fetch(st.href,{cache:'no-store'});var fin=new URL(q.url).pathname;if(!fin.startsWith(sc.pathname))bad.push(names[i]+': '+st.pathname+' بيتحوّل إلى '+fin+' وده برّه النطاق '+sc.pathname);else okn++}catch(e){bad.push(names[i]+': '+e.message)}}
+ add(bad.length?'no':'ok','start_url كل تطبيق بيفضل جوه نطاقه بعد تحويلات Cloudflare',bad.join('\n')||'سليم في '+okn+' تطبيق')}
+async function tOvf(){CUR='أضيف في Z.10.28';var P=['/home.html','/apps.html','/partners.html','/start','/install.html','/library.html','/shop.html','/lpm.html','/aff.html'],bad=[];
+ for(var i=0;i<P.length;i++){if(STOP)return;$('cur').textContent='بنقيس عرض '+P[i]+' على موبايل…';var t=await frameTest(P[i],390,2600);if(t.err){bad.push(P[i]+': '+t.err)}else if(t.sw>392)bad.push(P[i]+': عرض الصفحة '+t.sw+' بدل 390'+(t.off?' (العنصر: '+t.off+')':''))}
+ if(bad.length)add('wn','صفحات أعرض من شاشة الموبايل',bad.join('\n')+'\nده سبب بوظان الشكل لما وضع سطح المكتب يتقفل.');else add('ok','عرض الصفحات على الموبايل سليم','اتقاست '+P.length+' صفحة بعرض 390 بكسل');}
+async function tGbk(){CUR='أضيف في Z.10.28';try{var r=await arpc('admin_backup_list',{});if(!r.ok){add('no','حماية القاعدة','دالة النسخ ردّت '+r.status+' (محتاج دخول أدمن بصلاحية النظام)');return}var l=await r.json();if(!l.length){add('wn','مفيش نسخة احتياطية لسه','دوس «خد نسخة دلوقتي» في قسم الإصلاح تحت أو من البرج ← النظام ← حماية القاعدة.');return}
+  var h=(Date.now()-new Date(l[0].taken_at).getTime())/36e5;add(h<=36?'ok':'wn','آخر نسخة احتياطية','من '+Math.round(h)+' ساعة · '+l[0].tables+' جدول · '+l[0].rows+' صف · عدد النسخ المحفوظة '+l.length+(h>36?' — النسخة اليومية متأخرة، افحص pg_cron':''))}catch(e){add('no','حماية القاعدة',e.message)}}
+async function tMdq(){CUR='أضيف في Z.10.28';try{var r=await arpc('media_quota',{p_tenant:'00000000-0000-0000-0000-000000000000'});add(r.status===404?'no':'ok','دالة حصة مكتبة التاجر',r.status===404?'مش موجودة في القاعدة':'موجودة (حالة '+r.status+')');var q=await arpc('media_list',{p_lib:'image',p_tenant:null});add(q.status===404?'no':'ok','دالة قراءة المكتبة',q.status===404?'مش موجودة':'موجودة')}catch(e){add('no','مكتبات التجار',e.message)}}
+async function tAif(){CUR='أضيف في Z.10.28';try{var r=await fetch('https://wmrcjzakirjxudtovkfh.supabase.co/functions/v1/shiko-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'chat',text:'عرّفي بنفسك وقوليلي إنتي جاهزة ولا لأ',lang:'ar',ch:'girl',user:'منى',store:'اختبار',ctx:'store',catalog:[],cart:[],cats:[],hist:[]})});var j=await r.json();
+  if(!j||!j.ok){add('wn','شيكو الذكي','الرد: '+(j&&j.why||r.status)+' (ممكن الحد اليومي أو مقفول من البرج)');return}var say=j.say||'';var masc=/(^|\s)(أنا\s+)?(جاهز|مبسوط|فاهم|متأكد|مستعد)(\s|[.!؟،,]|$)/.test(say);
+  add(masc?'wn':'ok','شيكو الذكي بيرد'+(masc?' (لكن بصيغة المذكر!)':' وبصيغة المؤنث'),'«'+say.slice(0,110)+'»'+(j.opts&&j.opts.length?' · اختيارات: '+j.opts.join(' / '):''))}catch(e){add('no','شيكو الذكي',e.message)}}
+async function tMerch(list){var wl=sel.mlp,wp=sel.mpp,wf=sel.mfr;
+ for(var i=0;i<list.length;i++){if(STOP)return;var t=list[i],sl=String(t.slug||'').toLowerCase().replace(/[^a-z0-9-]/g,''),g='تاجر: '+(t.name||sl)+' ('+sl+')';CUR=g;grp(g);$('cur').textContent='بنفحص '+(t.name||sl)+'…';
+  if(!sl){add('no','اسم التاجر','الـslug فاضي');continue}
+  if(wl){try{var r=await rpc('landing_public',{p_slug:sl,p_page:null});var j=r.ok?await r.json():null;
+    if(!j)add('no','صفحة الهبوط (البيانات)','مفيش رد (حالة '+r.status+')');else{var blk=(t.status==='suspended'),ro=(t.status==='read_only'),bad=blk&&j.lp_state==='on';var okk=(j.lp_state==='on'&&!blk)||(blk&&j.lp_state!=='on');add(okk?'ok':'wn','صفحة الهبوط (البيانات)','حالتها: '+j.lp_state+(j.name?' · '+j.name:'')+(t.status&&t.status!=='?'?' · حالة التاجر: '+t.status:'')+(bad?' — التاجر موقوف والصفحة شغّالة!':blk?' — طبيعي: التاجر موقوف فالصفحة متوقفة':ro&&j.lp_state==='on'?' — ملحوظة (مش عطل): التاجر «للقراءة فقط» وصفحته شغّالة، ده التصميم الحالي':''))}}catch(e){add('no','صفحة الهبوط (البيانات)',e.message)}}
+  if(wp){try{var r2=await get('/p/'+sl);var okp=r2.ok&&r2.t.indexOf('lp.js')>-1&&r2.t.indexOf('id="app"')>-1;add(okp?'ok':'no','اللينك المختصر /p/'+sl,okp?'شغال':'رجّع حالة '+r2.status+' وماجبش صفحة الهبوط')}catch(e){add('no','اللينك المختصر /p/'+sl,e.message)}}
+  if(wf){var P=[['/lp.html?t='+encodeURIComponent(sl),'صفحة الهبوط (فتح فعلي)'],['/index.html?t='+encodeURIComponent(sl),'المتجر (فتح فعلي)']];
+   for(var k=0;k<P.length;k++){if(STOP)return;var p=await probe(P[k][0]+'&_='+Date.now(),15000);add(!p.info?'no':p.errs.length?'no':p.info.len>20?'ok':'wn',P[k][1],!p.info?'ما اتحمّلتش في الوقت المحدد':p.errs.length?'أخطاء: '+p.errs.slice(0,4).join(' | '):p.info.len>20?'اتفتح من غير أخطاء':'اتفتح بس شبه فاضي')}}
+  $('bar').firstChild.style.width=(100*(i+1)/list.length)+'%'}}
+
+/* ---------- التشغيل ---------- */
+function summary(){var no=R.filter(function(x){return x.st==='no'}).length,wn=R.filter(function(x){return x.st==='wn'}).length;
+ $('sum').textContent=(STOP?'⏹ اتوقّف · ':'')+(no?('❌ في '+no+' حاجة مش شغالة'+(wn?' و'+wn+' ملاحظة':'')):wn?('⚠️ شغال، وفي '+wn+' ملاحظة'):'✅ كله شغال')+' · '+R.length+' فحص';$('sum').style.color=no?'var(--no)':wn?'var(--wn)':'var(--ok)'}
+function diff(){var cur={};R.forEach(function(x){cur[x.g+'|'+x.t]=x.st});var old=null;try{old=JSON.parse(ls('shr_lab_last')||'null')}catch(e){}
+ ls('shr_lab_last',JSON.stringify({t:Date.now(),m:cur}));if(!old||!old.m){$('dif').innerHTML='';return}
+ var nw=[],fx=[];Object.keys(cur).forEach(function(k){var a=old.m[k],b=cur[k];if(b==='no'&&a!=='no')nw.push(k.split('|')[1]);if(a==='no'&&b==='ok')fx.push(k.split('|')[1])});
+ var h='<div class="box"><b>🔁 عن آخر فحص ('+new Date(old.t).toLocaleString('ar-EG')+')</b>';h+=nw.length?'<div style="color:var(--no)">❌ جديد: '+esc(nw.join('، '))+'</div>':'';h+=fx.length?'<div style="color:var(--ok)">✅ اتصلّح: '+esc(fx.join('، '))+'</div>':'';if(!nw.length&&!fx.length)h+='<div class="mt">مفيش تغيير.</div>';$('dif').innerHTML=h+'</div>'}
+$('go').onclick=async function(){var btn=this;btn.disabled=true;STOP=false;out.innerHTML='';R=[];G={};M=null;$('sum').textContent='بنفحص...';$('dif').innerHTML='';$('cp').hidden=true;$('ca').hidden=true;$('stp').hidden=false;$('bar').style.display='block';$('bar').firstChild.style.width='0';
+ var list=chosen(),T=[['scr',tScr],['ver',tVer],['brw',tBrw],['sto',tSto],['fil',tFil],['syn',tSyn],['ref',tRef],['pwa',tPwa],['sec',tSec],['spd',tSpd],['dbc',tDbc],['sig',tSig],['edg',tEdg],['plt',tPlt],['shk',tShk],['fpg',tFpg],['sup',tSup],['ntc',tNtc],['rds',tRds],['old',tOld],['reg',tReg],['tls',tTls],['grd',tGrd],['lnk',tLnk],['mnf',tMnf],['hub',tHub],['ovf',tOvf],['gbk',tGbk],['mdq',tMdq],['aif',tAif],['fsk',tFsk],['shp',tShp],['rdp',tRdp],['fld',tFld],['aff',tAff],['ses',tSes],['ico',tIco],['ins',tIns],['adb',tAdb],['ofr',tOfr],['mkc',tMkc],['shh',tShh],['shpm',tShpM],['rdr',tRdr],['csy',tCsy],['mkp',tMkp],['prm',tPrm],['secdb',tSecDb],['plk',tPlk],['sel',tSel],['esg',tEsg],['afi',tAfi],['shl',tShl],['sqa',tSqa]].filter(function(x){return sel[x[0]]});
+ var needM=list.length&&(sel.mlp||sel.mpp||sel.mfr);var total=T.length+(needM?1:0),n=0;
+ for(var i=0;i<T.length;i++){if(STOP)break;$('cur').textContent='بنفحص: '+T[i][0]+'…';try{await T[i][1]()}catch(e){add('no','فحص فاشل ('+T[i][0]+')',e.message,'عام')}n++;if(!needM||i<T.length-1||true)$('bar').firstChild.style.width=(100*n/total)+'%'}
+ if(needM&&!STOP){$('bar').firstChild.style.width='0';try{await tMerch(list)}catch(e){add('no','فحص التجار فشل',e.message,'عام')}}
+ if(!T.length&&!needM)add('wn','مفيش فحص','اختار حاجة تتفحص فوق.','عام');
+ $('cur').textContent='';$('bar').style.display='none';$('stp').hidden=true;summary();diff();$('cp').hidden=false;$('ca').hidden=false;btn.disabled=false};
+$('stp').onclick=function(){STOP=true;this.textContent='بيوقف…'};
+function copy(t,b){var o=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='اتنسخت ✔'}).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');b.textContent='اتنسخت ✔'}catch(e){b.textContent='ما نفعش، صوّر الشاشة'}a.remove()});setTimeout(function(){b.textContent=o},2500)}
+function report(onlyBad){var no=R.filter(function(x){return x.st==='no'}).length,wn=R.filter(function(x){return x.st==='wn'}).length;var L=R.filter(function(x){return !onlyBad||x.st!=='ok'});
+ return 'مختبر شاهبندر '+new Date().toLocaleString('ar-EG')+' — '+R.length+' فحص: ❌'+no+' ⚠️'+wn+' ✅'+(R.length-no-wn)+'\n'+L.map(function(x){return({ok:'✅',no:'❌',wn:'⚠️'}[x.st])+' ['+x.g+'] '+x.t+(x.d?' — '+x.d:'')}).join('\n')}
+$('cp').onclick=function(){copy(report(true),this)};$('ca').onclick=function(){copy(report(false),this)};
+
+/* ---------- الواجهة ---------- */
+$('pq').onclick=function(){setSel(QUICK)};$('pf').onclick=function(){setSel(FULL)};$('pz').onclick=function(){setSel(ALL)};
+['m0','m1','m2'].forEach(function(id,i){$(id).onclick=function(){mmode=i;drawM()}});
+$('ad').onclick=function(){var s=($('sl').value||'').trim().toLowerCase().replace(/[^a-z0-9-]/g,'');if(!s)return;if(manual.indexOf(s)<0){manual.push(s);ls('shr_lab_manual',JSON.stringify(manual))}loadTenants();pick[s]=true;if(mmode===0)mmode=2;$('sl').value='';drawM()};
+try{sel=JSON.parse(ls('shr_lab_sel')||'null')||null}catch(e){sel=null}
+var qs=new URLSearchParams(location.search);loadTenants();
+if(sel){if(sel.sec&&sel.secdb===undefined)sel.secdb=1;if(sel.shp&&sel.shpm===undefined)sel.shpm=1} if(!sel||!Object.keys(sel).length)sel=(function(){var o={};QUICK.forEach(function(k){o[k]=1});return o})();
+if(qs.get('preset')==='guard'){sel={grd:1,fil:1,syn:1,gbk:1}}else if(qs.get('feat')){sel={grd:1,syn:1,fil:1}}else if(qs.get('preset')==='full'){sel={};FULL.forEach(function(k){sel[k]=1})}else if(qs.get('preset')==='all'){sel={};ALL.forEach(function(k){sel[k]=1})}else if(qs.get('preset')==='quick'){sel={};QUICK.forEach(function(k){sel[k]=1})}
+if(qs.get('slug')){var sg=qs.get('slug').toLowerCase().replace(/[^a-z0-9-]/g,'');if(sg){if(!tenants.some(function(t){return t.slug===sg}))tenants.push({slug:sg,name:sg,status:'?'});pick[sg]=true;mmode=2}}
+else if(qs.get('from')==='tower'&&tenants.length){mmode=1}
+drawChk();drawM();
+if(qs.get('auto')==='1'){setTimeout(function(){try{$('go').click()}catch(e){}},700)}
+})();
+
+(function(){
+ var X=document.getElementById('xp'),LOG=[];if(!X)return;
+ function P(st,t,d){LOG.push((st==='ok'?'✅ ':st==='no'?'❌ ':'⚠️ ')+t+(d?' — '+d:''));var e=document.createElement('div');e.className='t '+st;var b=document.createElement('b');b.textContent={ok:'✅ ',no:'❌ ',wn:'⚠️ '}[st]+t;e.appendChild(b);if(d){var sp=document.createElement('span');sp.textContent=d;e.appendChild(sp)}X.insertBefore(e,X.firstChild);document.getElementById('xpc').hidden=false}
+ var T={
+  scr:function(){P('ok','الشاشة',screen.width+'×'+screen.height+' · نافذة '+innerWidth+'×'+innerHeight+' · كثافة '+(devicePixelRatio||1)+' · '+(matchMedia('(orientation:portrait)').matches?'طولي':'عرضي')+' · '+(matchMedia('(prefers-color-scheme:dark)').matches?'داكن':'فاتح'))},
+  net:async function(){var ts=[];for(var i=0;i<3;i++){var t0=performance.now();try{var r=await fetch('/VERSION.txt?x='+Date.now(),{cache:'no-store'});await r.text();ts.push(Math.round(performance.now()-t0))}catch(e){P('no','السرعة','فشل الاتصال بالموقع');return}}
+   var c=navigator.connection;P(Math.max.apply(0,ts)>2500?'wn':'ok','سرعة الوصول للموقع',ts.join(' / ')+' مللي ثانية'+(c?' · '+(c.effectiveType||'')+(c.downlink?' · '+c.downlink+' Mbps':''):'')+(navigator.onLine?'':' · أوفلاين'))},
+  sto:async function(){try{localStorage.setItem('shr_xp','1');var v=localStorage.getItem('shr_xp');localStorage.removeItem('shr_xp');P(v==='1'?'ok':'no','التخزين المحلي',v==='1'?'شغال':'مش بيحفظ')}catch(e){P('no','التخزين المحلي','متقفل: '+e.message)}
+   try{var q=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;P('ok','مساحة التخزين',q?Math.round((q.usage||0)/1048576)+' م.ب مستخدمة من '+Math.round((q.quota||0)/1048576)+' م.ب':'مش متاح قياسها')}catch(e){}
+   try{var o=indexedDB.open('shr_xp');o.onsuccess=function(){o.result.close();indexedDB.deleteDatabase('shr_xp');P('ok','IndexedDB','شغال')};o.onerror=function(){P('no','IndexedDB','مش شغال')}}catch(e){P('no','IndexedDB',e.message)}},
+  sw:async function(){if(!('serviceWorker' in navigator)){P('no','Service Worker','المتصفح مش بيدعمه');return}var r=await navigator.serviceWorker.getRegistration();P(r&&r.active?'ok':'wn','Service Worker',r&&r.active?'شغال، النطاق '+r.scope:'مش متسجّل في الصفحة دي (افتح المتجر مرة)')},
+  app:function(){var st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;P('ok','وضع التشغيل',st?'مفتوح كتطبيق مثبّت':'مفتوح من المتصفح (مش مثبّت)')},
+  clip:async function(){try{await navigator.clipboard.writeText('اختبار مختبر شاهبندر');P('ok','النسخ للحافظة','اتنسخ نص تجريبي — الصقه في أي مكان للتأكد')}catch(e){P('no','النسخ للحافظة','متمنوع: '+e.message)}},
+  shr:function(){P(navigator.share?'ok':'wn','المشاركة',navigator.share?'القائمة الأصلية متاحة':'المتصفح مش بيدعمها (هيتحوّل لنسخ)')},
+  vib:function(){P(navigator.vibrate?'ok':'wn','الاهتزاز',navigator.vibrate?(navigator.vibrate(120)?'اهتزّ':'مرفوض من الجهاز'):'مش متاح على الجهاز ده')},
+  spk:function(){var v=window.speechSynthesis?speechSynthesis.getVoices().length:0,rec=!!(window.SpeechRecognition||window.webkitSpeechRecognition);P(window.speechSynthesis?'ok':'wn','النطق',window.speechSynthesis?v+' صوت متاح':'مش متاح');P(rec?'ok':'wn','التعرّف على الصوت',rec?'متاح (بيحتاج إذن المايك)':'مش متاح في المتصفح ده')},
+  bar:function(){P('BarcodeDetector' in window?'ok':'wn','قارئ الباركود','BarcodeDetector' in window?'متاح':'مش متاح في المتصفح ده')},
+  mic:async function(){try{var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(t){t.stop()});P('ok','المايك','اشتغل واتقفل')}catch(e){P('no','المايك',e.name+': '+e.message)}},
+  cam:async function(){try{var s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(function(t){t.stop()});P('ok','الكاميرا','اشتغلت واتقفلت')}catch(e){P('no','الكاميرا',e.name+': '+e.message)}},
+  ntf:async function(){if(!('Notification' in window)){P('no','الإشعارات','المتصفح مش بيدعمها');return}var p=Notification.permission;if(p==='default')p=await Notification.requestPermission();P(p==='granted'?'ok':'wn','الإشعارات','الإذن: '+p+('PushManager' in window?' · Push متاح':' · Push مش متاح'))},
+  img:function(){document.getElementById('xpf').click()}
+ };
+ document.addEventListener('click',async function(e){var b=e.target.closest&&e.target.closest('[data-xp]');if(!b)return;var k=b.getAttribute('data-xp');try{if(k==='all'){for(var n of ['scr','net','sto','sw','app','shr','vib','spk','bar'])await T[n]()}else await T[k]()}catch(x){P('no','التجربة وقعت',x.message)}});
+ document.getElementById('xpf').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var kb=Math.round(f.size/1024),big=f.size>25*1048576;if(f.type.indexOf('image')===0){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){P(big?'wn':'ok','قراءة الصورة',f.name+' · '+im.naturalWidth+'×'+im.naturalHeight+' · '+kb+' ك.ب · '+f.type);URL.revokeObjectURL(u)};im.onerror=function(){P('no','قراءة الصورة','الملف مش صورة سليمة: '+f.name)};im.src=u}else{var v=document.createElement('video'),u2=URL.createObjectURL(f);v.preload='metadata';v.onloadedmetadata=function(){P(big?'wn':'ok','قراءة الفيديو',f.name+' · '+Math.round(v.duration)+' ث · '+Math.round(f.size/1048576*10)/10+' م.ب · '+f.type+(big?' (كبير على الرفع)':''));URL.revokeObjectURL(u2)};v.onerror=function(){P('no','قراءة الفيديو','المتصفح مش قادر يقرأ الملف ده: '+f.type);URL.revokeObjectURL(u2)};v.src=u2}this.value=''});
+ document.getElementById('xpc').addEventListener('click',function(){var t=LOG.slice().reverse().join('\n');try{navigator.clipboard.writeText(t);this.textContent='✅ اتنسخت'}catch(e){prompt('انسخ:',t)}});
+})();
+</script>
+<script src="back.js" defer></script>
+<script>
+(function(){
+ var URL_='https://wmrcjzakirjxudtovkfh.supabase.co',KEY='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z';function adminTok(){try{var raw=localStorage.getItem('sb-shr-tower-auth-token');return raw&&JSON.parse(raw).access_token||''}catch(e){return ''}}
+ var o=document.getElementById('fxo');if(!o)return;
+ function say(t,ok){var d=document.createElement('div');d.className='t '+(ok===false?'no':'ok');d.textContent=(ok===false?'❌ ':'✅ ')+t;o.insertBefore(d,o.firstChild)}
+ function keys(f){var r=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(f(k))r.push(k)}}catch(e){}return r}
+ function rm(ks){ks.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});return ks.length}
+ var FX={
+  sw:async function(){var n=0;try{var rg=await navigator.serviceWorker.getRegistrations();for(var i=0;i<rg.length;i++){await rg[i].unregister();n++}}catch(e){}var c=0;try{var ks=await caches.keys();for(var j=0;j<ks.length;j++){await caches.delete(ks[j]);c++}}catch(e){}say('اتشال '+n+' service worker و'+c+' كاش. هيتسجّلوا تاني أول ما تفتح أي صفحة. حدّث الصفحة بعد ثواني.')},
+  dm:function(){say('اتصفّر تصحيح سطح المكتب ('+rm(keys(function(k){return /^(shr_dm|dm_fix|shr_desk)/.test(k)}))+' مفتاح)')},
+  shk:function(){say('اتصفّرت إعدادات شيكو ('+rm(keys(function(k){return /^shr_shiko/.test(k)}))+' مفتاح): الشكل والصوت والذكاء رجعوا للافتراضي')},
+  ls:function(){var keep=/^(sb-|shr_lab|shahbander_admin_tenant|shr_lang|shr_theme)/;say('اتمسح '+rm(keys(function(k){return /^shr_/.test(k)&&!keep.test(k)}))+' مفتاح تخزين قديم (الدخول والتاجر المختار فضلوا زي ما هم)')},
+  flg:async function(){try{var r=await fetch(URL_+'/rest/v1/rpc/site_flags',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:'{}'});if(!r.ok)throw new Error('حالة '+r.status);var j=await r.json();rm(keys(function(k){return /^shr_flags|^shr_site_flags/.test(k)}));try{localStorage.setItem('shr_site_flags',JSON.stringify({t:Date.now(),f:j}))}catch(e){}say('اتجددت مفاتيح الميزات ('+Object.keys(j).length+' مفتاح)')}catch(e){say('فشل تحديث المفاتيح: '+e.message,false)}},
+  bk:async function(){try{var r=await fetch(URL_+'/rest/v1/rpc/admin_backup_run',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(adminTok()||KEY)},body:JSON.stringify({p_label:'lab'})});if(!r.ok)throw new Error('حالة '+r.status);var j=await r.json();say('اتعملت نسخة احتياطية: '+Object.keys(j.tables||{}).length+' جدول')}catch(e){say('فشلت النسخة: '+e.message,false)}}
+ };
+ document.addEventListener('click',async function(e){var b=e.target.closest&&e.target.closest('[data-fx]');if(!b)return;var k=b.getAttribute('data-fx');b.disabled=true;try{if(k==='all'){for(var x of ['dm','shk','ls','flg','bk'])await FX[x]()}else await FX[k]()}catch(err){say(String(err.message||err),false)}b.disabled=false});
+})();
+</script>
+<script>window.ShrFS&&ShrFS.ready.then(function(){if(!ShrFS.on('lab_autofix')){[].forEach.call(document.querySelectorAll('[data-fx]'),function(b){b.disabled=true;b.style.display='none'});var o=document.getElementById('fxo');if(o)o.innerHTML='<div class="s">الإصلاح التلقائي متوقف من إعدادات البرج (مفتاح lab_autofix).</div>'}})</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "هبوط التاجر — شاهبندر",
+  "short_name": "هبوط التاجر",
+  "id": "shahbander-lpm",
+  "start_url": "./lpm.html?app=1",
+  "scope": "./lpm",
+  "display": "standalone",
+  "background_color": "#0d1220",
+  "theme_color": "#0d1220",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "صفحة هبوط التاجر: تعديل ومعاينة ومشاركة وإحصائيات وعملاء محتملين.",
+  "categories": [
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "icon-lpm-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-lpm-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-lpm-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "handle_links": "not-preferred"
+}

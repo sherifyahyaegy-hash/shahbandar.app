@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><script src="/shr-sess.js"></script><script src="/shr-fs.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المكتبات — شاهبندر</title>
+<style>
+:root{--bg:#0d1220;--panel:#151b2e;--panel-2:#1b2338;--line:#27304a;--ink:#f3eedf;--mute:#98a1b6;--gold:#d4af37;--gold-2:#ecd488;--bad:#e5484d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;padding:12px 12px 80px}
+h1{font-size:20px;margin:6px 0;color:var(--gold-2)}.mute{color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:6px 11px}
+button.on,button.gold{background:var(--gold);color:#111}button.bad{border-color:var(--bad);color:var(--bad)}button.sm{padding:3px 8px;font-size:13px}
+.node{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}
+.lv1{margin-inline-start:14px}.lv2{margin-inline-start:28px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sp{flex:1;min-width:120px}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:8px;padding:0 6px;color:var(--mute)}.tag.h{color:var(--bad);border-color:var(--bad)}
+img.th,video.th{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#000}
+.panel{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.panel>div{background:var(--panel-2);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px}
+input,select,textarea{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;margin:4px 0}
+label.c{display:flex;gap:8px;align-items:center}label.c input{width:auto}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--gold);color:#111;padding:8px 14px;border-radius:12px;display:none;z-index:99;max-width:90%}
+</style><link rel="manifest" href="manifest-library.webmanifest"><link rel="apple-touch-icon" href="icon-library-192.png">
+
+<meta name="description" content="مكتبة صور وفيديوهات جاهزة لمتجرك ومكتبتك الخاصة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="شاهبندر">
+<meta property="og:title" content="المكتبات — شاهبندر">
+<meta property="og:description" content="مكتبة صور وفيديوهات جاهزة لمتجرك ومكتبتك الخاصة.">
+<meta property="og:image" content="https://shahbander.app-souq.workers.dev/icon-library-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://shahbander.app-souq.workers.dev/library.html">
+<link rel="canonical" href="https://shahbander.app-souq.workers.dev/library.html">
+</head><body>
+<h1>📚 المكتبات</h1><div class="mute" id="who">جاري التحميل…</div>
+<div class="tabs" id="tabs"></div><div id="bar" class="row"></div><div id="tree"></div>
+<div id="modal"></div><div id="toast"></div>
+<script src="vendor-supabase.js"></script>
+<script>
+(function(){'use strict';
+var URL_='https://wmrcjzakirjxudtovkfh.supabase.co',KEY='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z';
+var sb=window.supabase.createClient(URL_,KEY,{auth:{storageKey:'sb-shr-merchant-auth-token'}});
+var S={q:'',lib:'image',adm:false,tid:null,tenants:[],nodes:[],open:{},libProd:true};
+var LB={image:['🖼️ الصور','product-images','img'],video:['🎬 الفيديوهات','videos','vid']};
+function $(s){return document.querySelector(s)}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function say(m){var t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){t.style.display='none'},3200)}
+function pub(b,p){return URL_+'/storage/v1/object/public/'+b+'/'+encodeURI(p)}
+function mediaUrl(n){return n.url||(n.path?pub(S.lib==='video'?'videos':'product-images',n.path):'')}
+function LK(){return!window.ShrFS||ShrFS.on('media_video_links')}
+function byId(i){return S.nodes.filter(function(n){return n.id===i})[0]}
+function isDirect(u){var p=window.ShrEmbed&&ShrEmbed.parse(u);return !p||p.k==='video'}
+function thumbH(n,u){
+  if(S.lib==='video'){
+    if(u&&!isDirect(u)){var p=ShrEmbed.parse(u);return '<div class="th" style="width:64px;height:64px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111;color:#d4af37;font-size:20px;line-height:1.1">▶<small style="font-size:10px">'+esc(p&&p.p||'لينك')+'</small></div>'}
+    return '<video class="th" preload="metadata" muted playsinline src="'+esc(u)+'#t=0.3"></video>'}
+  return '<img class="th" loading="lazy" src="'+esc(u)+'" alt="">'}
+function pvHtml(n){var u=mediaUrl(n);
+  if(S.lib==='video')return '<div id="pvbox" style="border-radius:12px;overflow:hidden;background:#000">'+((window.ShrEmbed&&ShrEmbed.html(u,{title:n.name_ar,cover:false}))||'<video controls playsinline preload="metadata" src="'+esc(u)+'" style="width:100%;max-height:60vh"></video>')+'</div>';
+  return '<div style="background:#000;border-radius:12px;overflow:hidden;text-align:center"><img alt="" src="'+esc(u)+'" style="max-width:100%;max-height:60vh"></div>'}
+function sibs(n){return kids(n.parent_id||null).filter(function(x){return x.level===n.level})}
+async function usageOf(n){try{var r=await sb.rpc('media_usage',{p_id:n.id});return(r&&r.data)||{total:0}}catch(e){return{total:0}}}
+function usageTxt(u){var a=[];if(u.products)a.push(u.products+' منتج');if(u.library_products)a.push(u.library_products+' منتج مكتبة');if(u.promos)a.push(u.promos+' عرض');if(u.banners)a.push(u.banners+' بانر');return a.join('، ')}
+async function dropFile(path,exceptId){var ex=[].concat(exceptId);
+  /* بيمسح الملف من التخزين بس لو مفيش عنصر تاني بيشاور عليه (والمسار بتاعنا) */
+  try{if(!path)return;if(S.nodes.some(function(x){return ex.indexOf(x.id)<0&&x.path===path}))return;
+    await sb.storage.from(LB[S.lib][1]).remove([path])}catch(e){}}
+function kids(p){return S.nodes.filter(function(n){return n.parent_id===p}).sort(function(a,b){return a.sort_order-b.sort_order})}
+function canEdit(n){return S.adm||(n.tenant_id&&n.tenant_id===S.tid)}
+async function load(){
+  if(S.lib==='products')return loadProd();
+  var r=await sb.rpc('media_list',{p_lib:S.lib,p_tenant:S.adm?null:S.tid,p_manage:true});
+  if(r.error){say('ما اتحمّلتش: '+r.error.message);return}
+  S.nodes=r.data||[];draw()}
+function draw(){
+  $('#tabs').innerHTML=tabsH();
+  $('#bar').innerHTML=(S.adm?'':'<button class="gold" data-quick="1">⬆️ رفع سريع</button> ')+'<button class="gold" data-add="section:">+ قسم جديد</button><span class="mute" id="qta"></span><br><input id="qs" type="search" placeholder="🔍 دوّر بالاسم في الفيديوهات/الصور" value="'+esc(S.q)+'" style="margin:6px 0"><br><span class="mute">'+(S.adm?'أنت في وضع البرج: تشوف وتتحكم في كل حاجة وكل تدخل بيتسجّل.':'بتشوف اللي البرج سمح لك بيه + اللي تضيفه إنت.')+'</span>';
+  var h='';
+  if(S.q){var qq=S.q.trim().toLowerCase();S.nodes.filter(function(n){return n.level==='item'&&((n.name_ar||'')+' '+(n.name_en||'')).toLowerCase().indexOf(qq)>-1}).forEach(function(n){h+=nodeH(n,0)});if(!h)h='<div class="node mute">مفيش نتيجة بالاسم ده.</div>'}
+  else kids(null).forEach(function(s){h+=nodeH(s,0)});
+  var qi=$('#qs');if(qi){qi.oninput=function(){S.q=qi.value;var ps=qi.selectionStart;draw();var q2=$('#qs');if(q2){q2.focus();try{q2.setSelectionRange(ps,ps)}catch(e){}}}}
+  $('#tree').innerHTML=h||'<div class="node mute">مفيش حاجة هنا لسه. دوس «⬆️ رفع سريع» أو «+ قسم جديد».</div>';quotaShow()}
+function tabsH(){return Object.keys(LB).map(function(k){return'<button class="'+(S.lib===k?'on':'')+'" data-lib="'+k+'">'+LB[k][0]+'</button>'}).join('')+(S.libProd?'<button class="'+(S.lib==='products'?'on':'')+'" data-lib="products">📦 المنتجات</button>':'')}
+var PD={cats:[],prods:[],q:''};
+window.phFix=function(im){var d=document.createElement('div');d.className='th';d.style.cssText='display:flex;align-items:center;justify-content:center';d.textContent='📦';im.replaceWith(d)};
+async function loadProd(){
+  if(!S.libProd){S.lib='image';say('تبويب المنتجات مقفول عندك. كلّم شاهبندر لفتحه.');return load()}
+  var a=await sb.from('library_categories').select('id,name_ar,sort_order').order('sort_order'),b=await sb.from('library_products').select('id,category_id,name_ar,size_label,unit,image_path,p_consumer,p_retail,p_wholesale,p_distributor,sort_order').order('sort_order').limit(1000);
+  if(a.error||b.error){say('مكتبة المنتجات مقفولة أو مش متاحة لك دلوقتي');PD.cats=[];PD.prods=[]}else{PD.cats=a.data||[];PD.prods=b.data||[]}
+  drawProd()}
+function drawProd(){
+  $('#tabs').innerHTML=tabsH();
+  $('#bar').innerHTML='<input id="ps" placeholder="🔍 دوّر على منتج أو قسم" value="'+esc(PD.q)+'"><span class="mute">'+(S.adm?'عرض فقط هنا.':'اختار المنتجات وضيفها لمتجرك بضغطة، بأسعارها.')+'</span>'+(S.adm?'<a class="sm gold" href="/platform.html#lib" style="text-decoration:none;display:inline-block;margin-top:6px">⚙️ افتح إدارة المنتجات في البرج (تعديل وإضافة وأسعار وصور)</a>':'');
+  $('#ps').oninput=function(){PD.q=this.value;prodTree()};prodTree()}
+function prodTree(){
+  var q=PD.q.trim().toLowerCase(),groups=PD.cats.map(function(c){return{c:c,p:[]}}),other={c:{id:null,name_ar:'من غير قسم'},p:[]},idx={};
+  groups.forEach(function(g){idx[g.c.id]=g});
+  PD.prods.forEach(function(p){if(q&&(p.name_ar||'').toLowerCase().indexOf(q)<0&&((idx[p.category_id]||other).c.name_ar||'').toLowerCase().indexOf(q)<0)return;(idx[p.category_id]||other).p.push(p)});
+  groups.push(other);var h='',n=0;
+  groups.forEach(function(g){if(!g.p.length)return;n+=g.p.length;
+    h+='<div class="node"><div class="row"><div class="sp"><b>'+esc(g.c.name_ar)+'</b> <span class="tag">'+g.p.length+' منتج</span></div>'+(S.adm?'':'<button class="sm" data-pimpall="'+(g.c.id||'')+'">➕ ضيف القسم كله</button>')+'</div>';
+    g.p.forEach(function(p){var pr=[['مستهلك',p.p_consumer],['تجزئة',p.p_retail],['جملة',p.p_wholesale],['موزع',p.p_distributor]].filter(function(x){return x[1]!=null}).map(function(x){return x[0]+' '+x[1]}).join(' · ');
+      h+='<div class="row" style="margin-top:6px;border-top:1px solid var(--line);padding-top:6px">'+(p.image_path?'<img class="th" loading="lazy" alt="" src="'+esc(pub('product-images',p.image_path))+'" onerror="phFix(this)">':'<div class="th" style="display:flex;align-items:center;justify-content:center">📦</div>')+'<div class="sp"><b>'+esc(p.name_ar)+'</b><div class="mute">'+esc([p.size_label,p.unit].filter(Boolean).join(' · '))+(pr?'<br>'+esc(pr):'')+'</div></div>'+(S.adm?'':'<button class="sm" data-pimp="'+p.id+'">➕ لمتجري</button>')+'</div>'});
+    h+='</div>'});
+  $('#tree').innerHTML=h||'<div class="node mute">'+(PD.prods.length?'مفيش نتيجة للبحث ده.':'المكتبة فاضية أو مقفولة لباقتك.')+'</div>'}
+async function impProd(ids,b){
+  if(S.adm||!S.tid){say('الاستيراد من لوحة التاجر');return}
+  if(!ids.length)return say('مفيش منتجات');
+  if(ids.length>1&&!confirm('هنضيف '+ids.length+' منتج لمتجرك (اللي موجود قبل كده بيتخطّى). نكمّل؟'))return;
+  if(b)b.disabled=true;var r=await sb.rpc('library_import',{p_tenant:S.tid,p_ids:ids,p_with_prices:true});if(b)b.disabled=false;
+  if(r.error)return say(/closed/.test(r.error.message)?'المكتبة مقفولة لباقتك':'ما اتضافش: '+r.error.message);
+  say('اتضاف لمتجرك ✓')}
+function nodeH(n,lv){
+  var o=S.open[n.id],mine=canEdit(n),h='<div class="node lv'+lv+'"><div class="row">';
+  if(n.level==='item'){var u=mediaUrl(n);h+='<button class="sm" style="padding:0;border:0" data-pv="'+n.id+'" aria-label="معاينة">'+thumbH(n,u)+'</button>'}
+  else h+='<button class="sm" data-tog="'+n.id+'">'+(o?'▾':'◂')+'</button>';
+  h+='<div class="sp"><b>'+esc(n.name_ar)+'</b> <span class="tag">'+({section:'قسم',category:'تصنيف',item:'عنصر'}[n.level])+'</span>';
+  if(!n.is_visible)h+=' <span class="tag h">مخفي</span>';
+  if(n.tenant_id)h+=' <span class="tag">مخصص</span>';
+  if(n.allow_mode!=='all')h+=' <span class="tag h">'+(n.allow_mode==='none'?'ممنوع':'قايمة مختارة')+'</span>';
+  if((n.deny_tenants||[]).length)h+=' <span class="tag h">استثناء '+n.deny_tenants.length+'</span>';
+  h+='</div></div>';
+  if(mine){h+='<div class="row" style="margin-top:6px">';
+    if(n.level!=='item')h+='<button class="sm" data-add="'+(n.level==='section'?'category':'item')+':'+n.id+'">+ '+(n.level==='section'?'تصنيف':'عنصر')+'</button>';
+    h+=(n.level==='item'?'<button class="sm" data-edit="'+n.id+'">✏️ تعديل / تبديل</button>':'<button class="sm" data-ren="'+n.id+'">تعديل</button>')+'<button class="sm" data-vis="'+n.id+'">'+(n.is_visible?'إخفاء':'إظهار')+'</button>';
+    var sb_=sibs(n),ix=sb_.indexOf(n);if(ix>0)h+='<button class="sm" data-mv="'+n.id+':-1" aria-label="فوق">▲</button>';if(ix>-1&&ix<sb_.length-1)h+='<button class="sm" data-mv="'+n.id+':1" aria-label="تحت">▼</button>';
+    if(S.adm)h+='<button class="sm" data-acl="'+n.id+'">سماح/منع</button>';
+    h+='<button class="sm bad" data-del="'+n.id+'">حذف</button></div>'}
+  if(n.level==='item')h+='<div class="row" style="margin-top:6px"><button class="sm" data-pv="'+n.id+'">👁️ معاينة</button><button class="sm" data-cp="'+n.id+'">📋 نسخ الرابط</button><button class="sm" data-sh="'+n.id+'">📤 مشاركة</button></div>';
+  h+='</div>';
+  if(o&&n.level!=='item')kids(n.id).forEach(function(c){h+=nodeH(c,lv+1)});
+  return h}
+function modal(html){$('#modal').innerHTML=html?'<div class="panel" data-x><div>'+html+'</div></div>':''}
+async function patch(id,p,casc){
+  if(S.adm){var r=await sb.rpc('media_apply',{p_id:id,p_patch:p,p_cascade:!!casc});if(r.error)return say(r.error.message)}
+  else{var r2=await sb.from('media_nodes').update(p).eq('id',id);if(r2.error)return say(r2.error.message)}
+  await load();say('اتحفظ ✓')}
+function resize(f,m){return new Promise(function(ok,no){var i=new Image,u=URL.createObjectURL(f);i.onload=function(){var k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(u);b?ok(b):no(new Error('blob'))},'image/jpeg',.85)};i.onerror=function(){no(new Error('الصورة مش مقروءة'))};i.src=u})}
+async function upload(file,parent){
+  var isV=S.lib==='video',fold=S.adm?'library/'+LB[S.lib][2]:S.tid+'/lib',ext=isV?((file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4'):'jpg';
+  if(isV&&file.size>48*1048576)throw new Error('الفيديو أكبر من 48 ميجا. استخدم زرار الرفع في لوحة التاجر اللي بيضغط الفيديو، وبعدها اختاره من المكتبة.');
+  var body=isV?file:await resize(file,1600),path=fold+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.'+ext;
+  var r=await sb.storage.from(LB[S.lib][1]).upload(path,body,{contentType:isV?(file.type||'video/mp4'):'image/jpeg'});
+  if(r.error)throw r.error;return path}
+
+var QT=null;
+async function quotaShow(){
+  if(S.adm||!S.tid){return}
+  try{var r=await sb.rpc('media_quota',{p_tenant:S.tid});if(r.error||!r.data)return;QT=r.data;
+    var k=S.lib==='video'?QT.videos:QT.images,e=$('#qta');
+    if(e)e.textContent=k?(k.on?('مكتبتك الخاصة: '+k.used+' من '+k.max+(S.lib==='video'?' فيديو':' صورة')):'⛔ الإضافة مقفولة لحسابك دلوقتي (كلّم الدعم)'):'';
+    if((QT.cfg&&QT.cfg.show===false)||(window.ShrFS&&!ShrFS.on('media_private'))){var t=$('#tree');if(t)t.innerHTML='<div class="node mute">مكتبتك الخاصة مقفولة من إدارة شاهبندر.</div>'}
+  }catch(e){}}
+function qErr(e){var m=String(e&&e.message||e);if(/media_off_images/.test(m))return'إضافة الصور مقفولة لحسابك';if(/media_off_videos/.test(m))return'إضافة الفيديوهات مقفولة لحسابك';if(/media_quota_images/.test(m))return'وصلت للحد الأقصى من الصور في باقتك';if(/media_quota_videos/.test(m))return'وصلت للحد الأقصى من الفيديوهات في باقتك';return m}
+async function ensureDefault(){
+  /* قسم «مكتبتي» ← تصنيف «عام» للتاجر (بيتعمل مرة واحدة) */
+  var sec=S.nodes.filter(function(n){return n.level==='section'&&n.tenant_id===S.tid&&n.name_ar==='مكتبتي'})[0];
+  if(!sec){var r=await sb.from('media_nodes').insert({lib:S.lib,level:'section',parent_id:null,name_ar:'مكتبتي',tenant_id:S.tid}).select().single();if(r.error)throw r.error;sec=r.data}
+  var cat=S.nodes.filter(function(n){return n.level==='category'&&n.parent_id===sec.id&&n.name_ar==='عام'})[0];
+  if(!cat){var r2=await sb.from('media_nodes').insert({lib:S.lib,level:'category',parent_id:sec.id,name_ar:'عام',tenant_id:S.tid}).select().single();if(r2.error)throw r2.error;cat=r2.data}
+  S.open[sec.id]=true;S.open[cat.id]=true;return cat}
+function quickUp(){
+  var isV=S.lib==='video';
+  modal('<h3>⬆️ رفع سريع '+(isV?'لفيديوهاتك':'لصورك')+'</h3><div class="mute">اختار '+(isV?'فيديو (أو أكتر)':'صورة (أو أكتر)')+'، وتتحط في «مكتبتي ← عام» لوحدها.</div><input id="q_f" type="file" multiple accept="'+(isV?'video/*':'image/*')+'">'+(isV&&LK()?'<div class="mute">أو لينك فيديو (يوتيوب، فيميو، تيك توك…):</div><input id="q_u" dir="ltr" data-shrprev="1" placeholder="https://...">':'')+'<div class="row"><button class="gold sp" id="q_ok">رفع</button><button id="q_no">إلغاء</button></div><div class="mute" id="q_s"></div>');
+  $('#q_no').onclick=function(){modal('')};
+  $('#q_ok').onclick=async function(){
+    var fl=[].slice.call($('#q_f').files),lk=$('#q_u')?($('#q_u').value||'').trim():'';if(!fl.length&&!lk)return say(isV?'اختار ملف أو حط لينك الأول':'اختار ملف الأول');
+    if(lk){var er=window.ShrEmbed?ShrEmbed.check(lk):'';if(er)return say(er)}
+    this.disabled=true;var ok=0,bad='';
+    try{var cat=await ensureDefault();
+      if(lk){var pq=window.ShrEmbed&&ShrEmbed.parse(lk);try{var rl=await sb.from('media_nodes').insert({lib:S.lib,level:'item',parent_id:cat.id,name_ar:(pq&&pq.p)||'فيديو',url:lk,tenant_id:S.tid});if(rl.error)throw rl.error;ok++}catch(e){bad=qErr(e)}}
+      for(var i=0;i<fl.length;i++){$('#q_s').textContent='جاري رفع '+(i+1)+' من '+fl.length+'…';
+        try{var p=await upload(fl[i]);var r=await sb.from('media_nodes').insert({lib:S.lib,level:'item',parent_id:cat.id,name_ar:fl[i].name.replace(/\.[^.]+$/,''),path:p,tenant_id:S.tid});if(r.error)throw r.error;ok++}
+        catch(e){bad=qErr(e);if(/الحد الأقصى|مقفولة/.test(bad))break}}
+    }catch(e){bad=qErr(e)}
+    modal('');await load();say(ok?('اترفع '+ok+' ✓'+(bad?' — '+bad:'')):('ما اترفعش: '+bad))}}
+function addForm(kind,parent){
+  var item=kind==='item';
+  modal('<h3>إضافة '+({section:'قسم',category:'تصنيف',item:'عنصر'}[kind])+'</h3><input id="f_n" placeholder="الاسم بالعربي"><input id="f_e" dir="ltr" placeholder="English (اختياري)">'+
+  (item?'<div class="mute">اختار '+(S.lib==='video'?'فيديو':'صورة')+' (ممكن أكتر من واحدة، كل ملف يبقى عنصر):</div><input id="f_f" type="file" multiple accept="'+(S.lib==='video'?'video/*':'image/*')+'">':'')+
+  (item&&S.lib==='video'&&LK()?'<div class="mute">أو لينك فيديو: '+(window.ShrEmbed?esc(ShrEmbed.hint):'')+'</div><input id="f_u" dir="ltr" data-shrprev="1" placeholder="https://...">':'')+
+  '<div class="row"><button class="gold sp" id="f_ok">حفظ</button><button id="f_no">إلغاء</button></div>');
+  $('#f_no').onclick=function(){modal('')};
+  $('#f_ok').onclick=async function(){
+    var nm=$('#f_n').value.trim(),en=$('#f_e').value.trim()||null,fl=item?[].slice.call($('#f_f').files):[],lk=(item&&$('#f_u'))?($('#f_u').value||'').trim():'';
+    if(lk){var er=window.ShrEmbed?ShrEmbed.check(lk):'';if(er)return say(er)}
+    if(item&&!fl.length&&!lk)return say(S.lib==='video'?'اختار ملف أو حط لينك الأول':'اختار ملف الأول');if(!item&&!nm)return say('اكتب الاسم');
+    this.disabled=true;this.textContent='جاري الحفظ…';
+    try{
+      if(item&&lk&&!fl.length){var pp=window.ShrEmbed&&ShrEmbed.parse(lk),r0=await sb.from('media_nodes').insert({lib:S.lib,level:'item',parent_id:parent,name_ar:nm||(pp&&pp.p)||'فيديو',name_en:en,url:lk,tenant_id:S.adm?null:S.tid});if(r0.error)throw r0.error}
+      else if(item){for(var i=0;i<fl.length;i++){var p=await upload(fl[i]);
+        var row={lib:S.lib,level:'item',parent_id:parent,name_ar:(nm||fl[i].name.replace(/\.[^.]+$/,''))+(fl.length>1?' '+(i+1):''),name_en:en,path:p,tenant_id:S.adm?null:S.tid};
+        var r=await sb.from('media_nodes').insert(row);if(r.error)throw r.error}}
+      else{var r2=await sb.from('media_nodes').insert({lib:S.lib,level:kind,parent_id:parent||null,name_ar:nm,name_en:en,tenant_id:S.adm?null:S.tid});if(r2.error)throw r2.error}
+      S.open[parent]=true;modal('');await load();say('اتضاف ✓')
+    }catch(e){say('ما اتضافش: '+qErr(e));this.disabled=false;this.textContent='حفظ'}}}
+function aclForm(id){
+  var n=S.nodes.filter(function(x){return x.id===id})[0];if(!n)return;
+  var tl;
+  tl=S.tenants.map(function(t){var on=((n.allow_mode==='list'?n.allow_tenants:n.deny_tenants)||[]).indexOf(t.id)>-1;return'<label class="c"><input type="checkbox" data-t="'+t.id+'"'+(on?' checked':'')+'>'+esc(t.name)+'</label>'}).join('');
+  modal('<h3>سماح / منع: '+esc(n.name_ar)+'</h3><select id="a_m"><option value="all">متاح لكل التجار (ما عدا المستثنين)</option><option value="list">متاح للتجار المختارين بس</option><option value="none">ممنوع على كل التجار</option></select>'+
+  '<div class="mute" id="a_h"></div><div id="a_l" style="max-height:30vh;overflow:auto">'+tl+'</div><label class="c"><input type="checkbox" id="a_c"> طبّق على كل اللي تحته (التصنيفات والعناصر)</label>'+
+  '<div class="row"><button class="gold sp" id="a_ok">حفظ</button><button id="a_no">إلغاء</button></div>');
+  var m=$('#a_m');m.value=n.allow_mode;function hint(){$('#a_h').textContent=m.value==='list'?'علّم على التجار اللي يشوفوه:':m.value==='all'?'علّم على التجار اللي تستثنيهم (هيتخفى عنهم):':'';$('#a_l').style.display=m.value==='none'?'none':'block'}hint();m.onchange=hint;
+  $('#a_no').onclick=function(){modal('')};
+  $('#a_ok').onclick=async function(){var ids=[].slice.call(document.querySelectorAll('#a_l input:checked')).map(function(x){return x.dataset.t}),md=m.value,p={allow_mode:md};
+    if(md==='list'){p.allow_tenants=ids;p.deny_tenants=[]}else if(md==='all'){p.allow_tenants=[];p.deny_tenants=ids}else{p.allow_tenants=[];p.deny_tenants=[]}
+    var c=$('#a_c').checked;modal('');await patch(id,p,c)}}
+
+function catOptions(n){var o='';S.nodes.filter(function(c){return c.level==='category'&&canEdit(c)&&(c.tenant_id||null)===(n.tenant_id||null)}).forEach(function(c){var sec=byId(c.parent_id);o+='<option value="'+c.id+'"'+(c.id===n.parent_id?' selected':'')+'>'+esc((sec?sec.name_ar+' ← ':'')+c.name_ar)+'</option>'});return o}
+function editForm(id){
+  var n=byId(id);if(!n)return;var item=n.level==='item',isV=S.lib==='video';
+  modal('<h3>✏️ تعديل: '+esc(n.name_ar)+'</h3><input id="e_n" value="'+esc(n.name_ar)+'" placeholder="الاسم بالعربي"><input id="e_e" dir="ltr" value="'+esc(n.name_en||'')+'" placeholder="English (اختياري)">'+
+  (item&&isV&&LK()?'<div class="mute">لينك فيديو خارجي (اختياري): '+(window.ShrEmbed?esc(ShrEmbed.hint):'')+'. لو فاضي بيتعرض الملف المرفوع.</div><input id="e_u" dir="ltr" data-shrprev="1" value="'+esc(n.url||'')+'" placeholder="https://...">':'')+
+  (item?'<div class="mute">تبديل '+(isV?'الفيديو':'الصورة')+' (اختياري): العنصر بيفضل في مكانه بنفس الاسم، والقديم بيتمسح لو مفيش حد تاني بيستخدمه.</div><input id="e_f" type="file" accept="'+(isV?'video/*':'image/*')+'">':'')+
+  (item?'<div class="mute">نقل لتصنيف تاني:</div><select id="e_p">'+catOptions(n)+'</select>':'')+
+  '<div class="row"><button class="gold sp" id="e_ok">حفظ</button><button id="e_no">إلغاء</button></div>');
+  $('#e_no').onclick=function(){modal('')};
+  $('#e_ok').onclick=async function(){
+    var btn=this,nm=$('#e_n').value.trim();if(!nm)return say('اكتب الاسم');
+    var p={name_ar:nm,name_en:($('#e_e').value.trim()||null)},f=null,oldPath=n.path;
+    try{
+      if(item){
+        if(isV&&$('#e_u')){var uu=($('#e_u').value||'').trim(),er=window.ShrEmbed&&uu?ShrEmbed.check(uu):'';if(er)return say(er);p.url=uu||null}
+        f=$('#e_f').files[0];
+        var np=n.path,nu=('url' in p)?p.url:n.url;
+        if(f){btn.disabled=true;btn.textContent='جاري الرفع…';np=await upload(f);p.path=np;if(isV)p.url=null;nu=isV?null:n.url}
+        var pv=$('#e_p').value;if(pv&&pv!==n.parent_id)p.parent_id=pv;
+        if(isV&&!np&&!nu)return say('لازم يبقى فيه ملف أو لينك للفيديو')}
+      var r=await sb.from('media_nodes').update(p).eq('id',id);if(r.error)throw r.error;
+      if(f&&oldPath&&oldPath!==p.path)await dropFile(oldPath,id);
+      if(p.parent_id)S.open[p.parent_id]=true;
+      modal('');await load();say('اتحفظ ✓')
+    }catch(e){say('ما اتحفظش: '+qErr(e));btn.disabled=false;btn.textContent='حفظ'}}}
+async function moveNode(n,dir){
+  var l=sibs(n),i=l.indexOf(n),j=i+dir;if(i<0||j<0||j>=l.length)return;
+  /* بنرتّب الإخوة كلهم بأرقام متتالية عشان الترتيب يثبت حتى لو الأرقام القديمة كلها صفر */
+  l.splice(i,1);l.splice(j,0,n);
+  try{for(var k=0;k<l.length;k++){if(l[k].sort_order!==k){var r=await sb.from('media_nodes').update({sort_order:k}).eq('id',l[k].id);if(r.error)throw r.error}}}
+  catch(e){return say('ما اتحركش: '+qErr(e))}
+  await load()}
+async function delNode(n,btn){
+  var cnt=kids(n.id).length,all=[],u={total:0};
+  (function walk(i){kids(i).forEach(function(c){all.push(c);walk(c.id)})})(n.id);
+  var its=(n.level==='item'?[n]:all.filter(function(x){return x.level==='item'}));
+  for(var i=0;i<its.length;i++){var x=await usageOf(its[i]);u.total+=x.total||0;['products','library_products','promos','banners'].forEach(function(k){u[k]=(u[k]||0)+(x[k]||0)})}
+  var msg='تحذف «'+n.name_ar+'»'+(cnt?' وكل اللي تحته ('+its.length+' عنصر)':'')+'؟ الحذف نهائي.';
+  if(u.total)msg+='\n\n⚠️ مستخدم في: '+usageTxt(u)+'. الحذف مش هيمسحهم، لكن لو اعتمدوا على نفس الملف ممكن الفيديو يتعطّل عندهم.';
+  if(!confirm(msg))return;
+  var paths=its.map(function(x){return x.path}).filter(Boolean);
+  var r=await sb.from('media_nodes').delete().eq('id',n.id);if(r.error)return say(r.error.message);
+  if(!u.total){var exs=[n.id].concat(all.map(function(x){return x.id}));for(var k=0;k<paths.length;k++)await dropFile(paths[k],exs)}
+  await load();say('اتحذف'+(u.total?' (الملفات فضلت في التخزين لأنها مستخدمة)':''))}
+document.addEventListener('click',async function(e){
+  var t=e.target.closest('button,[data-x]');if(!t)return;
+  if(t.hasAttribute('data-x')&&e.target===t){modal('');return}
+  var d=t.dataset;
+  if(d.pv){var pn=byId(d.pv);if(pn){modal('<h3>'+esc(pn.name_ar)+'</h3>'+pvHtml(pn)+'<div class="row" style="margin-top:10px">'+(canEdit(pn)?'<button class="sm" data-edit="'+pn.id+'">✏️ تعديل / تبديل</button>':'')+'<button class="sm" data-cp="'+pn.id+'">📋 نسخ الرابط</button><button class="gold sp" id="pv_x">إغلاق</button></div>');if(window.ShrEmbed&&ShrEmbed.mount)ShrEmbed.mount($('#pvbox')||document);$('#pv_x').onclick=function(){modal('')}}}
+  else if(d.edit){editForm(d.edit)}
+  else if(d.mv){var mp=d.mv.split(':'),mn=byId(mp[0]);if(mn)await moveNode(mn,parseInt(mp[1],10))}
+  else if(d.cp||d.sh){var cn=S.nodes.filter(function(x){return x.id===(d.cp||d.sh)})[0],cu=cn?mediaUrl(cn):'';if(cu){if(d.cp){if(navigator.clipboard)navigator.clipboard.writeText(cu).then(function(){say('اتنسخ ✓')},function(){prompt('انسخ اللينك:',cu)});else prompt('انسخ اللينك:',cu)}else{if(navigator.share)navigator.share({url:cu}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(cu),'_blank')}}}
+  else if(d.pimp){await impProd([d.pimp],t)}
+  else if(d.pimpall!==undefined){var cid=d.pimpall||null;await impProd(PD.prods.filter(function(p){return(p.category_id||null)===cid}).map(function(p){return p.id}),t)}
+  else if(d.lib){S.lib=d.lib;S.q='';await load()}
+  else if(d.tog){S.open[d.tog]=!S.open[d.tog];draw()}
+  else if(d.quick){quickUp()}
+  else if(d.add!==undefined){var a=d.add.split(':');addForm(a[0],a[1]||null)}
+  else if(d.ren){var n=S.nodes.filter(function(x){return x.id===d.ren})[0],v=prompt('الاسم',n.name_ar);if(v&&v.trim())await patch(n.id,{name_ar:v.trim()})}
+  else if(d.vis){var n2=S.nodes.filter(function(x){return x.id===d.vis})[0],c=n2.level!=='item'&&S.adm&&confirm('تطبّق على كل اللي تحته كمان؟');await patch(n2.id,{is_visible:!n2.is_visible},c)}
+  else if(d.acl)aclForm(d.acl);
+  else if(d.del){var n3=byId(d.del);if(n3)await delNode(n3,t)}
+});
+async function boot(){
+  var s=await sb.auth.getSession();if(!s.data.session){$('#who').innerHTML='لازم تسجّل دخول الأول من لوحة التاجر أو البرج، وبعدين ارجع هنا.';return}
+  var a=await sb.rpc('media_list',{p_lib:'image',p_tenant:null,p_manage:true});
+  if(!a.error){S.adm=true;var t=await sb.from('tenants').select('id,name').order('name');S.tenants=t.data||[];$('#who').textContent='وضع البرج (صلاحية المكتبة)'}
+  else{var tt=await sb.from('tenants').select('id,name').order('created_at');if(tt.error||!tt.data||!tt.data.length){$('#who').textContent='الحساب ده مش مربوط بمؤسسة.';return}
+    S.tid=tt.data[0].id;try{var sv=localStorage.getItem('shahbander_admin_tenant');if(sv&&tt.data.some(function(x){return x.id===sv}))S.tid=sv}catch(e){}
+    $('#who').textContent='مكتبات '+(tt.data.filter(function(x){return x.id===S.tid})[0]||{}).name;
+    try{var ft=await sb.rpc('my_features',{p_tenant:S.tid}),fx=(ft&&ft.data)||{},lp=fx.lib_products;if(window.ShrFS)ShrFS.merge(fx);if(lp&&(lp.on===false||lp.show===false))S.libProd=false}catch(e){}}
+  await load()}
+boot();
+})();
+</script><script src="back.js" defer></script>
+<script src="/shiko-page.js" defer></script>
+<script src="/pwa.js" defer></script>
+<script>window.__shrHelper={helper:'admin',platform:false,name:document.title.split('—')[0].trim()||'الأدوات',cfg:function(){return{}},ready:function(){return true},welcome:function(nm){return 'أهلًا'+nm+'! 🤖 أنا شيكو، مساعدك هنا. اسألني عن الصفحة دي، أو قولّي «افتح لوحة التاجر» وأفتحهالك 😉'},chips:function(){return[{t:'🏠 افتح لوحة التاجر',q:'افتح لوحة التاجر'},{t:'📞 كلّم الإدارة',q:'عايز أكلم الإدارة'}]},ui:function(){return{tab:'',tabs:[{k:'admin_home',t:'لوحة التاجر'}],role:'merchant'}},nav:function(k){if(k==='admin_home')location.href='/admin.html'},facts:function(){return{page:document.title}}};</script><script src="shiko-3d.js" defer></script><script src="shiko.js" defer></script>
+<script src="/shr-embed.js" defer></script>
+</body></html>
