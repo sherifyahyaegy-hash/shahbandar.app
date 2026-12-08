@@ -696,5 +696,5 @@ window.__home={st:ST,S:function(){return S},edit:function(){EDIT=true;render()},
 (function(){function fix(){try{var de=document.documentElement,w=de.clientWidth;if(!w)return;if(de.scrollWidth<=w+1)return;var els=document.body.querySelectorAll('*'),n=0;for(var i=0;i<els.length&&n<40;i++){var e=els[i],r=e.getBoundingClientRect();if(r.right>w+2||r.left<-2){var cs=getComputedStyle(e);if(cs.position==='fixed'||cs.position==='sticky')continue;if(e.closest('nav,[style*="overflow-x"],.nav nav'))continue;e.style.maxWidth='100%';n++}}}catch(e){}}
 window.addEventListener('load',function(){setTimeout(fix,600);setTimeout(fix,2500)});window.addEventListener('resize',function(){setTimeout(fix,300)})})();</script>
 <script src="back.js" defer></script>
-<script src="/cfg.js" defer></script></body>
-</html>
+<script src="/cfg.js" defer></script><script src="shr-backgd.js"></script></body>
+                                                                                                                                                                                                                            </html>
