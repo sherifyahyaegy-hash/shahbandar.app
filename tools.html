@@ -57,7 +57,7 @@ var c=document.createElement('style');c.textContent='html[data-shape=sharp] .car
 </head>
 <body>
 <div class="w">
-<div style="padding:12px 0 0"><a href="admin.html" style="color:var(--g2);text-decoration:none;font-weight:600">← رجوع للوحة</a></div>
+<div style="padding:12px 0 0"><a class="xapp" href="admin.html" style="color:var(--g2);text-decoration:none;font-weight:600">← رجوع للوحة</a></div>
 <h1>أدوات التاجر</h1>
 <div id="top"></div>
 <div id="app" hidden>
@@ -66,7 +66,7 @@ var c=document.createElement('style');c.textContent='html[data-shape=sharp] .car
   <div id="view"></div>
 </div>
 </div>
-<script src="vendor-supabase.js"></script>
+<script src="vendor-supabase.js"></script><script src="shr-gate.js"></script>
 <script>
 var sb=window.supabase.createClient('https://wmrcjzakirjxudtovkfh.supabase.co','sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',{auth:{storageKey:'sb-shr-merchant-auth-token',persistSession:true,autoRefreshToken:true,storage:window.localStorage}});
 var T=null, TS=[], TAB='cp', ADMIN=false, CATS=[], FT={};
@@ -79,10 +79,16 @@ function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){retur
 function n2(x){return Number(x||0).toLocaleString('en-US',{maximumFractionDigits:2})}
 function say(t,bad){ $('msg').innerHTML='<div class="msg '+(bad?'er':'ok')+'">'+esc(t)+'</div>'; window.scrollTo(0,0); }
 function errT(e){ var m=(e&&e.message)||''; if(m.indexOf('tenant_locked')>-1) return 'الحساب مقفول (قراءة فقط).'; if(m.indexOf('not_allowed')>-1) return 'ده متاح لمالك المتجر بس.'; if(m.indexOf('bad_code')>-1) return 'الكود لازم 3 حروف أو أكتر.'; if(m.indexOf('bad_value')>-1) return 'القيمة مش صحيحة (النسبة من 1 لـ100).'; if(m.indexOf('duplicate')>-1||m.indexOf('coupons_tenant_code_uq')>-1) return 'الكود ده موجود قبل كده.'; return 'حصل خطأ: '+m; }
-async function init(){
+function init(){
+  if(!window.ShrGate){init2();return}
+  ShrGate.need({url:'https://wmrcjzakirjxudtovkfh.supabase.co',key:'sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',sb:sb,mount:'#top',done:function(c,role){sb=c;window.__shrRole=role;init2()}})
+}
+async function init2(){
   var u=await sb.auth.getSession();
-  if(!u.data.session){ $('top').innerHTML='<div class="msg">ادخل الأول من <a style="color:var(--g2)" href="./admin.html">لوحة التاجر</a> بنفس الحساب، وبعدين ارجع هنا.</div>'; return; }
-  var r=await sb.from('tenant_members').select('tenant_id,role,tenants(id,name,slug,max_order)');
+  if(!u.data.session){ $('top').innerHTML='<div class="msg">لازم تسجّل دخول الأول.</div>'; return; }
+  var r;
+  if(window.__shrRole==='tower'){ var tt=await sb.from('tenants').select('id,name,slug,max_order').order('name'); r={data:(tt.data||[]).map(function(x){return{tenant_id:x.id,role:'owner',tenants:x}})}; }
+  else r=await sb.from('tenant_members').select('tenant_id,role,tenants(id,name,slug,max_order)');
   TS=(r.data||[]).filter(function(x){return x.tenants});
   if(!TS.length){ $('top').innerHTML='<div class="msg">الحساب ده مش مربوط بمتجر.</div>'; return; }
   var a=await sb.rpc('am_i_platform_admin'); ADMIN=a.data===true;
@@ -195,5 +201,5 @@ init();
 <script src="/shr-fold.js" defer></script><script src="shr-permhide.js" defer></script>
 <script src="/pwa.js" defer></script>
 <script>window.__shrHelper={helper:'admin',platform:false,name:document.title.split('—')[0].trim()||'الأدوات',cfg:function(){return{}},ready:function(){return true},welcome:function(nm){return 'أهلًا'+nm+'! 🤖 أنا شيكو، مساعدك هنا. اسألني عن الصفحة دي، أو قولّي «افتح لوحة التاجر» وأفتحهالك 😉'},chips:function(){return[{t:'🏠 افتح لوحة التاجر',q:'افتح لوحة التاجر'},{t:'📞 كلّم الإدارة',q:'عايز أكلم الإدارة'}]},ui:function(){return{tab:'',tabs:[{k:'admin_home',t:'لوحة التاجر'}],role:'merchant'}},nav:function(k){if(k==='admin_home')location.href='/admin.html'},facts:function(){return{page:document.title}}};</script><script src="shiko-3d.js" defer></script><script src="shiko.js" defer></script>
-</body>
+<script src="shr-backgd.js"></script></body>
 </html>
