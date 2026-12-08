@@ -26,6 +26,8 @@ h1{font-size:30px;line-height:1.3;margin:6px 0 6px;color:var(--g2)}h2{font-size:
 .app img{width:56px;height:56px;border-radius:14px;grid-row:span 2}
 .app p{margin:0;color:var(--m);font-size:14px}
 .app .go{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.app.fold:not(.open) p,.app.fold:not(.open) .go{display:none}.app.fold h2{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}.app.fold h2:after{content:"▾";opacity:.7;transition:transform .2s}.app.fold.open h2:after{transform:rotate(180deg)}
+
 .btn{display:inline-block;background:var(--g);color:#1a1404;text-decoration:none;font:inherit;font-weight:700;border-radius:12px;padding:11px 18px;border:0;cursor:pointer}
 .btn.alt{background:transparent;color:var(--t);border:1px solid var(--l)}
 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--g);color:#1a1404;font-weight:700;font-size:14px;margin-inline-end:8px}
@@ -80,7 +82,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--g2);outline-offset:
 <li>نزّل بالترتيب: برج، لوحة، موقع، متجر.</li>
 </ol></div>
 
-<p style="text-align:center"><a class="btn alt" href="home.html">موقع شاهبندر</a></p>
+<p style="text-align:center"><a class="btn alt xapp" href="home.html">موقع شاهبندر</a></p>
 </div>
 <script>
 (function(){
@@ -113,7 +115,10 @@ function arrange(a,roles,apps){
  if(!first){var m=document.createElement('div');m.className='box';m.textContent='مفيش تطبيقات متاحة لحسابك دلوقتي. ادخل بحسابك أول.';list.appendChild(m)}
  var T=document.getElementById('orderT');
  if(T)T.textContent=mode==='tower'?'نزّل بالترتيب ده (أدمن)':mode==='merchant'?'نزّل بالترتيب ده (تاجر)':'تطبيقات متاحة ليك';
+ foldApps(list);
 }
+/* Z.10.29.20 (ش-199): أقسام التطبيقات مطوية، فتح قسم بيقفل اللي كان مفتوح */
+function foldApps(list){var cs=[].slice.call(list.querySelectorAll('.app')).filter(function(c){return c.style.display!=='none'});cs.forEach(function(c,i){c.classList.add('fold');var h=c.querySelector('h2');if(h&&!h.dataset.f){h.dataset.f='1';h.setAttribute('role','button');h.setAttribute('tabindex','0');var t=function(){var was=c.classList.contains('open');[].forEach.call(list.querySelectorAll('.app.open'),function(x){x.classList.remove('open');var hh=x.querySelector('h2');if(hh)hh.setAttribute('aria-expanded','false')});if(!was){c.classList.add('open');h.setAttribute('aria-expanded','true');try{c.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}}};h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})}if(i===0){c.classList.add('open');if(h)h.setAttribute('aria-expanded','true')}else if(h)h.setAttribute('aria-expanded','false')})}
 var FALLBACK=[{key:'admin',name:'لوحة التاجر',desc:'الطلبات والمنتجات والعروض والعملاء.',page:'admin.html',icon:'icon-admin-192.png'},{key:'store',name:'متجر الزبون',desc:'قايمة الأسعار والطلب.',page:'shop.html',icon:'icon-app-192.png'},{key:'site',name:'موقع المنصة',desc:'التعريف بشاهبندر والباقات والتسجيل.',page:'home.html',icon:'icon-site-192.png'},{key:'partner',name:'شريك المنصة',desc:'ادعُ التجار للمنصة واكسب من اشتراكاتهم.',page:'partners.html',icon:'icon-partner-192.png'},{key:'aff',name:'مسوّق المنتجات',desc:'اكسب عمولة من منتجات التجار.',page:'aff.html',icon:'icon-aff-192.png',feat:'affiliate_app'},{key:'lp',name:'صفحات الشاهبندر',desc:'صفحات الهبوط.',page:'lpapp.html',icon:'icon-lp-192.png'},{key:'lpm',name:'هبوط التاجر',desc:'صفحة هبوط متجرك: تعديل ومعاينة ومشاركة.',page:'lpm.html',icon:'icon-lpm-192.png',feat:'lpm_app'}];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var FEAT={};
@@ -129,7 +134,7 @@ function go(apps){if(window.ShrFS&&!ShrFS.on('hub_apps')){document.getElementByI
   [].forEach.call(box.querySelectorAll('[data-v]'),function(b){b.onclick=function(){VIEW=b.getAttribute('data-v');var sel=VIEW==='all'?rs:[rs[SESS.map(function(x){return x.role}).indexOf(VIEW)]];show(sel,apps);strip(rs,apps)}});
   [].forEach.call(box.querySelectorAll('[data-out]'),function(b){b.onclick=function(){var r=b.getAttribute('data-out'),x=SESS.filter(function(y){return y.role===r})[0];if(!x)return;b.disabled=true;fetch(U+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+x.tok}}).catch(function(){}).then(function(){try{localStorage.removeItem(x.key)}catch(e){}location.reload()})}})}
  Promise.all((TOKS.length?TOKS:[null]).map(one)).then(function(rs){ALL=rs;show(rs,apps);strip(rs,apps)}).catch(function(){arrange({tower:false,admin:false},[],apps)})}
-(window.ShrFS?ShrFS.ready:Promise.resolve()).then(function(){return fetch('apps.json?v='+Date.now(),{cache:'no-store'})}).then(function(r){return r.json()}).then(function(j){go((j&&j.apps&&j.apps.length)?j.apps:FALLBACK)}).catch(function(){go(FALLBACK)})})();
+(window.ShrFS?ShrFS.ready:Promise.resolve()).then(function(){return fetch('apps.json?v='+Date.now(),{cache:'no-store'})}).then(function(r){return r.json()}).then(function(j){var ap=(j&&j.apps&&j.apps.length)?j.apps:FALLBACK;return fetch('https://wmrcjzakirjxudtovkfh.supabase.co/rest/v1/rpc/market_config',{method:'POST',headers:{apikey:'sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z','Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).then(function(c){if(c&&c.name)ap.forEach(function(x){if(x.key==='market')x.name=c.name});go(ap)}).catch(function(){go(ap)})}).catch(function(){go(FALLBACK)})})();
 </script>
 <script>(function(){try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){var h=document.getElementById('hubSelf');if(h)h.style.display='none'}}catch(e){}})()</script>
 
