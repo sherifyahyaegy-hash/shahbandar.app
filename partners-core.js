@@ -11,7 +11,7 @@
   function fm(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function copy(t) { try { navigator.clipboard.writeText(t); } catch (e) { var i = document.createElement('input'); i.value = t; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); } }
   function err(r) { return r.json().then(function (j) { throw j; }); }
-  function tok() { try { return sessionStorage.getItem('shr_mk_tok') || ''; } catch (e) { return ''; } }
+  function tok() { return window.__mkTok || ''; }
   function creds() { try { return JSON.parse(sessionStorage.getItem('shr_mkp') || localStorage.getItem('shr_mkp_t') || 'null'); } catch (e) { return null; } }
   function loggedIn() { return !!(tok() || creds()); }
   function emit(d) { LAST = d; CB.forEach(function (f) { try { f(d); } catch (e) { console.error(e); } }); }
@@ -23,7 +23,7 @@
       emit(d); return true;
     });
   }
-  function logout() { try { sessionStorage.removeItem('shr_mkp'); sessionStorage.removeItem('shr_mk_tok'); localStorage.removeItem('shr_mkp_t'); } catch (e) {} try { document.documentElement.classList.remove('hasTok', 'hasAcct'); } catch (e) {} LAST = null; var d = $('dash'), a = $('auth'); if (d) d.hidden = true; if (a) a.hidden = false; }
+  function logout() { try { if (window.__mkSignOut) window.__mkSignOut(); } catch (e) {} try { sessionStorage.removeItem('shr_mkp'); sessionStorage.removeItem('shr_mk_tok'); localStorage.removeItem('shr_mkp_t'); } catch (e) {} try { document.documentElement.classList.remove('hasTok', 'hasAcct'); } catch (e) {} LAST = null; var d = $('dash'), a = $('auth'); if (d) d.hidden = true; if (a) a.hidden = false; }
   function start() {
     try { var q = new URLSearchParams(location.search).get('ref'); if (q && /^[A-Za-z0-9]{4,10}$/.test(q)) localStorage.setItem('shr_ref', q.toUpperCase()); } catch (e) {}
     try { var f = JSON.parse(localStorage.getItem('shr_flags') || '{}'); if (f && f.marketer_signup === false) { var a = $('auth'); if (a) a.innerHTML = '<div class="card">التسجيل كمسوّق متوقف مؤقتًا. كلّمنا على واتساب.</div>'; } } catch (e) {}
