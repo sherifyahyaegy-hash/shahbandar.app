@@ -36,7 +36,7 @@ label.c{display:flex;gap:8px;align-items:center}label.c input{width:auto}
 <h1>📚 المكتبات</h1><div class="mute" id="who">جاري التحميل…</div>
 <div class="tabs" id="tabs"></div><div id="bar" class="row"></div><div id="tree"></div>
 <div id="modal"></div><div id="toast"></div>
-<script src="vendor-supabase.js"></script>
+<script src="vendor-supabase.js"></script><script src="shr-gate.js"></script>
 <script>
 (function(){'use strict';
 var URL_='https://wmrcjzakirjxudtovkfh.supabase.co',KEY='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z';
@@ -91,7 +91,7 @@ async function loadProd(){
   drawProd()}
 function drawProd(){
   $('#tabs').innerHTML=tabsH();
-  $('#bar').innerHTML='<input id="ps" placeholder="🔍 دوّر على منتج أو قسم" value="'+esc(PD.q)+'"><span class="mute">'+(S.adm?'عرض فقط هنا.':'اختار المنتجات وضيفها لمتجرك بضغطة، بأسعارها.')+'</span>'+(S.adm?'<a class="sm gold" href="/platform.html#lib" style="text-decoration:none;display:inline-block;margin-top:6px">⚙️ افتح إدارة المنتجات في البرج (تعديل وإضافة وأسعار وصور)</a>':'');
+  $('#bar').innerHTML='<input id="ps" placeholder="🔍 دوّر على منتج أو قسم" value="'+esc(PD.q)+'"><span class="mute">'+(S.adm?'عرض فقط هنا.':'اختار المنتجات وضيفها لمتجرك بضغطة، بأسعارها.')+'</span>'+(S.adm?'<a class="sm gold xapp" href="/platform.html#lib" style="text-decoration:none;display:inline-block;margin-top:6px">⚙️ افتح إدارة المنتجات في البرج (تعديل وإضافة وأسعار وصور)</a>':'');
   $('#ps').oninput=function(){PD.q=this.value;prodTree()};prodTree()}
 function prodTree(){
   var q=PD.q.trim().toLowerCase(),groups=PD.cats.map(function(c){return{c:c,p:[]}}),other={c:{id:null,name_ar:'من غير قسم'},p:[]},idx={};
@@ -271,8 +271,12 @@ document.addEventListener('click',async function(e){
   else if(d.acl)aclForm(d.acl);
   else if(d.del){var n3=byId(d.del);if(n3)await delNode(n3,t)}
 });
-async function boot(){
-  var s=await sb.auth.getSession();if(!s.data.session){$('#who').innerHTML='لازم تسجّل دخول الأول من لوحة التاجر أو البرج، وبعدين ارجع هنا.';return}
+function boot(){
+  if(!window.ShrGate){boot2();return}
+  ShrGate.need({url:URL_,key:KEY,sb:sb,mount:'#who',done:function(c,role){sb=c;S.role=role;$('#who').textContent='';boot2()}})
+}
+async function boot2(){
+  var s=await sb.auth.getSession();if(!s.data.session){$('#who').innerHTML='لازم تسجّل دخول الأول.';return}
   var a=await sb.rpc('media_list',{p_lib:'image',p_tenant:null,p_manage:true});
   if(!a.error){S.adm=true;var t=await sb.from('tenants').select('id,name').order('name');S.tenants=t.data||[];$('#who').textContent='وضع البرج (صلاحية المكتبة)'}
   else{var tt=await sb.from('tenants').select('id,name').order('created_at');if(tt.error||!tt.data||!tt.data.length){$('#who').textContent='الحساب ده مش مربوط بمؤسسة.';return}
@@ -287,4 +291,4 @@ boot();
 <script src="/pwa.js" defer></script>
 <script>window.__shrHelper={helper:'admin',platform:false,name:document.title.split('—')[0].trim()||'الأدوات',cfg:function(){return{}},ready:function(){return true},welcome:function(nm){return 'أهلًا'+nm+'! 🤖 أنا شيكو، مساعدك هنا. اسألني عن الصفحة دي، أو قولّي «افتح لوحة التاجر» وأفتحهالك 😉'},chips:function(){return[{t:'🏠 افتح لوحة التاجر',q:'افتح لوحة التاجر'},{t:'📞 كلّم الإدارة',q:'عايز أكلم الإدارة'}]},ui:function(){return{tab:'',tabs:[{k:'admin_home',t:'لوحة التاجر'}],role:'merchant'}},nav:function(k){if(k==='admin_home')location.href='/admin.html'},facts:function(){return{page:document.title}}};</script><script src="shiko-3d.js" defer></script><script src="shiko.js" defer></script>
 <script src="/shr-embed.js" defer></script>
-</body></html>
+<script src="shr-backgd.js"></script></body></html>
