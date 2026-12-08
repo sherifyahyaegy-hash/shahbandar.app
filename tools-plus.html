@@ -36,13 +36,13 @@ var c=document.createElement('style');c.textContent='html[data-shape=sharp] .car
 <meta property="og:url" content="https://shahbander.app-souq.workers.dev/tools-plus.html">
 <link rel="canonical" href="https://shahbander.app-souq.workers.dev/tools-plus.html">
 </head><body>
-<div class="row"><a class="back" href="admin.html">← رجوع للوحة</a></div>
+<div class="row"><a class="back xapp" href="admin.html">← رجوع للوحة</a></div>
 <h1>➕ أدوات إضافية</h1>
 <div id="app"><div class="card">جاري التحميل…</div></div>
-<script src="vendor-supabase.js"></script>
+<script src="vendor-supabase.js"></script><script src="shr-gate.js"></script>
 <script src="tools-pro.js"></script><script src="tools-pro2.js"></script>
 <script>
-const SB=supabase.createClient('https://wmrcjzakirjxudtovkfh.supabase.co','sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',{auth:{storageKey:'sb-shr-merchant-auth-token'}});
+let SB=supabase.createClient('https://wmrcjzakirjxudtovkfh.supabase.co','sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',{auth:{storageKey:'sb-shr-merchant-auth-token'}});
 const $=id=>document.getElementById(id),A=$('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -52,9 +52,13 @@ const LVS={consumer:'مستهلك',retail:'تجزئة',wholesale:'جملة',dist
 let T=null,F={},tenants=[];
 function msg(e){alert('حصلت مشكلة: '+((e&&e.message)||e))}
 function FS(k){const f=F[k];return f?(f.on!==false&&f.show!==false):true}
-async function boot(){
+function boot(){
+  if(!window.ShrGate){boot2();return}
+  ShrGate.need({url:'https://wmrcjzakirjxudtovkfh.supabase.co',key:'sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',sb:SB,mount:A,done:function(c,role){SB=c;window.__shrRole=role;boot2()}})
+}
+async function boot2(){
   const s=(await SB.auth.getSession()).data.session;
-  if(!s){A.innerHTML='<div class="card">لازم تدخل الأول من <a class="back" href="admin.html">لوحة التاجر</a>.</div>';return}
+  if(!s){A.innerHTML='<div class="card">لازم تسجّل دخول الأول.</div>';return}
   const q=await SB.from('tenants').select('*').order('created_at');
   if(q.error||!q.data.length){A.innerHTML='<div class="card">الحساب ده مش مربوط بمؤسسة.</div>';return}
   tenants=q.data;let sv=null;try{sv=localStorage.getItem('shahbander_admin_tenant')}catch(e){}
@@ -314,4 +318,4 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script>window.__shrHelper={helper:'admin',platform:false,name:document.title.split('—')[0].trim()||'الأدوات',cfg:function(){return{}},ready:function(){return true},welcome:function(nm){return 'أهلًا'+nm+'! 🤖 أنا شيكو، مساعدك هنا. اسألني عن الصفحة دي، أو قولّي «افتح لوحة التاجر» وأفتحهالك 😉'},chips:function(){return[{t:'🏠 افتح لوحة التاجر',q:'افتح لوحة التاجر'},{t:'📞 كلّم الإدارة',q:'عايز أكلم الإدارة'}]},ui:function(){return{tab:'',tabs:[{k:'admin_home',t:'لوحة التاجر'}],role:'merchant'}},nav:function(k){if(k==='admin_home')location.href='/admin.html'},facts:function(){return{page:document.title}}};</script><script src="shiko-3d.js" defer></script><script src="shiko.js" defer></script>
 <script src="/shr-safe.js"></script>
 <script src="/shr-embed.js" defer></script>
-</body></html>
+<script src="shr-backgd.js"></script></body></html>

@@ -155,12 +155,12 @@
   }
 
   /* Z.10.29.17 (ش-59/60/61/62/68): استهلاك شيكو + حدود الباقات + قائمة الموديلات وthinkingBudget + التقييم + الأسئلة بلا إجابة */
-  function shikoUsage() {
+  function shikoUsage(host) {
     if (window.ShrFS && !window.ShrFS.on('shiko_health')) return toast('لوحة شيكو موقوفة من مصفوفة الميزات');
     var R = window.SB.rpc.bind(window.SB);
     Promise.all([R('admin_shiko_usage', { p_days: 7 }), R('admin_shiko_feedback', { p_days: 14 }), R('admin_shiko_unanswered', { p_days: 30, p_limit: 30 }), R('admin_shiko_models_get')]).then(function (a) {
       var err = a.map(function (x) { return x.error; }).filter(Boolean)[0]; if (err) return toast('مفيش صلاحية: ' + err.message);
-      var u = a[0].data || {}, f = a[1].data || {}, un = a[2].data || [], mo = a[3].data || {}, old = document.getElementById('xshup'); if (old) old.remove();
+      var u = a[0].data || {}, f = a[1].data || {}, un = a[2].data || [], mo = a[3].data || {}, old = host ? null : document.getElementById('xshup'); if (old) old.remove();
       function card(t, v, bad) { return '<div style="flex:1;min-width:110px;border:1px solid ' + (bad ? '#ff8a80' : '#27304a') + ';border-radius:12px;padding:8px;text-align:center"><div style="opacity:.7;font-size:12px">' + t + '</div><b style="font-size:19px;color:' + (bad ? '#ff8a80' : '#ecd488') + '">' + v + '</b></div>'; }
       function inp(id, v, w) { return '<input id="' + id + '" value="' + esc(v) + '" style="background:#0f1424;color:#fff;border:1px solid #27304a;border-radius:8px;padding:6px;width:' + (w || '100%') + '">'; }
       var td = u.today || {}, bd = (u.by_day || []).map(function (x) { return '<tr><td>' + esc(x.day) + '</td><td>' + x.chat + '</td><td>' + x.tts + '</td><td>' + x.stt + '</td><td style="color:' + (x.fail ? '#ff8a80' : 'inherit') + '">' + x.fail + '</td></tr>'; }).join('') || '<tr><td colspan="5" style="opacity:.6">—</td></tr>';
@@ -177,7 +177,7 @@
         + '<div style="margin:4px 0"><label style="font-size:12px;opacity:.8">thinkingBudget</label>' + inp('xmd_think', mo.think == null ? '' : mo.think, '110px') + '</div><button type="button" id="xmd_save" style="' + BS + '">حفظ الموديلات</button>'
         + '<h4 style="margin:12px 0 4px;color:#ecd488">آخر ردود اتقيّمت 👎</h4>' + ld
         + '<h4 style="margin:12px 0 4px;color:#ecd488">أسئلة بلا إجابة (آخر 30 يوم)</h4>' + ul;
-      var o = panel('📊 استهلاك شيكو', html); o.id = 'xshup';
+      var o; if (host) { host.innerHTML = html; o = host; } else { o = panel('📊 استهلاك شيكو', html); o.id = 'xshup'; }
       o.addEventListener('click', function (e) {
         var c = e.target.closest && e.target.closest('[data-cap]');
         if (c) { var pl = c.getAttribute('data-cap'), v = +(o.querySelector('#xcap_' + pl) || {}).value; R('admin_shiko_plan_cap_set', { p_plan: pl, p_cap: v }).then(function (r) { toast(r.error ? 'ما اتحفظش: ' + r.error.message : 'اتحفظ ✔'); }); return; }
@@ -196,11 +196,74 @@
     var r = await window.SB.rpc('admin_settings_set', { p_key: 'status_notice', p_value: v });
     toast(r.error ? 'تعذّر الحفظ: ' + r.error.message : (v.trim() ? 'اتنشر الإعلان ✓' : 'اتشال الإعلان ✓'));
   }
+
+  /* Z.10.29.20 (ش-201): تغيير اسم تطبيق السوق الموحّد من البرج (مكان واحد): الاسم والعبارة بيظهروا في السوق ومركز التطبيقات وبيتحدّث اسم التطبيق المنزّل */
+  async function marketName() {
+    var cur = {}; try { var g = await window.SB.rpc('admin_settings_get'); cur = g.data || {}; } catch (e) {}
+    var n = prompt('اسم تطبيق السوق (مثال: سوق شاهبندر / شاهبندر السوق). سيبه فاضي للرجوع للاسم الافتراضي «سوق شاهبندر»:', cur.market_name || ''); if (n === null) return;
+    var t = prompt('العبارة تحت الاسم (اختياري):', cur.market_tagline || ''); if (t === null) return;
+    var r1 = await window.SB.rpc('admin_settings_set', { p_key: 'market_name', p_value: n });
+    var r2 = await window.SB.rpc('admin_settings_set', { p_key: 'market_tagline', p_value: t });
+    var er = r1.error || r2.error; toast(er ? 'تعذّر الحفظ: ' + er.message : 'اتحفظ اسم السوق ✓ (بيظهر فورًا، والتطبيق المنزّل بياخد الاسم عند فتحه التالي)');
+  }
+
+  /* Z.10.29.20 (ش-204): صندوق تذاكر المسوّقين والشركاء في البرج (صلاحية support): فلترة بالحالة والتصنيف والبحث، ردّ، إقفال، إعادة فتح */
+  var TKC = { login: 'مشكلة دخول', commission: 'عمولتي أو رصيدي', payout: 'سحب الأرباح', merchant: 'مشكلة تاجر/منتج/رابط', tech: 'مشكلة تقنية', terms: 'شروط', materials: 'مواد تسويق', rank: 'ترقية مستوى', account: 'بيانات حساب', report: 'إبلاغ مخالفة', suggestion: 'اقتراح', other: 'أخرى' };
+  var TKS = { open: 'مفتوحة', answered: 'تم الرد', closed: 'مقفولة' };
+  function ticketsInbox() {
+    var st = 'open', ct = '', q = '';
+    var o = panel('🎫 تذاكر المسوّقين والشركاء', '<div id="xtkH"></div><div id="xtkL">بيتحمّل...</div>');
+    function head(cn) {
+      var H = o.querySelector('#xtkH'); if (!H) return;
+      H.innerHTML = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><select id="xtS" style="padding:7px;border-radius:9px"><option value="open">مفتوحة (' + (cn.open || 0) + ')</option><option value="answered">تم الرد (' + (cn.answered || 0) + ')</option><option value="closed">مقفولة (' + (cn.closed || 0) + ')</option><option value="all">الكل</option></select><select id="xtC" style="padding:7px;border-radius:9px"><option value="">كل التصنيفات</option>' + Object.keys(TKC).map(function (k) { return '<option value="' + k + '">' + TKC[k] + '</option>'; }).join('') + '</select><input id="xtQ" placeholder="بحث بالاسم أو الموبايل أو الموضوع" style="flex:1;min-width:140px;padding:7px;border-radius:9px"></div>';
+      H.querySelector('#xtS').value = st; H.querySelector('#xtC').value = ct; H.querySelector('#xtQ').value = q;
+      H.querySelector('#xtS').onchange = function () { st = this.value; load(); }; H.querySelector('#xtC').onchange = function () { ct = this.value; load(); };
+      var tm; H.querySelector('#xtQ').oninput = function () { var v = this.value; clearTimeout(tm); tm = setTimeout(function () { q = v.trim(); load(); }, 350); };
+    }
+    async function load() {
+      var L = o.querySelector('#xtkL'); if (!L) return; L.textContent = 'بيتحمّل...';
+      var r = await window.SB.rpc('admin_mkt_tickets_list', { p_status: st, p_cat: ct || null, p_q: q || null });
+      if (r.error) { L.textContent = /admin_only|42501/.test(r.error.message + (r.error.code || '')) ? 'مفيش عندك صلاحية الدعم (support).' : 'تعذّر التحميل: ' + r.error.message; return; }
+      var d = r.data; if (!o.querySelector('#xtS')) head(d.counts || {});
+      L.innerHTML = (d.items || []).map(function (t) { return '<div class="xti" data-id="' + t.id + '" style="border:1px solid #2b3556;border-radius:12px;padding:9px;margin:6px 0;cursor:pointer"><b>' + (t.unread ? '🔴 ' : '') + esc(t.subject) + '</b><div style="opacity:.75;font-size:12px">' + (t.type === 'aff' ? 'مسوّق منتجات' : 'شريك') + ' · ' + esc(t.name || '') + ' · ' + esc(t.phone || '') + ' · ' + (TKC[t.category] || t.category) + ' · ' + (TKS[t.status] || t.status) + '</div></div>'; }).join('') || '<p style="opacity:.7">مفيش تذاكر بالفلتر ده.</p>';
+      [].forEach.call(L.querySelectorAll('.xti'), function (x) { x.onclick = function () { thread(x.getAttribute('data-id')); }; });
+    }
+    async function thread(id) {
+      var L = o.querySelector('#xtkL'); L.textContent = 'بيتحمّل...';
+      var r = await window.SB.rpc('admin_mkt_ticket_get', { p_id: id }); if (r.error || !r.data || !r.data.ok) { L.textContent = 'تعذّر فتح التذكرة.'; return; }
+      var t = r.data.ticket;
+      L.innerHTML = '<button id="xtB" style="margin-bottom:8px">‹ رجوع للقايمة</button><div><b>' + esc(t.subject) + '</b></div><div style="opacity:.75;font-size:12px;margin-bottom:6px">' + (t.type === 'aff' ? 'مسوّق منتجات' : 'شريك') + ' · ' + esc(t.name || '') + ' · ' + esc(t.phone || '') + ' · ' + (TKC[t.category] || '') + ' · ' + (TKS[t.status] || '') + '</div>' +
+        r.data.msgs.map(function (m) { return '<div style="background:' + (m.author === 'staff' ? '#16372a' : '#2a2410') + ';border-radius:12px;padding:8px 10px;margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere"><small style="opacity:.65;display:block">' + (m.author === 'staff' ? 'الدعم' : 'العميل') + ' · ' + new Date(m.at).toLocaleString('ar-EG') + '</small>' + esc(m.body) + '</div>'; }).join('') +
+        '<textarea id="xtR" maxlength="2000" placeholder="ردّك..." style="width:100%;box-sizing:border-box;min-height:90px;margin-top:6px;border-radius:10px;padding:8px"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button id="xtSend">إرسال الرد</button><button id="xtSC">إرسال وإقفال</button>' + (t.status === 'closed' ? '<button id="xtRe">إعادة فتح</button>' : '<button id="xtCl">إقفال بدون رد</button>') + '</div><div id="xtM" style="min-height:18px;color:#ff8a8a"></div>';
+      L.querySelector('#xtB').onclick = load;
+      async function send(close) { var v = L.querySelector('#xtR').value; var rr = await window.SB.rpc('admin_mkt_ticket_reply', { p_id: id, p_body: v, p_close: close }); if (rr.error) { L.querySelector('#xtM').textContent = /too_short/.test(rr.error.message) ? 'اكتب ردّ.' : rr.error.message; return; } toast('اتبعت الرد ✓'); thread(id); }
+      L.querySelector('#xtSend').onclick = function () { send(false); }; L.querySelector('#xtSC').onclick = function () { send(true); };
+      var cl = L.querySelector('#xtCl'); if (cl) cl.onclick = async function () { await window.SB.rpc('admin_mkt_ticket_set', { p_id: id, p_status: 'closed' }); thread(id); };
+      var re = L.querySelector('#xtRe'); if (re) re.onclick = async function () { await window.SB.rpc('admin_mkt_ticket_set', { p_id: id, p_status: 'open' }); thread(id); };
+    }
+    load();
+  }
+  /* Z.10.29.20 (ش-197): لوحة استهلاك شيكو بقت كارت مطوي جوه صفحة شيكو في البرج (بعد الدخول بس)، بيتفتح أول مرة */
+  function usageCard() {
+    var A = document.getElementById('A') || document.getElementById('app') || document.getElementById('a'); if (!A || document.getElementById('xshuCard') || !window.SB) return;
+    var d = document.createElement('details'); d.id = 'xshuCard'; d.className = 'c'; d.style.cssText = 'margin:8px 0';
+    var seen = false; try { seen = sessionStorage.getItem('shr_xshu_seen') === '1'; } catch (e) {}
+    d.innerHTML = '<summary style="cursor:pointer;font-weight:800">📊 استهلاك شيكو</summary><div id="xshuBody" style="margin-top:8px"><div style="opacity:.6">بيتحمّل...</div></div>';
+    var loaded = false;
+    function load() { if (loaded) return; loaded = true; shikoUsage(d.querySelector('#xshuBody')); }
+    d.addEventListener('toggle', function () { try { sessionStorage.setItem('shr_xshu_seen', '1'); } catch (e) {} if (d.open) load(); });
+    var first = A.querySelector('.c'); if (first && first.parentNode === A) A.insertBefore(d, first.nextSibling); else A.appendChild(d);
+    if (!seen) d.open = true;
+  }
+  function hookShiko() {
+    if (window.__xshuHooked || typeof window.showShiko !== 'function') return; window.__xshuHooked = 1;
+    var orig = window.showShiko; window.showShiko = async function () { var r = await orig.apply(this, arguments); try { if (!window.ShrFS || window.ShrFS.on('shiko_health')) usageCard(); } catch (e) {} return r; };
+  }
   function add() {
     var row = document.querySelector('.hd .row'); if (!row || $('xpay') || !window.SB) return;
     function b(id, t, tt, f) { var x = document.createElement('button'); x.id = id; x.textContent = t; x.title = tt; x.style.display = $('hbtn') ? $('hbtn').style.display : 'none'; x.onclick = f; row.insertBefore(x, row.firstChild); return x; }
-    b('xset', '⚙️', 'إعدادات المنصة', settings); b('xmk', '🤝', 'تطبيق المسوّقين', mkPanel); b('xlp', '📄', 'تطبيق صفحات الهبوط', lpPanel); b('xrf', '↩️', 'طلبات الاسترداد', refunds); b('xrisk', '🛡', 'فحص تلاعب المسوّقين', risk); b('xpay', '💳', 'إثباتات الدفع', proofs); b('xsh', '🤖', 'صحة شيكو', shikoHealth); b('xshu', '📊', 'استهلاك شيكو', shikoUsage); b('xnt', '📢', 'إعلان حالة المنصة', statusNotice);
+    b('xset', '⚙️', 'إعدادات المنصة', settings); b('xmk', '🤝', 'تطبيق المسوّقين', mkPanel); b('xlp', '📄', 'تطبيق صفحات الهبوط', lpPanel); b('xrf', '↩️', 'طلبات الاسترداد', refunds); b('xrisk', '🛡', 'فحص تلاعب المسوّقين', risk); b('xpay', '💳', 'إثباتات الدفع', proofs); b('xsh', '🤖', 'صحة شيكو', shikoHealth); b('xnt', '📢', 'إعلان حالة المنصة', statusNotice); b('xmkt', '🏷', 'اسم تطبيق السوق', marketName); b('xtk', '🎫', 'تذاكر المسوّقين والشركاء', ticketsInbox);
   }
-  function sync() { var on = $('hbtn') && $('hbtn').style.display !== 'none'; ['xpay', 'xrisk', 'xset', 'xmk', 'xlp', 'xrf', 'xsh', 'xshu', 'xnt'].forEach(function (i) { var e = $(i); if (e) e.style.display = on ? '' : 'none'; }); }
-  document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 600); setInterval(function () { add(); sync(); towerForgot(); towerRecovery(); }, 1200); });
+  function sync() { var on = $('hbtn') && $('hbtn').style.display !== 'none'; ['xpay', 'xrisk', 'xset', 'xmk', 'xlp', 'xrf', 'xsh', 'xnt', 'xmkt', 'xtk'].forEach(function (i) { var e = $(i); if (e) e.style.display = on ? '' : 'none'; }); }
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 600); setInterval(function () { hookShiko(); add(); sync(); towerForgot(); towerRecovery(); }, 1200); });
 })();

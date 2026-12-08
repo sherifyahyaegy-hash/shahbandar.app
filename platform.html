@@ -64,7 +64,7 @@ function cl(r){try{
 function start(){cl(document.body);try{new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='childList')m.addedNodes.forEach(cl);else cl(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href','value','data-cp','data-zcp','data-shr-link']})}catch(e){}}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 }catch(e){}})();
-</script><script src="/guard.js" defer></script><script src="media.js" defer></script><script src="tower-extra.js" defer></script><script src="shr-embed.js"></script>
+</script><script src="/guard.js" defer></script><script src="shr-dock.js" defer></script><script src="media.js" defer></script><script src="tower-extra.js" defer></script><script src="shr-embed.js"></script>
 </head><body>
 <div class="hd"><h1>🗼 برج التحكم — شاهبندر</h1><div class="row"><button id="sbtn" style="display:none" onclick="srOpen()" title="بحث">🔍</button><button id="hbtn" style="display:none" onclick="showHelp()" title="طلبات المساعدة">🆘</button><button id="libbtn" style="display:none" onclick="go('video')" title="المكتبات">📚</button><button id="lbtn" style="display:none" onclick="labOpen()" title="مختبر الفحص">🧪</button><button id="edsite" style="display:none" onclick="window.open('home.html?edit=1','_blank')" title="تعديل الموقع">✏️</button><button id="appsb" style="display:none" onclick="window.open('apps.html','_blank')" title="مركز التطبيقات">🧰</button><button id="ib" onclick="doInstall()">📲 ثبّت</button></div></div>
 <div id="app"><div class="c">جاري التحميل…</div></div>

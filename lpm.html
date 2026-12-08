@@ -40,7 +40,7 @@ main{flex:1;min-height:0;position:relative}iframe{position:absolute;inset:0;widt
 </div>
 <main id="mn"><div class="msg" id="st">بنحمّل بياناتك…</div><iframe id="fr" title="صفحة هبوط التاجر" hidden></iframe></main>
 <script src="/site-config.js"></script>
-<script src="/shr-fs.js"></script>
+<script src="/shr-fs.js"></script><script src="/vendor-supabase.js"></script><script src="/shr-gate.js"></script>
 <script>window.__shrNoBar=1</script><script src="/pwa.js" defer></script>
 <script>
 (function(){
@@ -49,7 +49,7 @@ var $=function(i){return document.getElementById(i)},T=[],cur=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2500)}
 function msg(h){var s=$('st');s.hidden=false;$('fr').hidden=true;$('bar').hidden=true;s.innerHTML=h}
-function login(why){msg('<b>'+esc(why)+'</b><p>ادخل بحساب التاجر الأول، وبعدها ارجع هنا وهتلاقي صفحة هبوطك جاهزة للتعديل.</p><button class="bt pri" type="button" onclick="location.href=\'admin.html\'">🎛 دخول لوحة التاجر</button>')}
+function login(why){msg('<b>'+esc(why)+'</b><p>ادخل بحساب التاجر هنا، وهتكمّل في نفس التطبيق.</p><div id="lgm"></div>');if(window.ShrGate){ShrGate.need({url:U,key:K,only:'merchant',mount:'#lgm',done:function(){boot()}})}else{$('lgm').innerHTML='<p class="mu">حدّث الصفحة وجرّب تاني.</p>'}}
 async function fresh(){
  var j=null;try{j=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
  if(!j)return '';var at=j.access_token||(j.currentSession&&j.currentSession.access_token)||'';

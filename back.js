@@ -59,7 +59,19 @@
     } catch (e) {}
   }, true);
   var __pop = null; /* بيتعيّن في البرج/اللوحة */
-  window.addEventListener('popstate', function () { if (frames.length) { closeFrame(); return; } if (__pop) { try { __pop(); } catch (e) {} } });
+  /* Z.10.29.20 (ش-203): البرج ولوحة التاجر: آخر خطوة رجوع بتوصّل لبداية التطبيق، وبعدها «اضغط رجوع تاني للخروج» بدل ما يخرج من أول ضغطة. */
+  var armedX = false, tmX = null, GUARD = !EMB && (P === 'platform.html' || P === 'admin.html');
+  function toastX(m) { var o = $('shrBgX'); if (o) o.remove(); o = el('div', { id: 'shrBgX', text: m }); o.style.cssText = 'position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:11px 20px;border-radius:999px;font:600 14px system-ui,Tahoma,sans-serif;z-index:2147483600;direction:rtl;box-shadow:0 6px 20px #0008'; document.body.appendChild(o); setTimeout(function () { try { o.remove(); } catch (e) {} }, 2200); }
+  if (GUARD) { try { if (!(history.state && history.state.shrG != null)) { history.replaceState(Object.assign({}, history.state || {}, { shrG: 0 }), ''); history.pushState({ shrG: 1 }, ''); } } catch (e) { GUARD = false; } }
+  window.addEventListener('popstate', function (ev) {
+    if (frames.length) { closeFrame(); return; }
+    var st = ev && ev.state;
+    if (GUARD && st && st.shrG === 0) {
+      if (!armedX) { armedX = true; toastX('اضغط رجوع تاني للخروج'); try { history.pushState({ shrG: 1 }, ''); } catch (e) {} clearTimeout(tmX); tmX = setTimeout(function () { armedX = false; }, 2500); return; }
+      armedX = false; try { history.back(); } catch (e) {} return;
+    }
+    if (__pop) { try { __pop(); } catch (e) {} }
+  });
   window.ShrFrame = { open: openFrame, close: closeFrame, depth: function () { return frames.length; } };
 
   /* ---------- 2) الصفحات الفرعية ---------- */
