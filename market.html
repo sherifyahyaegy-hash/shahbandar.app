@@ -1,12 +1,113 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سوق شاهبندر</title><meta name="description" content="ابحث في منتجات تجار شاهبندر في مكان واحد.">
-<style>:root{--bg:#0f1424;--p:#1b2338;--l:#27304a;--t:#eef1fa;--m:#9aa5c4;--g:#d4af37}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.6 system-ui,Tahoma,sans-serif}main{max-width:760px;margin:auto;padding:14px}h1{font-size:22px}input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--l);background:var(--p);color:var(--t);font:inherit}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}a.c{display:block;background:var(--p);border:1px solid var(--l);border-radius:14px;padding:12px;color:var(--t);text-decoration:none}a.c small{color:var(--m)}.m{color:var(--m)}</style></head>
-<body><main><h1>🛍 سوق شاهبندر</h1><input id="q" placeholder="دوّر على منتج…" autocomplete="off"><div class="g" id="g"></div><div class="m" id="e" style="margin-top:12px"></div><p class="m"><a href="home.html" style="color:var(--g)">← موقع المنصة</a></p></main>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سوق شاهبندر</title>
+<meta name="claude:search" content="سوق موحّد للمنتجات: بتدوّر في منتجات كل تجار شاهبندر في مكان واحد، تفلتر بالقسم والمتجر والسعر وترتّب، وتحفظ المفضلة وتفتح المنتج عند التاجر. بتنزّل على الموبايل كتطبيق. اسمه بيتغيّر من البرج.">
+<meta name="description" content="ابحث في منتجات تجار شاهبندر في مكان واحد.">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سوق شاهبندر"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest-market.webmanifest"><link rel="apple-touch-icon" href="icon-market-192.png"><link rel="icon" href="icon-market-192.png">
+<style>
+:root{--bg:#f6f4ee;--p:#fff;--l:#e7e2d4;--t:#1b1d26;--m:#6b7080;--g:#b8901f;--g2:#d4af37;--h1:#101732;--h2:#1c2a5a;--sh:0 4px 18px rgba(20,24,40,.08);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--p:#151c33;--l:#26304f;--t:#eef1fa;--m:#98a3c4;--g:#d4af37;--g2:#e8c458;--sh:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme=light]{--bg:#f6f4ee;--p:#fff;--l:#e7e2d4;--t:#1b1d26;--m:#6b7080;--g:#b8901f;--g2:#d4af37;--sh:0 4px 18px rgba(20,24,40,.08);color-scheme:light}
+:root[data-theme=dark]{--bg:#0b1020;--p:#151c33;--l:#26304f;--t:#eef1fa;--m:#98a3c4;--g:#d4af37;--g2:#e8c458;--sh:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;padding:env(safe-area-inset-top,0px) 0 calc(78px + env(safe-area-inset-bottom,0px));min-height:100%}
+button,input,select{font:inherit;color:inherit}
+.hero{background:radial-gradient(120% 140% at 85% -10%,var(--h2),var(--h1));color:#fff;padding:18px 14px 22px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.35),transparent 70%)}
+.hr{display:flex;align-items:center;gap:10px;position:relative}.hr .lg{width:42px;height:42px;border-radius:12px;object-fit:cover;background:#fff2}
+.hr h1{margin:0;font-size:21px;line-height:1.2}.hr small{display:block;opacity:.8;font-size:12px}.hr .sp{flex:1}
+.ic{background:rgba(255,255,255,.12);border:0;border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer;color:#fff}
+.sr{position:relative;margin-top:14px;display:flex;gap:8px}.sr input{flex:1;border:0;border-radius:14px;padding:13px 14px;background:rgba(255,255,255,.96);color:#1b1d26;font-size:16px;min-width:0}
+.sr .mic{background:var(--g2);color:#1a1a1a;border:0;border-radius:14px;width:48px;font-size:19px;cursor:pointer}
+main{max-width:900px;margin:auto;padding:0 12px}
+.tabs{display:flex;gap:6px;margin:14px 0 8px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tb{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--l);background:var(--p);cursor:pointer;font-weight:700;color:var(--m)}.tb.on{background:linear-gradient(135deg,var(--g2),var(--g));color:#1a1a1a;border-color:transparent}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.ch{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--l);background:var(--p);cursor:pointer;font-size:13px}.ch.on{border-color:var(--g2);color:var(--g);font-weight:800}
+.bar{display:flex;gap:8px;align-items:center;margin:2px 0 10px;flex-wrap:wrap}.bar select{padding:8px;border-radius:10px;border:1px solid var(--l);background:var(--p)}.bar .cnt{flex:1;color:var(--m);font-size:13px}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:560px){.g{grid-template-columns:repeat(3,1fr)}}@media(min-width:800px){.g{grid-template-columns:repeat(4,1fr)}}
+.c{background:var(--p);border:1px solid var(--l);border-radius:16px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;cursor:pointer;position:relative}
+.c .im{aspect-ratio:1/1;background:linear-gradient(135deg,var(--l),transparent);display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden}.c .im img{width:100%;height:100%;object-fit:cover}
+.c .bd{padding:9px 10px 11px;display:flex;flex-direction:column;gap:3px;flex:1}.c .nm{font-weight:700;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c .pr{color:var(--g);font-weight:900;font-size:16px}.c .st{display:flex;align-items:center;gap:5px;color:var(--m);font-size:12px}.c .st img{width:16px;height:16px;border-radius:50%;object-fit:cover}
+.hv{position:absolute;top:6px;left:6px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:17px;cursor:pointer}.hv.on{color:#ff5d73}
+.bg{position:absolute;top:6px;right:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 7px;font-size:11px}.bg.out{background:#b3261eee}
+.sk{height:210px;border-radius:16px;background:linear-gradient(90deg,var(--l),var(--p),var(--l));background-size:200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:560px){.sg{grid-template-columns:repeat(3,1fr)}}
+.sc{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:14px;text-align:center;box-shadow:var(--sh)}.sc img,.sc .ph{width:62px;height:62px;border-radius:16px;object-fit:cover;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:var(--l);font-size:26px}
+.sc b{display:block}.sc .row{display:flex;gap:6px;margin-top:10px}.btn{flex:1;padding:9px 10px;border-radius:11px;border:0;background:linear-gradient(135deg,var(--g2),var(--g));color:#1a1a1a;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;display:block}.btn.alt{background:transparent;border:1px solid var(--l);color:var(--t)}
+.more{display:block;margin:14px auto;padding:11px 26px}.emp{text-align:center;color:var(--m);padding:36px 10px}
+.rec{margin:4px 0 14px}.rec h3{margin:6px 0;font-size:14px;color:var(--m)}.rr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.rr .c{flex:none;width:118px}.rr .nm{font-size:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex}
+.sh{background:var(--p);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto;animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sh .im{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--l);display:flex;align-items:center;justify-content:center;font-size:60px}.sh .im img{width:100%;height:100%;object-fit:contain}
+.sh h2{margin:10px 0 2px;font-size:19px}.sh .pr{color:var(--g);font-size:22px;font-weight:900}.sh .mt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.sh .mt span{background:var(--bg);border:1px solid var(--l);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--m)}
+.sh .ds{color:var(--m);font-size:14px;line-height:1.8}.sh .ac{display:flex;gap:8px;margin-top:12px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:2px;background:var(--p);border:1px solid var(--l);border-radius:22px;padding:5px;box-shadow:0 8px 28px rgba(0,0,0,.28);width:max-content;max-width:calc(100vw - 16px)}
+.nav button{border:0;background:transparent;padding:7px 14px;border-radius:16px;cursor:pointer;font-size:12px;color:var(--m);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px}.nav button b{font-size:19px;font-weight:400}.nav button.on{background:linear-gradient(135deg,var(--g2),var(--g));color:#1a1a1a;font-weight:800}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#111c;color:#fff;padding:9px 16px;border-radius:12px;z-index:90;font-size:13px;display:none}
+</style></head>
+<body>
+<header class="hero"><div class="hr"><img class="lg" id="lg" src="icon-market-192.png" alt=""><div><h1 id="nm">سوق شاهبندر</h1><small id="tg">كل تجار شاهبندر في مكان واحد</small></div><div class="sp"></div><button class="ic" id="th" aria-label="المظهر">🌓</button><button class="ic" id="ins" aria-label="نزّل التطبيق" hidden>📲</button></div>
+<div class="sr"><input id="q" type="search" placeholder="دوّر على منتج…" autocomplete="off" enterkeyhint="search" aria-label="بحث"><button class="mic" id="mic" aria-label="بحث بالصوت" hidden>🎤</button></div></header>
+<main>
+<div class="tabs" id="tabs"><button class="tb on" data-v="p">🛍 المنتجات</button><button class="tb" data-v="s">🏪 المتاجر</button><button class="tb" data-v="f">❤️ المفضلة</button></div>
+<div id="vp"><div class="rec" id="rec" hidden><h3>🕘 اتفرّجت عليها قريب</h3><div class="rr" id="rr"></div></div>
+<div class="chips" id="chips"></div>
+<div class="bar"><span class="cnt" id="cnt"></span><select id="srt" aria-label="الترتيب"><option value="new">الأحدث</option><option value="price_asc">الأرخص</option><option value="price_desc">الأغلى</option><option value="name">أبجدي</option></select></div>
+<div class="g" id="g"></div><button class="btn alt more" id="more" hidden>عرض المزيد</button></div>
+<div id="vs" hidden><div class="sg" id="sg"></div></div>
+<div id="vf" hidden><div class="g" id="fg"></div></div>
+<div class="emp" id="e" hidden></div>
+</main>
+<div class="ov" id="ov"><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="ts"></div>
+<nav class="nav" id="nv"><button data-v="p" class="on"><b>🛍</b>المنتجات</button><button data-v="s"><b>🏪</b>المتاجر</button><button data-v="f"><b>❤️</b>مفضلتي</button><button id="up"><b>⬆️</b>لفوق</button></nav>
+<script src="back.js" defer></script><script src="pwa.js" defer></script>
 <script>
-(function(){var U='https://wmrcjzakirjxudtovkfh.supabase.co',K='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',tm;
+/* سوق شاهبندر — Z.10.29.20 (ش-201): تطبيق السوق الموحّد. الاسم من market_config (بيتغيّر من البرج: 🏷 اسم السوق) والباقي بيانات حيّة من market_feed/market_stores. */
+(function(){'use strict';
+var U='https://wmrcjzakirjxudtovkfh.supabase.co',K='sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',$=function(i){return document.getElementById(i)};
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function go(){var q=document.getElementById('q').value.trim();fetch(U+'/rest/v1/rpc/market_search',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_q:q||null,p_limit:60})}).then(function(r){return r.json()}).then(function(l){if(!Array.isArray(l))l=[];document.getElementById('g').innerHTML=l.map(function(x){return'<a class="c" href="index.html?t='+encodeURIComponent(x.slug)+'&pr='+encodeURIComponent(x.pid)+'"><b>'+E(x.product)+'</b><br><small>🏪 '+E(x.store)+'</small></a>'}).join('');document.getElementById('e').textContent=l.length?'':'مفيش نتايج دلوقتي.'}).catch(function(){document.getElementById('e').textContent='تعذّر التحميل.'})}
-document.getElementById('q').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(go,300)});go();
+function rpc(n,a){return fetch(U+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function img(p){return p?U+'/storage/v1/object/public/product-images/'+String(p).split('/').map(encodeURIComponent).join('/'):''}
+function ls(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}}function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S={q:'',cat:'',slug:'',sort:'new',off:0,N:24,items:[],total:0,v:'p',busy:0,tm:0},FAV=ls('shr_mk_fav',{}),REC=ls('shr_mk_rec',[]),CFG=ls('shr_mk_cfg',{name:'سوق شاهبندر',tagline:'كل تجار شاهبندر في مكان واحد'});
+function toast(t){var x=$('ts');x.textContent=t;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){x.style.display='none'},1800)}
+function key(it){return it.slug+':'+it.pid}
+function money(v){return v==null?'':Number(v).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م'}
+function card(it){var f=FAV[key(it)];return '<div class="c" data-k="'+E(key(it))+'" role="button" tabindex="0"><div class="im">'+(it.img?'<img loading="lazy" alt="" src="'+E(img(it.img))+'">':'🛒')+'</div>'+(it.avail&&it.avail!=='available'?'<span class="bg out">'+(it.avail==='out'?'غير متاح':E(it.avail))+'</span>':'')+'<button class="hv'+(f?' on':'')+'" data-h="'+E(key(it))+'" aria-label="مفضلة">'+(f?'♥':'♡')+'</button><div class="bd"><div class="nm">'+E(it.name)+'</div>'+(it.price!=null?'<div class="pr">'+money(it.price)+'</div>':'')+'<div class="st">'+(it.logo?'<img alt="" src="'+E(img(it.logo))+'">':'🏪')+'<span>'+E(it.store)+'</span></div></div></div>'}
+var CACHE={};function reg(it){CACHE[key(it)]=it}
+function applyName(){var n=CFG.name||'سوق شاهبندر';$('nm').textContent=n;$('tg').textContent=CFG.tagline||'';document.title=n;var m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.content=n}
+function manifest(){try{fetch('manifest-market.webmanifest').then(function(r){return r.json()}).then(function(m){var b=location.origin+location.pathname.replace(/[^\/]*$/,'');m.name=CFG.name;m.short_name=(CFG.name||'').slice(0,14);m.start_url=b+'market.html?app=1';m.scope=b;m.icons=(m.icons||[]).map(function(i){i.src=b+i.src;return i});var u=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'})),l=document.querySelector('link[rel=manifest]');if(l)l.href=u}).catch(function(){})}catch(e){}}
+function cfg(){applyName();manifest();rpc('market_config').then(function(c){if(c&&c.name){CFG=c;ss('shr_mk_cfg',c);applyName();manifest()}}).catch(function(){})}
+function load(reset){if(S.busy)return;S.busy=1;if(reset){S.off=0;S.items=[];$('g').innerHTML=new Array(6).fill('<div class="sk"></div>').join('');$('more').hidden=true}
+rpc('market_feed',{p_q:S.q||null,p_cat:S.cat||null,p_slug:S.slug||null,p_sort:S.sort,p_limit:S.N,p_offset:S.off}).then(function(d){S.busy=0;d=d||{};var its=d.items||[];its.forEach(reg);S.items=S.items.concat(its);S.off=S.items.length;S.total=d.total||0;if(reset||!$('chips').children.length)chips(d.cats||[]);draw()}).catch(function(){S.busy=0;$('g').innerHTML='';$('e').hidden=false;$('e').textContent='مقدرناش نحمّل المنتجات. تأكد من النت وجرّب تاني.'})}
+function chips(cs){$('chips').innerHTML=['<button class="ch'+(S.cat?'':' on')+'" data-c="">الكل</button>'].concat(cs.map(function(c){return'<button class="ch'+(S.cat===c?' on':'')+'" data-c="'+E(c)+'">'+E(c)+'</button>'})).join('')+(S.slug?'<button class="ch on" data-x="1">✕ متجر محدد</button>':'')}
+function draw(){$('g').innerHTML=S.items.map(card).join('');$('cnt').textContent=S.total?S.total.toLocaleString('ar-EG')+' منتج':'';var emp=!S.items.length;$('e').hidden=!emp||S.v!=='p';if(emp&&S.v==='p')$('e').innerHTML='مفيش منتجات مطابقة.<br>جرّب كلمة تانية أو شيل الفلتر. لو السوق لسه جديد، التجار بيتضافوا تدريجيًا.';$('more').hidden=S.items.length>=S.total;recent()}
+function recent(){var r=REC.map(function(k){return CACHE[k]}).filter(Boolean).slice(0,10);$('rec').hidden=!r.length||!!S.q;$('rr').innerHTML=r.map(card).join('')}
+function stores(){var g=$('sg');g.innerHTML='<div class="sk"></div><div class="sk"></div>';rpc('market_stores').then(function(a){a=a||[];g.innerHTML=a.map(function(s){return'<div class="sc">'+(s.logo?'<img alt="" src="'+E(img(s.logo))+'">':'<div class="ph">🏪</div>')+'<b>'+E(s.store)+'</b><span style="color:var(--m);font-size:12px">'+(s.n||0)+' منتج</span><div class="row"><button class="btn" data-sb="'+E(s.slug)+'">منتجاته</button><a class="btn alt" href="/s/'+encodeURIComponent(s.slug)+'">المتجر</a></div></div>'}).join('')||'<div class="emp" style="grid-column:1/-1">مفيش متاجر في السوق لسه.</div>'}).catch(function(){g.innerHTML='<div class="emp" style="grid-column:1/-1">مقدرناش نحمّل المتاجر.</div>'})}
+function favs(){var a=Object.keys(FAV).map(function(k){return FAV[k]});$('fg').innerHTML=a.map(function(it){reg(it);return card(it)}).join('');$('e').hidden=!!a.length;if(!a.length)$('e').innerHTML='مفيش حاجة في المفضلة لسه. دوس ♡ على أي منتج يعجبك.'}
+function view(v){S.v=v;['p','s','f'].forEach(function(x){$('v'+x).hidden=x!==v});[].forEach.call(document.querySelectorAll('[data-v]'),function(b){b.classList.toggle('on',b.dataset.v===v)});$('e').hidden=true;if(v==='s')stores();else if(v==='f')favs();else draw();window.scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
+function sheet(k){var it=CACHE[k];if(!it)return;REC=[k].concat(REC.filter(function(x){return x!==k})).slice(0,12);ss('shr_mk_rec',REC);var f=FAV[k],sh=$('sh'),lk='/s/'+encodeURIComponent(it.slug)+'/'+encodeURIComponent(it.ps||it.pid);
+sh.innerHTML='<div class="im">'+(it.img?'<img alt="" src="'+E(img(it.img))+'">':'🛒')+'</div><h2>'+E(it.name)+'</h2>'+(it.price!=null?'<div class="pr">'+money(it.price)+'</div>':'')+'<div class="mt"><span>🏪 '+E(it.store)+'</span>'+(it.cat?'<span>'+E(it.cat)+'</span>':'')+(it.size?'<span>'+E(it.size)+'</span>':'')+(it.origin?'<span>🌍 '+E(it.origin)+'</span>':'')+(it.avail&&it.avail!=='available'?'<span>غير متاح حاليًا</span>':'')+'</div>'+(it.desc?'<div class="ds">'+E(it.desc)+'</div>':'')+'<div class="ac"><a class="btn" href="'+lk+'">اطلب من المتجر</a><button class="btn alt" id="shf" style="flex:0 0 auto;width:54px">'+(f?'♥':'♡')+'</button><button class="btn alt" id="shs" style="flex:0 0 auto;width:54px">🔗</button></div><button class="btn alt" id="shx" style="margin-top:8px;width:100%">إغلاق</button>';
+$('ov').classList.add('on');try{history.pushState({mk:1},'')}catch(e){}
+$('shf').onclick=function(){fav(k);$('shf').textContent=FAV[k]?'♥':'♡'};$('shx').onclick=closeSheet;$('shs').onclick=function(){var u=location.origin+lk,t=it.name+' — '+it.store;if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else{try{navigator.clipboard.writeText(u);toast('اتنسخ اللينك')}catch(e){prompt('انسخ اللينك',u)}}};recent()}
+function closeSheet(){if(!$('ov').classList.contains('on'))return;$('ov').classList.remove('on');try{if(history.state&&history.state.mk)history.back()}catch(e){}}
+function fav(k){var it=CACHE[k];if(!it)return;if(FAV[k]){delete FAV[k];toast('اتشال من المفضلة')}else{FAV[k]={pid:it.pid,name:it.name,img:it.img,price:it.price,store:it.store,slug:it.slug,logo:it.logo,cat:it.cat,avail:it.avail,ps:it.ps,origin:it.origin,size:it.size,desc:it.desc};toast('اتضاف للمفضلة ❤️')}ss('shr_mk_fav',FAV);document.querySelectorAll('[data-h="'+k.replace(/"/g,'')+'"]').forEach(function(b){b.classList.toggle('on',!!FAV[k]);b.textContent=FAV[k]?'♥':'♡'});if(S.v==='f')favs()}
+document.addEventListener('click',function(e){var t=e.target,h=t.closest('[data-h]');if(h){e.stopPropagation();fav(h.dataset.h);return}var c=t.closest('.c');if(c&&c.dataset.k){sheet(c.dataset.k);return}
+var v=t.closest('[data-v]');if(v){view(v.dataset.v);return}var ch=t.closest('.ch');if(ch){if(ch.dataset.x){S.slug=''}else S.cat=ch.dataset.c;load(1);return}var sb=t.closest('[data-sb]');if(sb){S.slug=sb.dataset.sb;S.cat='';view('p');load(1);return}if(t===$('ov'))closeSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('c')){e.preventDefault();sheet(e.target.dataset.k)}});
+window.addEventListener('popstate',function(){if($('ov').classList.contains('on')){$('ov').classList.remove('on')}});
+$('q').addEventListener('input',function(){clearTimeout(S.tm);S.tm=setTimeout(function(){S.q=$('q').value.trim();if(S.v!=='p')view('p');load(1)},320)});
+$('srt').onchange=function(){S.sort=this.value;load(1)};$('more').onclick=function(){load(0)};$('up').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+$('th').onclick=function(){var d=document.documentElement,cur=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';d.setAttribute('data-theme',n);ss('shr_mk_theme',n)};var th=ls('shr_mk_theme','');if(th)document.documentElement.setAttribute('data-theme',th);
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){$('mic').hidden=false;$('mic').onclick=function(){var r=new SR();r.lang='ar-EG';r.onresult=function(e){$('q').value=e.results[0][0].transcript;S.q=$('q').value.trim();if(S.v!=='p')view('p');load(1)};r.onerror=function(){toast('الميكروفون مش شغّال')};try{r.start();toast('اتكلّم دلوقتي…')}catch(x){}}}
+var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;$('ins').hidden=false});$('ins').onclick=function(){if(dp){dp.prompt();dp=null;$('ins').hidden=true}};
+cfg();var h=(location.hash||'').slice(1);view(h==='s'||h==='f'?h:'p');load(1);
 })();
-</script></body></html>
+</script><script src="shr-backgd.js"></script></body></html>
