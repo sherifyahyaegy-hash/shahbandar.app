@@ -259,11 +259,44 @@
     if (window.__xshuHooked || typeof window.showShiko !== 'function') return; window.__xshuHooked = 1;
     var orig = window.showShiko; window.showShiko = async function () { var r = await orig.apply(this, arguments); try { if (!window.ShrFS || window.ShrFS.on('shiko_health')) usageCard(); } catch (e) {} return r; };
   }
+  /* ش-244 (Z.10.29.22): قمع السوق — مشاهدة ← سلة ← تسليم للمتجر */
+  function marketFunnel() {
+    var o = panel('📈 قمع السوق', '<div id="xmfL">بيتحمّل...</div>');
+    window.SB.rpc('admin_market_funnel', { p_days: 7 }).then(function (r) {
+      var L = o.querySelector('#xmfL'); if (!L) return;
+      if (r.error) { L.textContent = /admin_only|42501/.test(r.error.message + (r.error.code || '')) ? 'مفيش عندك صلاحية النظام (system).' : 'تعذّر التحميل.'; return; }
+      var d = r.data || {}, t = d.totals || {}, esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var pc = function (a, b) { return b ? Math.round(100 * a / b) + '%' : '—'; };
+      var h = '<div style="margin-bottom:10px">آخر ' + esc(d.days) + ' يوم: 👁 ' + esc(t.view || 0) + ' مشاهدة ← 🛒 ' + esc(t.cart || 0) + ' سلة (' + pc(t.cart, t.view) + ') ← 🏪 ' + esc(t.handoff || 0) + ' تسليم للمتجر (' + pc(t.handoff, t.cart) + ')</div>';
+      var st = d.stores || [];
+      h += st.length ? st.map(function (x) { return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.2)"><span>' + esc(x.store) + '</span><span>👁' + esc(x.view) + ' · 🛒' + esc(x.cart) + ' · 🏪' + esc(x.handoff) + '</span></div>'; }).join('') : '<div>مفيش بيانات لسه (السوق لازم يتفعّل لتاجر ويتزار).</div>';
+      L.innerHTML = h;
+    });
+  }
+  /* ش-213 (Z.10.29.21): صحة التطبيقات — أخطاء الجافاسكربت المجمّعة من الأجهزة (shr-err.js → app_err_log) بسقف */
+  function appHealth() {
+    var days = 7, app = '';
+    var o = panel('🩺 صحة التطبيقات', '<div id="xahH"></div><div id="xahL">بيتحمّل...</div>');
+    async function load() {
+      var L = o.querySelector('#xahL'); if (!L) return; L.textContent = 'بيتحمّل...';
+      var r = await window.SB.rpc('admin_app_health', { p_days: days, p_app: app || null });
+      if (r.error) { L.textContent = /admin_only|42501/.test(r.error.message + (r.error.code || '')) ? 'مفيش عندك صلاحية النظام (system).' : 'تعذّر التحميل: ' + r.error.message; return; }
+      var d = r.data || {}, t = d.totals || {}, H = o.querySelector('#xahH');
+      H.innerHTML = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><select id="xaD" style="padding:7px;border-radius:9px"><option value="1">آخر يوم</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يوم</option><option value="90">آخر 90 يوم</option></select><select id="xaA" style="padding:7px;border-radius:9px"><option value="">كل التطبيقات</option>' + (d.by_app || []).map(function (a) { return '<option value="' + esc(a.app) + '">' + esc(a.app) + ' (' + a.n + ')</option>'; }).join('') + '</select><button id="xaC" style="padding:7px 12px;border-radius:9px">🧹 امسح المحلول</button></div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin:4px 0"><span>أنواع مفتوحة: <b>' + (t.open || 0) + '</b></span><span>مرّات: <b>' + (t.events || 0) + '</b></span><span>أجهزة تقريبًا: <b>' + (t.devices || 0) + '</b></span>' + ((d.by_ver || []).length ? '<span>النسخ: ' + d.by_ver.map(function (v) { return esc(v.ver) + ' ×' + v.n; }).join(' · ') + '</span>' : '') + '</div>';
+      H.querySelector('#xaD').value = String(days); H.querySelector('#xaA').value = app;
+      H.querySelector('#xaD').onchange = function () { days = +this.value; load(); }; H.querySelector('#xaA').onchange = function () { app = this.value; load(); };
+      H.querySelector('#xaC').onclick = async function () { if (!confirm('هيتمسح كل اللي اتعلّم محلول. متأكد؟')) return; var c = await window.SB.rpc('admin_app_health_clear', { p_days: 0 }); toast(c.error ? 'فشل: ' + c.error.message : 'اتمسح ' + c.data); load(); };
+      L.innerHTML = (d.items || []).map(function (x) { return '<div style="border:1px solid #2b3556;border-radius:12px;padding:9px;margin:6px 0;' + (x.resolved ? 'opacity:.55' : '') + '"><b style="word-break:break-word">' + esc(x.msg) + '</b><div style="opacity:.8;font-size:12px;word-break:break-all">' + esc(x.app) + ' · ' + esc(x.page || '') + (x.src ? ' · ' + esc(x.src.split('/').pop()) + (x.line ? ':' + x.line : '') : '') + (x.ver ? ' · ' + esc(x.ver) : '') + '</div><div style="font-size:12px;margin-top:3px">×' + x.n + ' · ~' + x.devs + ' جهاز · آخر مرة ' + esc(String(x.last).replace('T', ' ').slice(0, 16)) + ' <button data-fp="' + esc(x.fp) + '" data-r="' + (x.resolved ? 0 : 1) + '" style="margin-inline-start:8px;padding:3px 10px;border-radius:8px">' + (x.resolved ? '↩️ افتحه' : '✅ اتحلّ') + '</button></div></div>'; }).join('') || '<p style="opacity:.7">مفيش أخطاء متسجّلة في الفترة دي 🎉 (لو لسه جديد، الأخطاء بتتجمّع من الأجهزة بعد ما تتحمّل النسخة الجديدة).</p>';
+      [].forEach.call(L.querySelectorAll('button[data-fp]'), function (b) { b.onclick = async function () { var q = await window.SB.rpc('admin_app_health_set', { p_fp: b.dataset.fp, p_resolved: b.dataset.r === '1' }); if (q.error) return toast('فشل: ' + q.error.message); load(); }; });
+    }
+    load();
+  }
   function add() {
     var row = document.querySelector('.hd .row'); if (!row || $('xpay') || !window.SB) return;
     function b(id, t, tt, f) { var x = document.createElement('button'); x.id = id; x.textContent = t; x.title = tt; x.style.display = $('hbtn') ? $('hbtn').style.display : 'none'; x.onclick = f; row.insertBefore(x, row.firstChild); return x; }
-    b('xset', '⚙️', 'إعدادات المنصة', settings); b('xmk', '🤝', 'تطبيق المسوّقين', mkPanel); b('xlp', '📄', 'تطبيق صفحات الهبوط', lpPanel); b('xrf', '↩️', 'طلبات الاسترداد', refunds); b('xrisk', '🛡', 'فحص تلاعب المسوّقين', risk); b('xpay', '💳', 'إثباتات الدفع', proofs); b('xsh', '🤖', 'صحة شيكو', shikoHealth); b('xnt', '📢', 'إعلان حالة المنصة', statusNotice); b('xmkt', '🏷', 'اسم تطبيق السوق', marketName); b('xtk', '🎫', 'تذاكر المسوّقين والشركاء', ticketsInbox);
+    b('xset', '⚙️', 'إعدادات المنصة', settings); b('xmk', '🤝', 'تطبيق المسوّقين', mkPanel); b('xlp', '📄', 'تطبيق صفحات الهبوط', lpPanel); b('xrf', '↩️', 'طلبات الاسترداد', refunds); b('xrisk', '🛡', 'فحص تلاعب المسوّقين', risk); b('xpay', '💳', 'إثباتات الدفع', proofs); b('xsh', '🤖', 'صحة شيكو', shikoHealth); b('xnt', '📢', 'إعلان حالة المنصة', statusNotice); b('xmkt', '🏷', 'اسم تطبيق السوق', marketName); b('xtk', '🎫', 'تذاكر المسوّقين والشركاء', ticketsInbox); b('xah', '🩺', 'صحة التطبيقات', appHealth); b('xmf', '📈', 'قمع السوق', marketFunnel);
   }
-  function sync() { var on = $('hbtn') && $('hbtn').style.display !== 'none'; ['xpay', 'xrisk', 'xset', 'xmk', 'xlp', 'xrf', 'xsh', 'xnt', 'xmkt', 'xtk'].forEach(function (i) { var e = $(i); if (e) e.style.display = on ? '' : 'none'; }); }
+  function sync() { var on = $('hbtn') && $('hbtn').style.display !== 'none'; ['xpay', 'xrisk', 'xset', 'xmk', 'xlp', 'xrf', 'xsh', 'xnt', 'xmkt', 'xtk', 'xah', 'xmf'].forEach(function (i) { var e = $(i); if (e) e.style.display = on ? '' : 'none'; }); }
   document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 600); setInterval(function () { hookShiko(); add(); sync(); towerForgot(); towerRecovery(); }, 1200); });
 })();
