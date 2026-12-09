@@ -1,0 +1,22 @@
+/* shr-tokens.css — شاهبندر Z.10.29.21 (ش-211): design tokens موحّدة لكل التطبيقات.
+   المبدأ: أسماء --shr-* بس (مفيش تصادم مع متغيّرات الصفحات القديمة، فتحميله في أي صفحة ما بيغيّرش شكلها).
+   الصفحات الجديدة والمعدّلة (market, shr-tickets, shr-gate, shr-dock) بتبني ألوانها وأبعادها منه؛ والقديمة بتتحوّل تدريجيًا بتعيين متغيّرها لقيمة --shr-*.
+   خريطة التحويل: --g → --shr-gold-d | --g2 → --shr-gold | --bg → --shr-bg | --p → --shr-panel | --l → --shr-line | --t → --shr-ink | --m → --shr-muted | --h1 → --shr-navy | --h2 → --shr-navy-2 | --sh → --shr-sh */
+:root{
+  --shr-gold:#d4af37;--shr-gold-d:#b8901f;--shr-navy:#101732;--shr-navy-2:#1c2a5a;
+  --shr-bg:#f6f4ee;--shr-panel:#fff;--shr-line:#e7e2d4;--shr-ink:#1b1d26;--shr-muted:#6b7080;
+  --shr-ok:#1f9d55;--shr-warn:#c98a00;--shr-bad:#c0392b;--shr-info:#2f6fdb;
+  --shr-r-sm:10px;--shr-r-md:14px;--shr-r-lg:22px;--shr-r-pill:999px;
+  --shr-sh:0 4px 18px rgba(20,24,40,.08);--shr-sh-lg:0 8px 28px rgba(0,0,0,.28);
+  --shr-sp-1:4px;--shr-sp-2:8px;--shr-sp-3:12px;--shr-sp-4:16px;--shr-sp-5:24px;--shr-tap:44px;
+  --shr-font:system-ui,"Segoe UI",Tahoma,sans-serif;--shr-fs:15px;--shr-lh:1.6;
+  color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--shr-bg:#0b1020;--shr-panel:#151c33;--shr-line:#26304f;--shr-ink:#eef1fa;--shr-muted:#98a3c4;--shr-gold-d:#d4af37;--shr-gold:#e8c458;--shr-sh:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme=light]{--shr-bg:#f6f4ee;--shr-panel:#fff;--shr-line:#e7e2d4;--shr-ink:#1b1d26;--shr-muted:#6b7080;--shr-gold-d:#b8901f;--shr-gold:#d4af37;--shr-sh:0 4px 18px rgba(20,24,40,.08);color-scheme:light}
+:root[data-theme=dark]{--shr-bg:#0b1020;--shr-panel:#151c33;--shr-line:#26304f;--shr-ink:#eef1fa;--shr-muted:#98a3c4;--shr-gold-d:#d4af37;--shr-gold:#e8c458;--shr-sh:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}
+/* مكوّنات جاهزة (اختيارية): استخدمها في أي صفحة جديدة */
+.shr-card{background:var(--shr-panel);border:1px solid var(--shr-line);border-radius:var(--shr-r-md);box-shadow:var(--shr-sh)}
+.shr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--shr-tap);padding:0 var(--shr-sp-4);border:0;border-radius:var(--shr-r-sm);background:linear-gradient(135deg,var(--shr-gold),var(--shr-gold-d));color:#1a1a1a;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.shr-btn.alt{background:transparent;border:1px solid var(--shr-line);color:var(--shr-ink);font-weight:600}
+.shr-chip{display:inline-block;padding:3px 10px;border-radius:var(--shr-r-pill);border:1px solid var(--shr-line);font-size:12px;color:var(--shr-muted)}
+.shr-chip.ok{color:var(--shr-ok);border-color:currentColor}.shr-chip.warn{color:var(--shr-warn);border-color:currentColor}.shr-chip.bad{color:var(--shr-bad);border-color:currentColor}

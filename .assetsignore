@@ -3,3 +3,6 @@ wrangler.jsonc
 .assetsignore
 build.py
 .git
+.github
+.gitignore
+node_modules
