@@ -1,5 +1,5 @@
 // sw.js — شاهبندر Z.10.28 (تحسينات البرج وشيكو 3D ومركز التطبيقات المتوسّع) — Z.10.27 (إشعار الضغط ما بيخطفش تطبيق شغّال) — Z.10.26 (Z.10.24 قبلها) (Z.10.23 قبلها) (أضاف الموقع ومركز التطبيقات) — أصله Z.10.7: إشعارات Push (VAPID) + شبكة أولًا (التحديثات تظهر فورًا) + نسخة محفوظة تشتغل لما النت يقطع
-var V = 'shahbander-shell-z1029023';
+var V = 'shahbander-shell-z1029024';
 var RT = 'shahbander-rt-v1';
 var SHELL = ['./', 'home.html', 'apps.html', 'pwa.js', 'manifest-site.webmanifest', 'logo.svg', 'index.html', 'admin.html', 'platform.html', 'install.html', 'start.html', 'nour.html', 'library.html', 'vendor-supabase.js',
   'tools.html', 'tools-plus.html', 'tools-pro.js', 'tools-pro2.js', 'aff-pro.js', 'agent.html', 'market.html', 'icon-market-512.png', 'icon-market-192.png', 'manifest-market.webmanifest', 'shr-tickets.js', 'shr-devwatch.js', 'shr-err.js', 'shr-tokens.css', 'shr-dock.js', 'shr-gate.js', 'back.js', 'shr-embed.js', 'shr-backgd.js', 'shr-manifest.js', '404.html', 'shiko.js', 'guard.js', 'media.js', 'manifest-app.webmanifest', 'manifest-admin.webmanifest', 'manifest-tower.webmanifest',

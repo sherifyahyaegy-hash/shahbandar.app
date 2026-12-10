@@ -170,6 +170,7 @@
       var ul = un.map(function (x) { return '<div style="border-bottom:1px solid #27304a;padding:5px 0;font-size:13px">' + esc(x.q) + ' <span style="opacity:.6">(' + x.n + ' مرة · ' + esc(x.tenant_slug || '-') + ')</span></div>'; }).join('') || '<div style="opacity:.6">مفيش أسئلة معلّقة ✔</div>';
       var html = '<div style="display:flex;flex-wrap:wrap;gap:8px">' + card('محادثات اليوم', (td.chat || 0) + ' / ' + (td.chat_limit || 0)) + card('صوت اليوم', (td.tts || 0) + ' / ' + (td.tts_limit || 0)) + card('محجوب/فاشل', u.blocked_hits || 0, (u.blocked_hits || 0) > 20) + card('👍', f.up || 0) + card('👎', f.down || 0, (f.down || 0) > (f.up || 0)) + '</div>'
         + '<h4 style="margin:12px 0 4px;color:#ecd488">آخر ' + (u.days || 7) + ' أيام</h4><table style="width:100%;font-size:13px;text-align:right"><tr style="opacity:.6"><td>اليوم</td><td>شات</td><td>صوت</td><td>تحويل صوت</td><td>فشل</td></tr>' + bd + '</table>'
+        + '<h4 style="margin:12px 0 4px;color:#ecd488">الاستهلاك حسب الدور (آخر ' + (u.days || 7) + ' أيام)</h4><table style="width:100%;font-size:13px;text-align:right"><tr style="opacity:.6"><td>الدور</td><td>طلبات</td><td>فشل</td><td>متوسط الوقت</td></tr>' + ((u.by_ctx || []).map(function (x) { var N = { store: '🛒 زباين المتاجر', landing: '📄 صفحات الهبوط', platform: '🌐 زوّار المنصة', marketer: '📣 المسوّقين', admin: '🧑‍💼 التجار (اللوحة)', tower: '🗼 البرج والدعم', voice: '🔊 صوت (نطق/تحويل)' }; return '<tr><td>' + esc(N[x.ctx] || x.ctx) + '</td><td>' + x.n + '</td><td style="color:' + (x.fail ? '#ff8a80' : 'inherit') + '">' + x.fail + '</td><td>' + (x.avg_ms == null ? '—' : x.avg_ms + ' ms') + '</td></tr>'; }).join('') || '<tr><td colspan="4" style="opacity:.6">—</td></tr>') + '</table>'
         + '<h4 style="margin:12px 0 4px;color:#ecd488">أكتر التجار استهلاكًا</h4><table style="width:100%;font-size:13px;text-align:right"><tr style="opacity:.6"><td>التاجر</td><td>طلبات</td><td>فشل</td><td>حد اليوم</td></tr>' + tt + '</table>'
         + '<h4 style="margin:12px 0 4px;color:#ecd488">حد شيكو اليومي لكل باقة (٢٠ → ١٠٠٠٠٠)</h4>' + pc
         + '<h4 style="margin:12px 0 4px;color:#ecd488">الموديلات والتفكير</h4><div style="font-size:12px;opacity:.7;margin-bottom:4px">اسم موديل أو أكتر مفصولين بفاصلة، بالترتيب (الأول أولًا). فاضي = الافتراضي. التفكير 0 = بدون (أسرع وأرخص)، حتى 2048.</div>'
@@ -210,6 +211,21 @@
   /* Z.10.29.20 (ش-204): صندوق تذاكر المسوّقين والشركاء في البرج (صلاحية support): فلترة بالحالة والتصنيف والبحث، ردّ، إقفال، إعادة فتح */
   var TKC = { login: 'مشكلة دخول', commission: 'عمولتي أو رصيدي', payout: 'سحب الأرباح', merchant: 'مشكلة تاجر/منتج/رابط', tech: 'مشكلة تقنية', terms: 'شروط', materials: 'مواد تسويق', rank: 'ترقية مستوى', account: 'بيانات حساب', report: 'إبلاغ مخالفة', suggestion: 'اقتراح', other: 'أخرى' };
   var TKS = { open: 'مفتوحة', answered: 'تم الرد', closed: 'مقفولة' };
+  var TKP = { urgent: ['🔥 عاجل', '#ff5d5d'], high: ['⬆️ مهم', '#f0a030'], normal: ['', ''], low: ['⬇️ بسيط', '#8aa0c0'] };
+  function prioBadge(p) { var x = TKP[p]; if (!x || !x[0]) return ''; return '<span style="display:inline-block;margin:0 4px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:800;color:#111;background:' + x[1] + '">' + x[0] + '</span>'; }
+  var ASK = 'sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z';
+  async function ticketAssist(kind, id, box, ta) {
+    box.textContent = '🤖 شيكو بيقرا التذكرة...';
+    try {
+      var ss = await window.SB.auth.getSession(), tk = ss && ss.data && ss.data.session && ss.data.session.access_token;
+      if (!tk) { box.textContent = 'لازم تسجّل دخول الأول.'; return; }
+      var r = await fetch('https://wmrcjzakirjxudtovkfh.supabase.co/functions/v1/shiko-assist', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ASK, Authorization: 'Bearer ' + tk }, body: JSON.stringify({ kind: kind, id: id }) });
+      var j = null; try { j = await r.json(); } catch (e) {}
+      if (!j || !j.ok) { box.textContent = j && j.why === 'forbidden' ? 'مفيش عندك صلاحية الدعم.' : j && j.why === 'rate' ? 'كتير أوي، استنى دقيقة.' : 'شيكو مش متاح دلوقتي. جرّب تاني.'; return; }
+      box.innerHTML = '<div style="background:#1b2440;border-radius:12px;padding:9px;margin:6px 0"><b>🧠 الملخص:</b> ' + esc(j.summary) + (j.missing && j.missing.length ? '<div style="margin-top:4px"><b>اتأكد من:</b> ' + j.missing.map(esc).join(' · ') + '</div>' : '') + '<div style="margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere;background:#0f1526;border-radius:10px;padding:8px">' + esc(j.reply) + '</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="xtUse">✍️ حط الرد في الخانة (تعدّله وتبعته بنفسك)</button></div><small style="opacity:.65">اقتراح آلي: راجعه قبل الإرسال، شيكو مش بيبعت حاجة لوحده.</small></div>';
+      var u = box.querySelector('#xtUse'); if (u) u.onclick = function () { ta.value = j.reply; ta.focus(); };
+    } catch (e) { box.textContent = 'تعذّر الاتصال.'; }
+  }
   function ticketsInbox() {
     var st = 'open', ct = '', q = '';
     var o = panel('🎫 تذاكر المسوّقين والشركاء', '<div id="xtkH"></div><div id="xtkL">بيتحمّل...</div>');
@@ -225,7 +241,7 @@
       var r = await window.SB.rpc('admin_mkt_tickets_list', { p_status: st, p_cat: ct || null, p_q: q || null });
       if (r.error) { L.textContent = /admin_only|42501/.test(r.error.message + (r.error.code || '')) ? 'مفيش عندك صلاحية الدعم (support).' : 'تعذّر التحميل: ' + r.error.message; return; }
       var d = r.data; if (!o.querySelector('#xtS')) head(d.counts || {});
-      L.innerHTML = (d.items || []).map(function (t) { return '<div class="xti" data-id="' + t.id + '" style="border:1px solid #2b3556;border-radius:12px;padding:9px;margin:6px 0;cursor:pointer"><b>' + (t.unread ? '🔴 ' : '') + esc(t.subject) + '</b><div style="opacity:.75;font-size:12px">' + (t.type === 'aff' ? 'مسوّق منتجات' : 'شريك') + ' · ' + esc(t.name || '') + ' · ' + esc(t.phone || '') + ' · ' + (TKC[t.category] || t.category) + ' · ' + (TKS[t.status] || t.status) + '</div></div>'; }).join('') || '<p style="opacity:.7">مفيش تذاكر بالفلتر ده.</p>';
+      L.innerHTML = (d.items || []).map(function (t) { return '<div class="xti" data-id="' + t.id + '" style="border:1px solid #2b3556;border-radius:12px;padding:9px;margin:6px 0;cursor:pointer"><b>' + (t.unread ? '🔴 ' : '') + prioBadge(t.prio) + esc(t.subject) + '</b><div style="opacity:.75;font-size:12px">' + (t.type === 'aff' ? 'مسوّق منتجات' : 'شريك') + ' · ' + esc(t.name || '') + ' · ' + esc(t.phone || '') + ' · ' + (TKC[t.category] || t.category) + ' · ' + (TKS[t.status] || t.status) + '</div></div>'; }).join('') || '<p style="opacity:.7">مفيش تذاكر بالفلتر ده.</p>';
       [].forEach.call(L.querySelectorAll('.xti'), function (x) { x.onclick = function () { thread(x.getAttribute('data-id')); }; });
     }
     async function thread(id) {
@@ -233,9 +249,12 @@
       var r = await window.SB.rpc('admin_mkt_ticket_get', { p_id: id }); if (r.error || !r.data || !r.data.ok) { L.textContent = 'تعذّر فتح التذكرة.'; return; }
       var t = r.data.ticket;
       L.innerHTML = '<button id="xtB" style="margin-bottom:8px">‹ رجوع للقايمة</button><div><b>' + esc(t.subject) + '</b></div><div style="opacity:.75;font-size:12px;margin-bottom:6px">' + (t.type === 'aff' ? 'مسوّق منتجات' : 'شريك') + ' · ' + esc(t.name || '') + ' · ' + esc(t.phone || '') + ' · ' + (TKC[t.category] || '') + ' · ' + (TKS[t.status] || '') + '</div>' +
+        '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0">' + prioBadge(t.prio) + '<select id="xtP" style="padding:5px;border-radius:8px"><option value="">الأولوية…</option><option value="urgent">🔥 عاجل</option><option value="high">⬆️ مهم</option><option value="normal">عادي</option><option value="low">⬇️ بسيط</option></select><button type="button" id="xtAIb">🤖 اقترح رد</button></div><div id="xtAI"></div>' +
         r.data.msgs.map(function (m) { return '<div style="background:' + (m.author === 'staff' ? '#16372a' : '#2a2410') + ';border-radius:12px;padding:8px 10px;margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere"><small style="opacity:.65;display:block">' + (m.author === 'staff' ? 'الدعم' : 'العميل') + ' · ' + new Date(m.at).toLocaleString('ar-EG') + '</small>' + esc(m.body) + '</div>'; }).join('') +
         '<textarea id="xtR" maxlength="2000" placeholder="ردّك..." style="width:100%;box-sizing:border-box;min-height:90px;margin-top:6px;border-radius:10px;padding:8px"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button id="xtSend">إرسال الرد</button><button id="xtSC">إرسال وإقفال</button>' + (t.status === 'closed' ? '<button id="xtRe">إعادة فتح</button>' : '<button id="xtCl">إقفال بدون رد</button>') + '</div><div id="xtM" style="min-height:18px;color:#ff8a8a"></div>';
       L.querySelector('#xtB').onclick = load;
+      var pp = L.querySelector('#xtP'); if (pp) pp.onchange = async function () { if (!this.value) return; var rp = await window.SB.rpc('admin_mkt_ticket_prio', { p_id: id, p_prio: this.value }); if (rp.error) { toast('تعذّر تغيير الأولوية'); return; } toast('اتغيّرت الأولوية ✓'); thread(id); };
+      var ab = L.querySelector('#xtAIb'); if (ab) ab.onclick = function () { ticketAssist('mkt', id, L.querySelector('#xtAI'), L.querySelector('#xtR')); };
       async function send(close) { var v = L.querySelector('#xtR').value; var rr = await window.SB.rpc('admin_mkt_ticket_reply', { p_id: id, p_body: v, p_close: close }); if (rr.error) { L.querySelector('#xtM').textContent = /too_short/.test(rr.error.message) ? 'اكتب ردّ.' : rr.error.message; return; } toast('اتبعت الرد ✓'); thread(id); }
       L.querySelector('#xtSend').onclick = function () { send(false); }; L.querySelector('#xtSC').onclick = function () { send(true); };
       var cl = L.querySelector('#xtCl'); if (cl) cl.onclick = async function () { await window.SB.rpc('admin_mkt_ticket_set', { p_id: id, p_status: 'closed' }); thread(id); };
