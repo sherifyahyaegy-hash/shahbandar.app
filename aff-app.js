@@ -243,7 +243,7 @@
       var a = $('auth'); if (a) a.hidden = false;
       function ask(params, m) {
         return c.rpc('aff_oauth_login', params).then(function (x) {
-          if (x.error) { var em = (x.error.message || ''); if (m) m.textContent = SOCERR[em] || 'حصلت مشكلة، جرّب تاني.'; if (!m) msg('حصلت مشكلة في الدخول بالحساب، جرّب تاني.'); return; }
+          if (x.error) { var em = (x.error.message || ''); if (em.indexOf('exists') > -1 && params && params.p_phone) return linkForm(params.p_phone); if (m) m.textContent = SOCERR[em] || 'حصلت مشكلة، جرّب تاني.'; if (!m) msg('حصلت مشكلة في الدخول بالحساب، جرّب تاني.'); return; }
           var r = x.data;
           if (r && r.ok && r.token) { setTok(r.token); D = r; try { c.auth.signOut({ scope: 'local' }); } catch (e) {} draw(); return; }
           if (r && r.why === 'need_phone') return phoneForm(r.name || (ss.user && ss.user.user_metadata && ss.user.user_metadata.full_name) || '');
@@ -256,6 +256,21 @@
         box.innerHTML = '<b>كمّل تسجيلك كمسوّق</b><p class="mu">محتاجين رقم موبايلك بس (مش هنبعتلك واتساب).</p><form id="afOf" class="fm"><input id="afOn" placeholder="الاسم" value="' + esc(nm) + '" required><input id="afOp" placeholder="رقم الموبايل" inputmode="tel" required><button class="btn" type="submit">سجّلني</button><button class="btn alt" type="button" id="afOx">إلغاء</button><div id="afOm" class="mu" role="status"></div></form>';
         $('afOx').onclick = function () { try { c.auth.signOut({ scope: 'local' }); } catch (e) {} box.remove(); socialBox(); };
         $('afOf').onsubmit = function (e) { e.preventDefault(); var m = $('afOm'); m.textContent = '...'; ask({ p_name: $('afOn').value, p_phone: $('afOp').value }, m); };
+      }
+      /* Z.10.29.23 (ش-215): الرقم مسجّل بحساب قديم ← نربط الحساب الاجتماعي بيه بعد إثبات الـPIN (aff_oauth_link) */
+      function linkForm(ph) {
+        var box = $('afSoc') || (function () { var d = document.createElement('div'); d.id = 'afSoc'; d.className = 'card'; if (a) a.insertBefore(d, a.firstChild); return d; })();
+        box.innerHTML = '<b>الرقم ده عندنا قبل كده</b><p class="mu">اكتب كلمة السر (PIN) بتاعة حسابك القديم عشان نربط حسابك بجوجل/فيسبوك بيه.</p><form id="afLf" class="fm"><input id="afLp" type="password" placeholder="كلمة السر" autocomplete="current-password" required><button class="btn" type="submit">اربط الحساب</button><button class="btn alt" type="button" id="afLx">إلغاء</button><div id="afLm" class="mu" role="status"></div></form>';
+        $('afLx').onclick = function () { try { c.auth.signOut({ scope: 'local' }); } catch (e) {} box.remove(); socialBox(); };
+        $('afLf').onsubmit = function (e) {
+          e.preventDefault(); var m = $('afLm'); m.textContent = '...';
+          c.rpc('aff_oauth_link', { p_phone: ph, p_pin: $('afLp').value }).then(function (x) {
+            var r = x && x.data;
+            if (x && x.error) { m.textContent = /rate|limit|too_many/i.test(x.error.message || '') ? 'محاولات كتير. جرّب بعد شوية.' : 'حصلت مشكلة، جرّب تاني.'; return; }
+            if (r && r.ok && r.token) { setTok(r.token); D = r; try { c.auth.signOut({ scope: 'local' }); } catch (e2) {} draw(); return; }
+            m.textContent = ({ wrong: 'كلمة السر غلط.', suspended: 'الحساب موقوف. كلّم الإدارة.', already_linked: 'حسابك الاجتماعي مربوط بحساب مسوّق بالفعل.', linked_other: 'الرقم ده مربوط بحساب اجتماعي تاني. كلّمنا على واتساب.', bad_input: 'راجع الرقم وكلمة السر.' })[r && r.why] || 'مقدرناش نربط الحساب، جرّب تاني.';
+          }).catch(function () { m.textContent = 'مفيش اتصال.'; });
+        };
       }
       ask({}, null);
     }).catch(function () {});
