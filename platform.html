@@ -1491,7 +1491,7 @@ showHelp=async function(){
 async function supTower(){
  const q=await SB.rpc('admin_support_list',{p_status:SPF||null});
  if(q.error)return;
- const L=q.data||[];
+ const PR={urgent:0,high:1,normal:2,low:3},L=(q.data||[]).slice().sort((x,y)=>(PR[((x.meta||{}).prio)||'normal']??2)-(PR[((y.meta||{}).prio)||'normal']??2));
  let h='<div class="c"><b>🆘 تذاكر مركز الدعم (من لوحات التجار)</b><div class="mut">استغاثة، مساعدة، تطوير، طلبات ترقية، واستخدام نقاط. غيّر الحالة واكتب رد يظهر للتاجر.</div><div class="row">'
  +['','new','working','done'].map(s=>'<button class="'+(SPF===s?'p':'')+'" onclick="spFilter(\''+s+'\')">'+(s?SPS[s]:'الكل')+'</button>').join('')+'</div></div>';
  if(!L.length)h+='<div class="c mut">مفيش تذاكر.</div>';
@@ -1499,14 +1499,15 @@ async function supTower(){
   const att=(x.attachments||[]).map(u=>/\.(mp4|mov|webm|m4v)(\?|$)/i.test(u)?'<a href="'+esc(u)+'" target="_blank">🎬 فيديو</a>':'<a href="'+esc(u)+'" target="_blank"><img src="'+esc(u)+'" style="max-width:110px;max-height:80px;border-radius:8px;margin:2px"></a>').join(' ');
   const m=x.meta||{};
   const wa=String(x.whatsapp||'').replace(/\D/g,'').replace(/^0/,'2');
-  h+='<div class="c"><b>'+esc(x.tenant_name)+'</b> <span class="t">'+(SPK[x.kind]||esc(x.kind))+'</span> <span class="t">'+(SPS[x.status]||esc(x.status))+'</span>'+(x.send_to==='whatsapp'?' <span class="t">+واتساب</span>':'')
+  h+='<div class="c"><b>'+esc(x.tenant_name)+'</b> '+({urgent:'<span class="t" style="background:#ff5d5d;color:#111">🔥 عاجل</span> ',high:'<span class="t" style="background:#f0a030;color:#111">⬆️ مهم</span> ',low:'<span class="t">⬇️ بسيط</span> '}[m.prio]||'')+'<span class="t">'+(SPK[x.kind]||esc(x.kind))+'</span> <span class="t">'+(SPS[x.status]||esc(x.status))+'</span>'+(x.send_to==='whatsapp'?' <span class="t">+واتساب</span>':'')
   +((x.topics||[]).length?'<div style="margin:6px 0">'+(x.topics||[]).map(t=>'<span class="t">'+esc(t)+'</span>').join(' ')+'</div>':'')
   +(x.message?'<div style="margin:6px 0;white-space:pre-wrap">'+esc(x.message)+'</div>':'')
   +(m.points?'<div class="mut">نقاط: '+esc(m.points)+' (= '+esc(m.value)+' ج)</div>':'')
   +(att?'<div style="margin:6px 0">'+att+'</div>':'')
   +'<div class="mut">'+fd(x.created_at)+(x.rating?' · تقييم '+'⭐'.repeat(x.rating):'')+'</div>'
   +'<input id="tk_n_'+x.id+'" placeholder="رد للتاجر (اختياري)" value="'+esc(x.admin_note||'')+'" style="width:100%;margin:6px 0">'
-  +'<div class="row"><button onclick="tkSet(\''+x.id+'\',\'working\')">🛠 شغّالين</button><button class="p" onclick="tkSet(\''+x.id+'\',\'done\')">✔ تم</button><button onclick="tkSet(\''+x.id+'\',\'new\')">↩ جديد</button>'
+  +'<div id="tk_ai_'+x.id+'" class="mut"></div>'
+  +'<div class="row"><button onclick="tkAssist(\''+x.id+'\')">🤖 اقترح رد</button><button onclick="tkSet(\''+x.id+'\',\'working\')">🛠 شغّالين</button><button class="p" onclick="tkSet(\''+x.id+'\',\'done\')">✔ تم</button><button onclick="tkSet(\''+x.id+'\',\'new\')">↩ جديد</button>'
   +(wa?'<a href="https://wa.me/'+wa+'" target="_blank"><button>واتساب التاجر</button></a>':'')
   +(x.kind==='upgrade'?'<button onclick="go(\'clients\')">💳 تأكيد الدفع</button>':'')+'</div></div>';
  });
@@ -1523,6 +1524,14 @@ async function supTower(){
  A.insertAdjacentHTML('beforeend',h);
 }
 function spFilter(s){SPF=s;showHelp()}
+async function tkAssist(id){const box=$('tk_ai_'+id),inp=$('tk_n_'+id);if(!box)return;box.textContent='🤖 شيكو بيقرا التذكرة...';
+ try{const ss=await SB.auth.getSession(),tk=ss&&ss.data&&ss.data.session&&ss.data.session.access_token;if(!tk){box.textContent='لازم تسجّل دخول.';return}
+  const r=await fetch('https://wmrcjzakirjxudtovkfh.supabase.co/functions/v1/shiko-assist',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_LlsWXjgBuAUHmZ1sEbI10Q_x8tyNX4Z',Authorization:'Bearer '+tk},body:JSON.stringify({kind:'support',id:id})});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!j||!j.ok){box.textContent=j&&j.why==='forbidden'?'مفيش صلاحية الدعم.':j&&j.why==='feature_off'?'المساعد مقفول من مصفوفة الميزات.':j&&j.why==='rate'?'كتير أوي، استنى دقيقة.':'شيكو مش متاح دلوقتي. جرّب تاني.';return}
+  box.innerHTML='<b>🧠 '+esc(j.summary)+'</b>'+((j.missing||[]).length?'<br>اتأكد من: '+j.missing.map(esc).join(' · '):'')+'<br><small>اتحط الرد المقترح في خانة الرد تحت، راجعه وعدّله وبعدين اضغط الحالة. شيكو ما بيبعتش لوحده.</small>';
+  if(inp)inp.value=j.reply;
+ }catch(e){box.textContent='تعذّر الاتصال.'}}
 async function tkSet(id,st){const n=($('tk_n_'+id)||{}).value||'';if(await rpc('admin_support_set',{p_id:id,p_status:st,p_note:n}))showHelp()}
 async function spCfgWa(){const r=await SB.rpc('admin_support_cfg_set',{p_key:'support_wa',p_value:($('sp_c4').value||'').trim()});if(r.error){msg(r.error);return}alert('اتحفظ ✓')}
 async function spNotice(){if(await rpc('admin_notice_set',{p_on:$('sp_non').checked,p_text:$('sp_ntx').value.trim(),p_level:$('sp_nlv').value})){alert('اتحفظ ✓');}}
