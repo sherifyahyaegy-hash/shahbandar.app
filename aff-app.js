@@ -280,7 +280,16 @@
     var go = function () { try { var f = JSON.parse(localStorage.getItem('shr_flags') || '{}'); if (f && f.affiliate_signup === false) { var rf = $('rf'); if (rf) rf.parentNode.innerHTML = '<div class="mu">التسجيل متوقف مؤقتًا. كلّمنا على واتساب.</div>'; } } catch (e) {} load(); };
     go();
   }
-  window.ShrAF = { rpc: rpc, tok: tok, load: load };
+  function facts() {
+    var o = {}; try {
+      if (!D) return { logged_in: false };
+      var T = D.totals || {}, me = D.me || {}; o.logged_in = true; o.trusted = !!me.trusted; o.totals = {};
+      Object.keys(T).slice(0, 14).forEach(function (k) { var v = T[k]; if (typeof v === 'number' || (typeof v === 'string' && v.length < 40)) o.totals[k] = v; });
+      o.stores = (D.enrolls || []).length; o.pending_stores = (D.enrolls || []).filter(function (e) { return e && e.status && e.status !== 'active' && e.status !== 'approved'; }).length;
+      o.payout_requests = (D.payouts || []).length; o.unread_notes = Number(D.unread) || 0; o.tab = TAB;
+    } catch (e) {} return o;
+  }
+  window.ShrAF = { rpc: rpc, tok: tok, load: load, facts: facts };
   try { if (window.ShrTickets) ShrTickets.init({ p: 'aff', logged: function () { return !!tok(); }, call: function (n, a) { return rpc(n, Object.assign({ p_tok: tok() }, a || {})); } }); } catch (e) {}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

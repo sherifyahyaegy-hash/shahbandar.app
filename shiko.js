@@ -1804,6 +1804,7 @@ async function aiAnswer(raw, fb) {
   try { if (!hp && !pl && !ld && fsOn('shiko_memory') && (ME.qs.length || ME.fav.length)) body.mem = { qs: ME.qs.slice(-5), fav: ME.fav.slice(-5) }; } catch (e) {}
   try { if (!hp && !pl) body.offers = promoAll().slice(0, 8).map(function (o) { return { n: String(o.name || '').slice(0, 60), k: String(o.kind || ''), d: String(o.descr || '').slice(0, 120) }; }); } catch (e) {}
   if (hp) { try { body.ui = LPM.ui ? LPM.ui() : {}; body.facts = LPM.facts ? LPM.facts() : {}; body.store = LPM.name || ''; } catch (e) {} }
+  if (pl && LPM.mk && LPM.facts) { try { body.facts = LPM.facts() || {}; } catch (e) {} }
   if (pl) { try { body.inds = (LPM.inds && LPM.inds()) || []; } catch (e) {} body.draft = GA.draft || {}; }
   if (ld) { try { var tp0 = (LPM.tp && LPM.tp()) || {}, L0 = tp0.landing || {}; body.info = { name: BR.N(), bullets: (L0.bullets || []).slice(0, 6), offer: (L0.offer && L0.offer.text) || '', min_order: tp0.min_order || 0 }; } catch (e) {} body.draft = GA.draft || {}; }
   var j = await aiPost(body, 45000);
