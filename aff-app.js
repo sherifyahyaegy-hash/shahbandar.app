@@ -280,7 +280,9 @@
     var go = function () { try { var f = JSON.parse(localStorage.getItem('shr_flags') || '{}'); if (f && f.affiliate_signup === false) { var rf = $('rf'); if (rf) rf.parentNode.innerHTML = '<div class="mu">التسجيل متوقف مؤقتًا. كلّمنا على واتساب.</div>'; } } catch (e) {} load(); };
     go();
   }
+  var FACTS_OFF = false; try { rpc('feat_public', { p_key: 'shiko_marketer_facts' }).then(function (v) { if (v === false) FACTS_OFF = true; }, function () {}); } catch (e) {}
   function facts() {
+    if (FACTS_OFF) return {};
     var o = {}; try {
       if (!D) return { logged_in: false };
       var T = D.totals || {}, me = D.me || {}; o.logged_in = true; o.trusted = !!me.trusted; o.totals = {};

@@ -1507,7 +1507,7 @@ async function supTower(){
   +'<div class="mut">'+fd(x.created_at)+(x.rating?' · تقييم '+'⭐'.repeat(x.rating):'')+'</div>'
   +'<input id="tk_n_'+x.id+'" placeholder="رد للتاجر (اختياري)" value="'+esc(x.admin_note||'')+'" style="width:100%;margin:6px 0">'
   +'<div id="tk_ai_'+x.id+'" class="mut"></div>'
-  +'<div class="row"><button onclick="tkAssist(\''+x.id+'\')">🤖 اقترح رد</button><button onclick="tkSet(\''+x.id+'\',\'working\')">🛠 شغّالين</button><button class="p" onclick="tkSet(\''+x.id+'\',\'done\')">✔ تم</button><button onclick="tkSet(\''+x.id+'\',\'new\')">↩ جديد</button>'
+  +'<div class="row">'+(x.ai===false?'':'<button onclick="tkAssist(\''+x.id+'\')">🤖 اقترح رد</button>')+'<button onclick="tkSet(\''+x.id+'\',\'working\')">🛠 شغّالين</button><button class="p" onclick="tkSet(\''+x.id+'\',\'done\')">✔ تم</button><button onclick="tkSet(\''+x.id+'\',\'new\')">↩ جديد</button>'
   +(wa?'<a href="https://wa.me/'+wa+'" target="_blank"><button>واتساب التاجر</button></a>':'')
   +(x.kind==='upgrade'?'<button onclick="go(\'clients\')">💳 تأكيد الدفع</button>':'')+'</div></div>';
  });
